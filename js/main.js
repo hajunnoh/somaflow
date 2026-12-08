@@ -45,7 +45,7 @@ function initSomaflow() {
   const mobileToggle = document.querySelector('.mobile-toggle');
   const mobileDrawer = document.querySelector('.mobile-drawer');
   const drawerClose = document.querySelector('.drawer-close');
-  const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+  const mobileLinks = document.querySelectorAll('.mobile-drawer a');
 
   function openDrawer() {
     if (!mobileDrawer) return;
@@ -258,26 +258,30 @@ function initSomaflow() {
         } else {
           // GOOGLE_SCRIPT_URL 미설정 시: 클립보드 복사 + 안내 박스 표시
           const summary = `[소마플로우 1:1 상담 신청]\n- 성함: ${payload.name}\n- 연락처: ${payload.phone}\n- 관심 프로그램: ${payload.interest}\n- 희망 시간대: ${payload.time}\n- 문의내용: ${payload.message || '없음'}`;
+          let copied = false;
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(summary).catch(() => {});
+            copied = await navigator.clipboard.writeText(summary).then(() => true, () => false);
           }
 
           if (consultFeedback) {
+            const heading = copied
+              ? '신청 내용을 복사했습니다. 톡톡으로 보내주시면 접수됩니다.'
+              : '아래 신청 내용을 복사해 톡톡으로 보내주시면 접수됩니다.';
+            const guide = copied
+              ? '아래 버튼으로 네이버 톡톡 상담창을 열고, 입력란에 붙여넣어 전송해 주세요.'
+              : `<span style="display: block; white-space: pre-wrap; user-select: all; -webkit-user-select: all; background: #FFFFFF; border: 1px solid #E6DECE; border-radius: 8px; padding: 12px 14px; margin-top: 10px;">${escapeHtml(summary)}</span>`;
             consultFeedback.style.display = 'block';
             consultFeedback.innerHTML = `
               <div style="background: #FBF7EC; border: 1px solid #C9A84C; border-radius: 10px; padding: 18px 20px; margin-top: 16px; color: #2B2724; font-size: 13.5px; line-height: 1.7;">
-                <strong style="color: #A8862B; font-size: 14.5px;">✓ 작성하신 상담 신청 내용이 복사되었습니다.</strong><br>
-                아래 버튼을 눌러 네이버 톡톡 상담창에 붙여넣기(Ctrl+V) 해 주시면 대표 코치가 즉시 확인합니다.<br>
-                <a href="https://talk.naver.com/ct/ws6eq0p?frm=mnmb&frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm" style="margin-top: 10px;">
+                <strong style="color: #8A6D1F; font-size: 14.5px;">${heading}</strong><br>
+                ${guide}
+                <a href="https://talk.naver.com/ct/ws6eq0p?frm=mnmb&frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm" style="display: flex; width: fit-content; margin-top: 12px;">
                   네이버 톡톡 상담창 열기 ›
                 </a>
-                <p style="font-size: 11.5px; color: #A39A86; margin-top: 10px;">
-                  * 운영자 안내: <code>js/main.js</code> 상단의 <code>GOOGLE_SCRIPT_URL</code>에 구글 시트 웹앱 주소를 입력하시면 톡톡 이동 없이 구글 스프레드시트 저장 및 이메일 실시간 알림이 자동 작동합니다.
-                </p>
               </div>
             `;
           }
-          consultForm.reset();
+          // 아직 전송 전이므로 입력 내용은 지우지 않고 남겨둡니다.
         }
       } catch (err) {
         alert('일시적인 네트워크 오류가 발생했습니다. 상단의 [네이버 톡톡] 버튼을 이용해 문의해 주세요.');

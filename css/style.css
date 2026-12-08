@@ -278,7 +278,7 @@ input, textarea, select {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 26px;
   list-style: none;
   justify-self: center;
 }
@@ -321,6 +321,12 @@ input, textarea, select {
   align-items: center;
   gap: 14px;
   justify-self: end;
+}
+
+.brand-name-group,
+.nav-util-link,
+.nav-actions .btn {
+  white-space: nowrap;
 }
 
 .nav-util-link {
@@ -495,9 +501,9 @@ input, textarea, select {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(35, 25, 15, 0.28) 0%,
-    rgba(35, 25, 15, 0.48) 55%,
-    rgba(30, 20, 10, 0.68) 100%
+    rgba(35, 25, 15, 0.5) 0%,
+    rgba(35, 25, 15, 0.6) 55%,
+    rgba(30, 20, 10, 0.64) 100%
   );
   display: flex;
   flex-direction: column;
@@ -1629,10 +1635,27 @@ input, textarea, select {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .nav-menu {
     gap: 20px;
   }
+}
+
+@media (max-width: 1120px) {
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+  }
+  .nav-menu,
+  .nav-actions {
+    display: none;
+  }
+  .mobile-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 1024px) {
   .pillars-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1658,25 +1681,39 @@ input, textarea, select {
   :root {
     --lcx-section-gap: 68px;
   }
+  .top-banner {
+    height: auto;
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 11px;
+    letter-spacing: 0;
+    gap: 2px 6px;
+    flex-wrap: wrap;
+  }
   .nav-container {
-    display: flex;
-    justify-content: space-between;
     height: 62px;
-  }
-  .nav-menu,
-  .nav-actions {
-    display: none;
-  }
-  .mobile-toggle {
-    display: flex;
   }
   .hero-wrapper {
     padding: 18px 0 40px;
   }
   .hero-card {
     width: calc(100% - 28px);
-    height: 360px;
+    height: auto;
     border-radius: 12px;
+  }
+  /* 글자 양에 맞춰 카드 높이가 늘어나도록 해 문구와 버튼이 잘리지 않게 함 */
+  .hero-card-overlay {
+    position: relative;
+    min-height: 420px;
+    padding: 44px 20px;
+    background: rgba(35, 25, 15, 0.62);
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .hero-subtitle br {
+    display: none;
   }
   .dual-feature-grid,
   .pillars-grid,
@@ -1704,5 +1741,11 @@ input, textarea, select {
   .floating-btn {
     flex: 1;
     justify-content: center;
+  }
+}
+
+@media (max-width: 359px) {
+  .top-banner-dot {
+    display: none;
   }
 }

@@ -36,7 +36,7 @@ const RATE_LIMIT_MAX = 15;           // 전체 접수 최대 15건 (초과분은
 const DUPLICATE_WINDOW_SEC = 600;    // 같은 연락처는 10분 안에 한 번만 접수
 
 const MAX_LEN = { name: 30, message: 1000 };
-const ALLOWED_INTEREST = ["근골격계 운동", "퍼스널 트레이닝", "기구 필라테스", "5-Flow 종합 상담"];
+const ALLOWED_INTEREST = ["근골격계 운동", "퍼스널 트레이닝", "5-Flow 종합 상담"];
 const ALLOWED_TIME = [
   "평일 오전 (10:00 ~ 13:00)",
   "평일 오후 (13:00 ~ 17:00)",
