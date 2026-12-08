@@ -678,6 +678,84 @@ input, textarea, select {
   margin-bottom: 32px;
 }
 
+/* 대표 소개 */
+.director-section {
+  padding-bottom: 0;
+}
+
+#director {
+  scroll-margin-top: 120px;
+}
+
+.director-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 56px;
+  align-items: center;
+  max-width: var(--lcx-inner);
+  margin: 0 auto;
+}
+
+.director-photo {
+  width: 100%;
+  border-radius: var(--lcx-radius-lg);
+  border: 1px solid var(--lcx-line-soft);
+}
+
+.director-name {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.38;
+  margin-bottom: 8px;
+}
+
+.director-name span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--lcx-soft);
+  margin-left: 6px;
+}
+
+.director-lead {
+  font-size: 15px;
+  color: var(--lcx-soft);
+  margin-bottom: 28px;
+}
+
+.director-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--lcx-line);
+}
+
+.director-group h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.director-group ul {
+  list-style: none;
+}
+
+.director-group li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 13.5px;
+  color: var(--lcx-soft);
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+.director-group li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--lcx-gold);
+}
+
 /* ==========================================================================
    4. The 5 Pillars of Total Wellness (Editorial Cards)
    ========================================================================== */
@@ -1017,6 +1095,28 @@ input, textarea, select {
   font-size: 13px;
   color: var(--lcx-soft);
   line-height: 1.68;
+}
+
+.method-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 88px;
+}
+
+.who-grid {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 0;
+}
+
+.method-list {
+  margin: 14px 0 0;
+  padding: 14px 0 0 16px;
+  border-top: 1px solid var(--lcx-line-soft);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#five-flow {
+  scroll-margin-top: 120px;
 }
 
 /* Warm Sand Self-Assessment Card */
@@ -1656,6 +1756,9 @@ input, textarea, select {
 }
 
 @media (max-width: 1024px) {
+  .who-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .pillars-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1719,6 +1822,8 @@ input, textarea, select {
   .pillars-grid,
   .journal-gallery-grid,
   .process-steps-wrapper,
+  .method-grid,
+  .who-grid,
   .location-grid,
   .form-grid-2 {
     grid-template-columns: 1fr;
@@ -1731,6 +1836,17 @@ input, textarea, select {
   }
   .framed-statement-section {
     padding: 64px 20px;
+  }
+  .director-layout,
+  .director-groups {
+    grid-template-columns: 1fr;
+  }
+  .director-layout {
+    gap: 28px;
+  }
+  .director-photo {
+    max-width: 280px;
+    margin: 0 auto;
   }
   .floating-actions {
     bottom: 16px;
