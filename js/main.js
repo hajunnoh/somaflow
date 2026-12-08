@@ -183,7 +183,7 @@ function initSomaflow() {
         resultAlert.innerHTML = `
           <strong>💡 체크 결과 (${selectedCount}개 항목 해당):</strong><br>
           현재 신체 불균형 또는 운동 시작의 어려움을 겪고 계신다면,
-          물리치료사 출신 대표 코치의 <strong>1:1 기능적 움직임 평가 및 최저 단계(Level 0) 맞춤 솔루션</strong>을 추천합니다.
+          물리치료사 출신 코치의 <strong>1:1 기능적 움직임 평가 및 최저 단계(Level 0) 맞춤 솔루션</strong>을 추천합니다.
         `;
       } else {
         resultAlert.style.display = 'none';
