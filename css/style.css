@@ -1749,3 +1749,23 @@ input, textarea, select {
     display: none;
   }
 }
+
+/* 화면이 낮은 휴대폰에서도 메뉴 하단 버튼까지 보이도록 간격 축소 */
+@media (max-height: 740px) {
+  .mobile-drawer-content {
+    overflow-y: auto;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .mobile-drawer .brand-logo {
+    margin-bottom: 18px !important;
+  }
+  .mobile-nav-links {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .mobile-nav-links a {
+    font-size: 15px;
+    padding-bottom: 8px;
+  }
+}
