@@ -5,7 +5,7 @@
 // (자세한 3분 설정법은 프로젝트 내 google_apps_script.js 또는 PDF 운영가이드를 참고하세요)
 // 예시: const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx.../exec";
 // ============================================================================
-const GOOGLE_SCRIPT_URL = "";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhKE1Tto00QFRODv20BmcAwPK3AL8pHADFRUy4Ihy6DLxy6Vsj2e4Bb8aUaRCaKiSUJw/exec";
 
 function escapeHtml(value) {
   return String(value)
@@ -232,23 +232,34 @@ function initSomaflow() {
       }
 
       try {
-        if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/')) {
-          // 구글 스프레드시트 자동 저장 + 운영자 이메일 실시간 알림 전송
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-              'Content-Type': 'text/plain;charset=utf-8'
-            },
-            body: JSON.stringify(payload)
-          });
+        // 구글 스프레드시트 저장 + 운영자 이메일 알림. 서버가 성공이라고 답한 경우에만 접수 완료로 안내합니다.
+        let accepted = false;
+        let failNotice = '';
+        if (GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/')) {
+          failNotice = '온라인 접수가 완료되지 않았습니다.';
+          try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+              },
+              body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            accepted = result.status === 'success';
+            if (!accepted && result.message) failNotice = result.message;
+          } catch (err) {
+            console.warn('상담 접수 응답을 확인하지 못했습니다:', err);
+          }
+        }
 
+        if (accepted) {
           if (consultFeedback) {
             consultFeedback.style.display = 'block';
             consultFeedback.innerHTML = `
               <div style="background: #FBF7EC; border: 1px solid #C9A84C; border-radius: 10px; padding: 18px 20px; margin-top: 16px; color: #2B2724; font-size: 13.5px; line-height: 1.7;">
                 <strong style="color: #A8862B; font-size: 14.5px;">✓ ${safeName}님의 1:1 방문 상담 신청이 정상 접수되었습니다.</strong><br>
-                담당 대표 코치에게 실시간 알림이 전송되었으며, 남겨주신 연락처(<strong>${safePhone}</strong>)로 빠르게 안내 연락드리겠습니다.
+                남겨주신 연락처(<strong>${safePhone}</strong>)로 빠르게 안내 연락드리겠습니다.
               </div>
             `;
           } else {
@@ -256,7 +267,7 @@ function initSomaflow() {
           }
           consultForm.reset();
         } else {
-          // GOOGLE_SCRIPT_URL 미설정 시: 클립보드 복사 + 안내 박스 표시
+          // 자동 접수 미설정 또는 실패 시: 신청 내용을 복사해 톡톡으로 보내도록 안내
           const summary = `[소마플로우 1:1 상담 신청]\n- 성함: ${payload.name}\n- 연락처: ${payload.phone}\n- 관심 프로그램: ${payload.interest}\n- 희망 시간대: ${payload.time}\n- 문의내용: ${payload.message || '없음'}`;
           let copied = false;
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -273,6 +284,7 @@ function initSomaflow() {
             consultFeedback.style.display = 'block';
             consultFeedback.innerHTML = `
               <div style="background: #FBF7EC; border: 1px solid #C9A84C; border-radius: 10px; padding: 18px 20px; margin-top: 16px; color: #2B2724; font-size: 13.5px; line-height: 1.7;">
+                ${failNotice ? `<span style="display: block; margin-bottom: 6px;">${escapeHtml(failNotice)}</span>` : ''}
                 <strong style="color: #8A6D1F; font-size: 14.5px;">${heading}</strong><br>
                 ${guide}
                 <a href="https://talk.naver.com/ct/ws6eq0p?frm=mnmb&frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm" style="display: flex; width: fit-content; margin-top: 12px;">
