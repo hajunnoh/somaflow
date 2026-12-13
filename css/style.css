@@ -679,14 +679,6 @@ input, textarea, select {
 }
 
 /* 대표 소개 */
-.director-section {
-  padding-bottom: 0;
-}
-
-#director {
-  scroll-margin-top: 120px;
-}
-
 .director-layout {
   display: grid;
   grid-template-columns: 320px 1fr;
@@ -1138,7 +1130,9 @@ input, textarea, select {
   margin-bottom: 16px;
 }
 
-#five-flow {
+#five-flow,
+#faq,
+.programs-tabs-nav {
   scroll-margin-top: 120px;
 }
 
@@ -1391,7 +1385,7 @@ input, textarea, select {
   gap: 52px;
 }
 
-.contact-left h3 {
+.contact-left h1 {
   font-size: 26px;
   font-weight: 600;
   color: var(--lcx-ink);
@@ -1606,7 +1600,8 @@ input, textarea, select {
   font-weight: 600;
   letter-spacing: 0.03em;
   box-shadow: var(--lcx-shadow-md);
-  transition: all var(--lcx-dur) ease;
+  transition: transform var(--lcx-dur) ease, background-color var(--lcx-dur) ease, color var(--lcx-dur) ease, border-color var(--lcx-dur) ease;
+  white-space: nowrap;
 }
 
 .floating-btn:hover {
@@ -1759,6 +1754,116 @@ input, textarea, select {
   border-bottom: 1px solid var(--lcx-line-soft);
 }
 
+/* ==========================================================================
+   메인 바로가기 카드 & 세부 페이지 공통
+   ========================================================================== */
+.page > .section-block:first-child {
+  padding-top: 72px;
+}
+
+.page-statement {
+  margin: 0 auto;
+  padding-top: 72px;
+  border-top: none;
+}
+
+.home-intro {
+  padding-top: 24px;
+}
+
+.home-intro-link {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 44px 24px;
+  max-width: var(--lcx-inner);
+  margin: 0 auto;
+}
+
+.entry-card {
+  grid-column: span 2;
+}
+
+.entry-card:nth-child(-n+2) {
+  grid-column: span 3;
+}
+
+.entry-card-media {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--lcx-radius-lg);
+  overflow: hidden;
+  background: var(--lcx-bg-placeholder);
+  border: 1px solid var(--lcx-line-soft);
+  margin-bottom: 18px;
+}
+
+.entry-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.entry-card:hover .entry-card-media img {
+  transform: scale(1.03);
+}
+
+.entry-card:focus-visible {
+  outline: 2px solid var(--lcx-gold);
+  outline-offset: 6px;
+  border-radius: var(--lcx-radius-lg);
+}
+
+.entry-card-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--lcx-gold);
+  margin-bottom: 4px;
+}
+
+.entry-card-title {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--lcx-ink);
+  margin-bottom: 4px;
+}
+
+.entry-card-title span {
+  color: var(--lcx-gold);
+}
+
+.entry-card-desc {
+  font-size: 14px;
+  color: var(--lcx-soft);
+  line-height: 1.65;
+}
+
+.page-closing {
+  text-align: center;
+  padding-top: 56px;
+  padding-bottom: 88px;
+}
+
+.page-closing-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--lcx-ink);
+  margin-bottom: 20px;
+}
+
+.page-closing-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1200px) {
   .nav-menu {
@@ -1852,6 +1957,30 @@ input, textarea, select {
   .location-grid,
   .form-grid-2 {
     grid-template-columns: 1fr;
+  }
+  .entry-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 14px;
+  }
+  .entry-card,
+  .entry-card:nth-child(2) {
+    grid-column: span 1;
+  }
+  .entry-card:first-child {
+    grid-column: 1 / -1;
+  }
+  .entry-card-media {
+    margin-bottom: 12px;
+  }
+  .entry-card-title {
+    font-size: 16.5px;
+  }
+  .entry-card-desc {
+    font-size: 13px;
+  }
+  .page > .section-block:first-child,
+  .page-statement {
+    padding-top: 44px;
   }
   .check-section,
   .contact-card-box,

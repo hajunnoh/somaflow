@@ -16,7 +16,29 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+// 한 페이지였을 때 공유된 옛 주소(예: somaflow.kr/#faq)를 새 페이지로 연결합니다.
+const OLD_SECTION_LINKS = {
+  about: '/about/',
+  director: '/coach/',
+  philosophy: '/method/',
+  'five-flow': '/method/#five-flow',
+  programs: '/programs/',
+  facility: '/studio/',
+  process: '/guide/',
+  location: '/location/',
+  faq: '/guide/#faq',
+  contact: '/contact/'
+};
+
 function initSomaflow() {
+  if (window.location.pathname === '/') {
+    const id = window.location.hash.slice(1);
+    if (Object.hasOwn(OLD_SECTION_LINKS, id)) {
+      window.location.replace(OLD_SECTION_LINKS[id]);
+      return;
+    }
+  }
+
   if (window.__somaflowInitialized) return;
   window.__somaflowInitialized = true;
 
@@ -90,6 +112,23 @@ function initSomaflow() {
         }
       }
     });
+  });
+
+  // /programs/#program-2 처럼 주소에 탭이 지정되면 해당 탭을 열어 보여줍니다.
+  function openTabFromHash() {
+    const id = window.location.hash.slice(1);
+    const btn = id && document.querySelector(`.tab-btn[data-tab="${CSS.escape(id)}"]`);
+    if (!btn) return;
+    btn.click();
+    document.querySelector('.programs-tabs-nav').scrollIntoView({ behavior: 'instant' });
+  }
+  openTabFromHash();
+  window.addEventListener('hashchange', openTabFromHash);
+
+  // 글꼴·이미지가 뜨면서 밀린 위치를 주소(#faq 등)에 맞게 다시 잡아줍니다.
+  window.addEventListener('load', () => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target && target.matches('#faq, #five-flow')) target.scrollIntoView({ behavior: 'instant' });
   });
 
   // 5. Facility Lightbox Modal
@@ -305,28 +344,6 @@ function initSomaflow() {
       }
     });
   }
-
-  // 9. Smooth Scroll Active Nav Spy
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 130;
-      const sectionHeight = section.offsetHeight;
-      if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-        current = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
-    });
-  });
 }
 
 if (document.readyState === 'loading') {

@@ -46,7 +46,15 @@
 ## 📁 디렉토리 구조
 ```
 somaflow/
-├── index.html              # 메인 랜딩 페이지
+├── index.html              # 메인 (짧은 소개 + 각 페이지 바로가기)
+├── about/index.html        # 브랜드 이야기
+├── method/index.html       # 운동 철학
+├── coach/index.html        # 코치 소개
+├── programs/index.html     # 프로그램
+├── studio/index.html       # 스튜디오 공간
+├── guide/index.html        # 이용 안내 (진행 과정 · 셀프 체크 · FAQ)
+├── location/index.html     # 오시는 길 · 운영시간
+├── contact/index.html      # 상담 신청
 ├── package.json            # Vite 환경 및 패키지 설정
 ├── README.md               # 프로젝트 안내 문서
 ├── css/
@@ -69,10 +77,9 @@ somaflow/
 
 ## 💻 실행 및 확인 방법
 
-### 방법 1. 정적 파일 직접 실행
-별도의 설치 없이 [index.html](file:///Users/jay_mac/somaflow/index.html)을 웹 브라우저(Chrome, Safari 등)에서 더블 클릭하여 바로 열 수 있습니다.
+페이지끼리 `/about/` 같은 주소로 연결되어 있어, 파일을 더블 클릭하지 말고 로컬 서버로 열어야 합니다.
+메뉴와 푸터(주소·전화번호·운영시간)는 모든 페이지에 들어 있으므로 바꿀 때 전체 페이지를 함께 수정하세요.
 
-### 방법 2. 로컬 서버 실행 (권장)
 ```bash
 # Python 내장 서버로 실행할 경우 (기본 4173 포트 구동 중)
 python3 -m http.server 4173
