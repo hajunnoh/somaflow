@@ -128,7 +128,7 @@ function initSomaflow() {
   // 글꼴·이미지가 뜨면서 밀린 위치를 주소(#faq 등)에 맞게 다시 잡아줍니다.
   window.addEventListener('load', () => {
     const target = document.getElementById(window.location.hash.slice(1));
-    if (target && target.matches('#faq, #five-flow')) target.scrollIntoView({ behavior: 'instant' });
+    if (target && target.matches('#faq, #five-flow, #tracks, #price')) target.scrollIntoView({ behavior: 'instant' });
   });
 
   // 5. Facility Lightbox Modal

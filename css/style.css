@@ -1902,7 +1902,8 @@ input, textarea, select {
   padding-top: 0;
 }
 
-#price {
+#price,
+#tracks {
   scroll-margin-top: 110px;
 }
 
