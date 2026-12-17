@@ -1897,6 +1897,147 @@ input, textarea, select {
   line-height: 1.65;
 }
 
+/* 수업료 안내 */
+.price-section {
+  padding-top: 0;
+}
+
+#price {
+  scroll-margin-top: 110px;
+}
+
+.price-table-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--lcx-ink);
+  font-size: 15px;
+}
+
+.price-table th,
+.price-table td {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--lcx-line);
+  text-align: center;
+  font-weight: 400;
+}
+
+.price-table thead th {
+  font-size: 13px;
+  color: var(--lcx-soft);
+  padding: 14px 16px;
+}
+
+.price-table tbody th {
+  font-weight: 600;
+  text-align: left;
+}
+
+.price-table strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.price-trial td strong {
+  color: var(--lcx-gold-deep);
+  margin-right: 10px;
+}
+
+.price-trial td span {
+  font-size: 13.5px;
+  color: var(--lcx-soft);
+}
+
+.price-benefit {
+  margin-top: 28px;
+  padding: 24px 28px;
+  text-align: center;
+  background: linear-gradient(150deg, var(--lcx-bg-cream) 20%, var(--lcx-bg-sand) 100%);
+  border: 1px solid var(--lcx-gold-light);
+  border-radius: var(--lcx-radius-md);
+}
+
+.price-benefit-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--lcx-radius-pill);
+  background: var(--lcx-gold);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.price-benefit-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.price-benefit-title strong {
+  color: var(--lcx-gold-deep);
+  font-size: 20px;
+}
+
+.price-benefit-sub {
+  font-size: 14px;
+  color: var(--lcx-soft);
+}
+
+.price-benefit-sub s {
+  color: var(--lcx-mute);
+  margin-right: 4px;
+}
+
+.price-benefit-sub strong {
+  color: var(--lcx-ink);
+  font-weight: 600;
+}
+
+.price-benefit-sub .pb-sep {
+  margin: 0 8px;
+}
+
+.price-notes {
+  margin: 20px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--lcx-soft);
+  line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+  .price-table {
+    font-size: 14px;
+  }
+  .price-table th,
+  .price-table td {
+    padding: 16px 8px;
+  }
+  .price-table strong {
+    font-size: 16px;
+  }
+  .price-trial td strong {
+    display: block;
+    margin: 0;
+  }
+  .price-benefit {
+    padding: 22px 18px;
+  }
+  .price-benefit-sub .pb-item {
+    display: block;
+  }
+  .price-benefit-sub .pb-sep {
+    display: none;
+  }
+}
+
 .page-closing {
   text-align: center;
   padding-top: 56px;
