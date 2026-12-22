@@ -6,7 +6,11 @@
  * [기능]
  * 1. 웹사이트(https://somaflow.kr)에서 고객이 1:1 상담을 신청하면
  *    구글 스프레드시트에 [접수일시, 성함, 연락처, 관심 프로그램, 희망 시간대, 문의내용, 상담상태]가 자동 저장됩니다.
- * 2. 동시에 아래 설정한 운영자 이메일(NOTIFY_EMAIL)로 실시간 알림 메일이 발송됩니다.
+ * 2. 동시에 운영자 텔레그램으로 바로 알림이 가고(연결한 경우),
+ *    운영자 이메일(NOTIFY_EMAIL)로도 알림 메일이 발송됩니다.
+ *
+ * ⚠️ 이 파일은 GitHub에 공개되어 있습니다. 텔레그램 봇 토큰 같은 비밀값은
+ *    이 파일에 적지 말고, 구글 Apps Script 편집기 안에서만 넣어 주세요.
  *
  * [설치 방법 (3분 완성)]
  * 1. 구글 스프레드시트(https://sheets.new) 새 문서를 하나 만들고 제목을 "소마플로우 상담신청 내역"으로 저장합니다.
@@ -21,12 +25,28 @@
  * 6. 발급된 [웹 앱 URL] (https://script.google.com/macros/s/....../exec)을 복사하여
  *    GitHub의 js/main.js 파일 상단 GOOGLE_SCRIPT_URL = "여기에_붙여넣기" 에 넣고 Commit 하면 완료!
  *
+ * [텔레그램 알림 연결 (처음 한 번만)]
+ * 1. 텔레그램에서 @BotFather(파란 체크 표시)에게 /newbot 을 보내 봇을 만들고, 받은 토큰을 복사합니다.
+ * 2. 새로 만든 내 봇의 대화방을 열고 [시작]을 누릅니다.
+ * 3. 아래 TELEGRAM_BOT_TOKEN 따옴표 안에 토큰을 붙여넣고 저장합니다.
+ * 4. 위쪽 함수 선택 칸에서 connectTelegram 을 고르고 [실행] -> 권한 허용.
+ *    텔레그램으로 "연결되었습니다" 메시지가 오면 성공입니다.
+ * 5. 아래 [코드를 수정한 뒤에는] 순서대로 새 버전으로 다시 배포합니다.
+ *    (토큰과 대화방 정보는 스크립트 속성에 저장되므로, 나중에 코드를 새로 붙여넣어도 다시 연결할 필요가 없습니다)
+ *
  * [코드를 수정한 뒤에는] [배포] -> [배포 관리] -> 연필(수정) -> 버전: [새 버전] -> [배포]를 눌러야
  *    수정 내용이 실제 웹앱에 반영됩니다. (URL은 그대로 유지됩니다)
  */
 
 // ★ 알림 메일을 받을 운영자 이메일 주소를 입력하세요 (비워두면 구글 시트 소유자 이메일로 발송됩니다)
 const NOTIFY_EMAIL = "";
+
+// ★ 알림 메일도 함께 받을지 정합니다. 텔레그램 알림만 받으려면 false 로 바꾸세요.
+const SEND_EMAIL = true;
+
+// ★ 텔레그램 봇 토큰 (BotFather가 준 값). 비밀번호처럼 다뤄 주세요. GitHub 파일에는 넣지 마세요.
+//   connectTelegram 을 한 번 실행하면 스크립트 속성에 저장되므로, 그 뒤에는 이 칸이 비어 있어도 됩니다.
+const TELEGRAM_BOT_TOKEN = "";
 
 // ---------------------------------------------------------------------------
 // 보안 설정 (필요 시 숫자만 조정하세요)
@@ -77,6 +97,79 @@ function normalizePhone(value) {
   if (digits.length === 11) return digits.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3");
   if (digits.startsWith("02")) return digits.replace(/(\d{2})(\d{3,4})(\d{4})/, "$1-$2-$3");
   return digits.replace(/(\d{3})(\d{3,4})(\d{4})/, "$1-$2-$3");
+}
+
+// ---------------------------------------------------------------------------
+// 텔레그램 알림
+// ---------------------------------------------------------------------------
+function getTelegramToken() {
+  return TELEGRAM_BOT_TOKEN.trim() ||
+    PropertiesService.getScriptProperties().getProperty("TELEGRAM_BOT_TOKEN") || "";
+}
+
+// 텔레그램 Bot API 호출. 실패해도 예외를 던지지 않고, 로그에 토큰이 남지 않도록 주소는 기록하지 않습니다.
+function telegramApi(token, method, payload) {
+  try {
+    const res = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/" + method, {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify(payload || {}),
+      muteHttpExceptions: true
+    });
+    return JSON.parse(res.getContentText());
+  } catch (_) {
+    console.error("텔레그램 서버에 연결하지 못했습니다. (" + method + ")");
+    return { ok: false };
+  }
+}
+
+// 연결된 대화방으로 메시지 보내기. 아직 연결 전이면 아무것도 하지 않습니다.
+function sendTelegram(html) {
+  const token = getTelegramToken();
+  const chatId = PropertiesService.getScriptProperties().getProperty("TELEGRAM_CHAT_ID");
+  if (!token || !chatId) return false;
+  const body = telegramApi(token, "sendMessage", { chat_id: chatId, text: html, parse_mode: "HTML" });
+  if (!body.ok) console.error("텔레그램 알림을 보내지 못했습니다: " + (body.description || "응답 없음"));
+  return body.ok === true;
+}
+
+/**
+ * [처음 한 번만 실행] 텔레그램 알림 연결
+ * 1. 위 TELEGRAM_BOT_TOKEN 따옴표 안에 봇 토큰을 붙여넣고 저장합니다.
+ * 2. 텔레그램에서 내 봇 대화방을 열고 [시작]을 누릅니다.
+ * 3. 위쪽 함수 선택 칸에서 connectTelegram 을 고르고 [실행]을 누릅니다.
+ *    텔레그램으로 "연결되었습니다" 메시지가 오면 성공입니다.
+ */
+function connectTelegram() {
+  const token = getTelegramToken();
+  if (!token) {
+    throw new Error("TELEGRAM_BOT_TOKEN 따옴표 안에 BotFather가 준 봇 토큰을 붙여넣고 저장(⌘+S)한 뒤 다시 실행해 주세요.");
+  }
+  const me = telegramApi(token, "getMe");
+  if (!me.ok) {
+    throw new Error("봇 토큰이 맞지 않습니다. BotFather가 준 토큰 전체(숫자:영문)를 다시 복사해 붙여넣어 주세요.");
+  }
+  const updates = telegramApi(token, "getUpdates");
+  const chats = (updates.result || [])
+    .map(function (u) { return (u.message || u.edited_message || u.my_chat_member || {}).chat; })
+    .filter(function (c) { return c && c.type === "private"; });
+  if (!chats.length) {
+    throw new Error("텔레그램에서 @" + me.result.username + " 대화방을 열고 [시작]을 누른 뒤 다시 실행해 주세요.");
+  }
+  const chat = chats[chats.length - 1];
+  const props = PropertiesService.getScriptProperties();
+  props.setProperty("TELEGRAM_BOT_TOKEN", token);
+  props.setProperty("TELEGRAM_CHAT_ID", String(chat.id));
+
+  const sent = sendTelegram(
+    "✅ <b>소마플로우 상담 신청 알림이 연결되었습니다.</b>\n" +
+    "이제 홈페이지에서 상담 신청이 들어오면 여기로 바로 알려드립니다."
+  );
+  if (!sent) {
+    throw new Error("연결 정보는 저장했지만 테스트 메시지를 보내지 못했습니다. 잠시 후 다시 실행해 주세요.");
+  }
+  console.log("연결 완료: " + (chat.first_name || "") + "님 텔레그램으로 알림이 갑니다. " +
+    "이제 [배포] → [배포 관리] → 연필 → 버전: 새 버전 → [배포]로 다시 배포해 주세요.");
 }
 
 function jsonResponse(status, message) {
@@ -168,8 +261,22 @@ function doPost(e) {
     cache.put(dupKey, "1", DUPLICATE_WINDOW_SEC);
     lock.releaseLock();
 
-    // 2. 운영자 이메일로 실시간 알림 발송 (모든 입력값은 HTML 이스케이프 처리)
-    const recipient = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+    // 2. 운영자 텔레그램으로 바로 알림 (알림이 실패해도 접수는 이미 저장되었으므로 고객에게는 성공으로 안내합니다)
+    try {
+      sendTelegram(
+        "🔔 <b>새 상담 신청</b>\n\n" +
+        "<b>" + escapeHtml(name) + "</b>님 · <code>" + escapeHtml(phone) + "</code>\n" +
+        "관심: " + escapeHtml(interest) + "\n" +
+        "희망 시간: " + escapeHtml(time) + "\n" +
+        "문의: " + escapeHtml(message) + "\n\n" +
+        "접수 " + escapeHtml(timestamp.slice(0, 16))
+      );
+    } catch (err) {
+      console.error("텔레그램 알림 처리 중 오류", err);
+    }
+
+    // 3. 운영자 이메일로 알림 발송 (모든 입력값은 HTML 이스케이프 처리)
+    const recipient = SEND_EMAIL ? (NOTIFY_EMAIL || Session.getEffectiveUser().getEmail()) : "";
     if (recipient) {
       const h = {
         timestamp: escapeHtml(timestamp),
@@ -217,11 +324,15 @@ function doPost(e) {
         </div>
       `;
 
-      MailApp.sendEmail({
-        to: recipient,
-        subject: subject,
-        htmlBody: htmlBody
-      });
+      try {
+        MailApp.sendEmail({
+          to: recipient,
+          subject: subject,
+          htmlBody: htmlBody
+        });
+      } catch (err) {
+        console.error("알림 메일 발송 중 오류", err);
+      }
     }
 
     return jsonResponse("success", "상담 신청이 접수되었습니다.");
