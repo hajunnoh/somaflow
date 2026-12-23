@@ -1,91 +1,53 @@
-# SOMAFLOW PT STUDIO (소마플로우) 공식 웹사이트
+# 소마플로우 PT 스튜디오 (SOMAFLOW) 공식 홈페이지
 
-마포구 대흥동 1:1 맞춤 웰니스 스튜디오 **소마플로우(SOMAFLOW)** 홍보 웹사이트입니다.  
-피지오맵([https://physiomap.kr/somaflowPT](https://physiomap.kr/somaflowPT))의 공식 정보와 실제 스튜디오 시설 고해상도 사진을 바탕으로 최신 웰니스 브랜딩 트렌드를 반영하여 제작되었습니다.
+**홈페이지: https://www.somaflow.kr**
 
----
+서울 마포구 대흥역 근처의 1:1 예약제 PT 스튜디오입니다. 물리치료사 면허를 가진 노하준 대표 코치가 몸 상태와 움직임을 먼저 살피고 모든 수업을 직접 지도합니다. 진단이나 치료를 하지 않는 비의료 운동센터입니다.
 
-## 🌿 브랜드 아이덴티티 & 디자인 컨셉
-- **Slogan**: "몸과 마음의 본질적인 흐름(Flow)을 회복하는 시간"
-- **Color Mood**: 리치 포레스트 그린(`--color-forest-deep`), 세이지 그린(`--color-sage`), 소프트 아이보리/크림(`--color-bg-ivory`), 어스 웜 클레이(`--color-clay`)
-- **Typography**: Pretendard(국문 최적 가독성) + Plus Jakarta Sans(영문 하이엔드 웰니스 감성)
-- **Key Characteristics**:
-  - 물리치료사 출신 대표 강사의 해부학적 전문성
-  - Level 0(가장 낮은 단계)부터 시작하는 안전한 맞춤 설계
-  - 100% 프라이빗 1:1 예약제 독립 운동 공간
-  - 수면·호흡·영양·심리·운동을 연결하는 5-Pillar 라이프스타일 케어
+- 주소: 서울 마포구 백범로20길 24-5, 4층 (6호선 대흥역 3번 출구 도보 3분)
+- 운영시간: 평일 10:00~21:00, 토요일 10:00~15:00, 일요일·공휴일 휴무
+- 수업료와 환불 기준: https://www.somaflow.kr/programs/
+- 무료 체험·상담 신청: https://www.somaflow.kr/contact/
+
+운영시간과 수업료는 홈페이지에 적힌 내용이 기준입니다.
 
 ---
 
-## 🚀 주요 기능 및 인터랙션
-1. **Interactive Navigation & Responsive Drawer**:
-   - 스크롤 시 반투명 글래스모피즘 블러 효과
-   - 모바일 전용 슬라이드 아웃 드로어 메뉴
-2. **5-Pillar Wellness System**:
-   - 수면, 호흡, 영양, 심리, 운동 5대 핵심 가치 카드
-3. **Programs Tab Switcher**:
-   - 근골격계 운동 (기능 개선 및 체형 정렬)
-   - 퍼스널 트레이닝 (맞춤형 근력 증진)
-4. **Facility Photo Gallery & Lightbox Modal**:
-   - 실제 스튜디오 사진 5종과 대표 프로필 그리드 배치
-   - 클릭 시 고화질 확대 라이트박스 뷰어 지원
-5. **Interactive Self-Assessment**:
-   - "나에게 소마플로우가 필요할까요?" 4가지 체크리스트 실시간 피드백
-6. **Location & Direct Links**:
-   - 네이버 톡톡 실시간 문의 URL 연동
-   - 네이버 지도 / 플레이스 바로가기
-   - 지하철(대흥역 3번 출구) 및 운영시간 안내
-7. **Consultation Form & Floating Quick Action Bar**:
-   - 1:1 방문 상담 신청 폼
-   - 모바일/데스크톱 하단 플로팅 퀵 버튼
-8. **Compliance & Legal Notice**:
-   - 비의료기관 필수 법적 고지문 원문 완벽 반영
+## 폴더 구조
 
----
-
-## 📁 디렉토리 구조
 ```
-somaflow/
-├── index.html              # 메인 (짧은 소개 + 각 페이지 바로가기)
-├── about/index.html        # 브랜드 이야기
-├── method/index.html       # 운동 철학
-├── coach/index.html        # 코치 소개
-├── programs/index.html     # 프로그램
-├── studio/index.html       # 스튜디오 공간
-├── guide/index.html        # 이용 안내 (진행 과정 · 셀프 체크 · FAQ)
-├── location/index.html     # 오시는 길 · 운영시간
-├── contact/index.html      # 상담 신청
-├── package.json            # Vite 환경 및 패키지 설정
-├── README.md               # 프로젝트 안내 문서
-├── css/
-│   └── style.css           # 커스텀 웰니스 스타일시트
-├── js/
-│   └── main.js             # 탭, 라이트박스, 아코디언 등 인터랙션 스크립트
-└── public/
-    └── images/             # 실제 스튜디오 고해상도 사진 에셋
-        ├── hero_cover.png
-        ├── facility_01.png
-        ├── facility_02.png
-        ├── facility_03.png
-        ├── facility_04.png
-        ├── facility_05.png
-        ├── facility_06.png
-        └── facility_07.png
+index.html                메인
+about/ method/ coach/     브랜드 이야기 · 운동 철학 · 코치 소개
+programs/ studio/         프로그램과 수업료 · 스튜디오 공간
+guide/ location/ contact/ 이용 안내(FAQ) · 오시는 길 · 상담 신청
+notes/                    움직임 노트 (글 목록과 글)
+404.html                  없는 주소로 들어왔을 때 보이는 화면
+css/style.css             전체 스타일
+js/main.js, js/icons.js   동작, 아이콘
+google_apps_script.js     상담 신청 저장·알림용 구글 스크립트 (따로 배포)
+sitemap.xml, rss.xml      검색엔진에 제출하는 페이지 목록과 새 글 목록
+llms.txt                  AI가 읽기 쉬운 매장 정보 요약
+vercel.json               배포·보안 설정
 ```
 
----
+## 내용을 바꿀 때
 
-## 💻 실행 및 확인 방법
+- **주소, 전화번호, 운영시간, 수업료**는 여러 곳에 들어 있습니다. 한 곳만 바꾸면 검색 결과마다 정보가 달라지므로, 먼저 어디에 있는지 찾아 모두 바꿉니다.
 
-페이지끼리 `/about/` 같은 주소로 연결되어 있어, 파일을 더블 클릭하지 말고 로컬 서버로 열어야 합니다.
-메뉴와 푸터(주소·전화번호·운영시간)는 모든 페이지에 들어 있으므로 바꿀 때 전체 페이지를 함께 수정하세요.
+  ```bash
+  grep -rln "99,000" --include="*.html" --include="llms.txt" .
+  ```
+
+- 수업료는 쉼표 없는 숫자(`"price": "99000"`)로도 `programs/index.html`의 검색엔진용 정보에 들어 있습니다.
+- 새 페이지를 만들면 `sitemap.xml`에, 새 글이면 `notes/index.html`과 `rss.xml`에도 추가합니다.
+- 이 저장소는 공개되어 있습니다. 비밀번호, 토큰, 고객 정보는 올리지 않습니다.
+
+## 내 컴퓨터에서 보기
+
+페이지끼리 `/about/` 같은 주소로 연결되어 있어, 파일을 더블 클릭하지 말고 로컬 서버로 엽니다.
 
 ```bash
-# Python 내장 서버로 실행할 경우 (기본 4173 포트 구동 중)
 python3 -m http.server 4173
-
-# 또는 Vite 개발 서버 실행
-npm install
-npm run dev
 ```
-브라우저에서 `http://localhost:4173`으로 접속하여 확인하실 수 있습니다.
+
+브라우저에서 `http://localhost:4173`으로 접속합니다.

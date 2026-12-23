@@ -1,11 +1,10 @@
 /* SOMAFLOW Studio — Inspired by LUCIER (lucier.kr) Warm Editorial Luxury & Holistic Wellness */
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&display=swap');
+/* 글꼴은 각 페이지 <head>에서 불러옵니다 (Pretendard Variable, Cormorant Garamond) */
 
 :root {
   /* Lucier-inspired Font Stack */
-  --lcx-font-sans: 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --lcx-font-serif: 'Cormorant Garamond', 'Pretendard', Georgia, serif;
+  --lcx-font-sans: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --lcx-font-serif: 'Cormorant Garamond', 'Pretendard Variable', 'Pretendard', Georgia, serif;
 
   /* Backgrounds & Warm Surfaces */
   --lcx-bg: #FCFBF8;
@@ -2057,6 +2056,305 @@ input, textarea, select {
   flex-direction: column;
   align-items: center;
   gap: 20px;
+}
+
+/* ==========================================================================
+   한눈에 보기 & 움직임 노트
+   ========================================================================== */
+#glance {
+  scroll-margin-top: 110px;
+}
+
+.glance-list {
+  max-width: 820px;
+  margin: 0 auto;
+  border-top: 2px solid var(--lcx-ink);
+}
+
+.glance-list > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 18px 8px;
+  border-bottom: 1px solid var(--lcx-line);
+}
+
+.glance-list dt {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.glance-list dd {
+  font-size: 14.5px;
+  color: var(--lcx-soft);
+  line-height: 1.8;
+}
+
+.glance-list a,
+.note-body a {
+  color: var(--lcx-gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.glance-list a {
+  white-space: nowrap;
+  margin-left: 4px;
+}
+
+.faq-heading {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: var(--lcx-inner);
+  margin: 0 auto;
+}
+
+.note-card {
+  display: block;
+  padding: 28px 24px;
+  background: var(--lcx-surface);
+  border: 1px solid var(--lcx-line);
+  border-radius: var(--lcx-radius-md);
+  transition: border-color var(--lcx-dur) ease, box-shadow var(--lcx-dur) ease;
+}
+
+.note-card:hover {
+  border-color: var(--lcx-gold-light);
+  box-shadow: var(--lcx-shadow-sm);
+}
+
+.note-card:focus-visible {
+  outline: 2px solid var(--lcx-gold);
+  outline-offset: 3px;
+}
+
+.note-card-title {
+  text-wrap: balance;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--lcx-ink);
+  margin-bottom: 8px;
+}
+
+.notes-related {
+  padding-top: 0;
+  padding-bottom: 24px;
+}
+
+.notes-related-title {
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.notes-more {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.note-article {
+  max-width: 768px;
+  padding-top: 40px;
+  padding-bottom: 88px;
+}
+
+.note-breadcrumb {
+  font-size: 13px;
+  color: var(--lcx-soft);
+  margin-bottom: 32px;
+}
+
+.note-breadcrumb a:hover {
+  color: var(--lcx-gold-deep);
+}
+
+.note-article h1 {
+  text-wrap: balance;
+  font-size: clamp(25px, 3.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.note-meta {
+  font-size: 13.5px;
+  color: var(--lcx-soft);
+  margin-bottom: 32px;
+}
+
+.note-summary {
+  background: var(--lcx-bg-tint);
+  border: 1px solid var(--lcx-line-gold);
+  border-radius: var(--lcx-radius-md);
+  padding: 24px 26px;
+  margin-bottom: 32px;
+}
+
+.note-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--lcx-radius-md);
+  margin-bottom: 40px;
+}
+
+.note-summary,
+.note-body {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.note-body h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 48px 0 16px;
+}
+
+.note-body > h2:first-child {
+  margin-top: 0;
+}
+
+.note-body h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 28px 0 6px;
+}
+
+.note-body p {
+  margin-bottom: 16px;
+}
+
+.note-summary ul,
+.note-body ul,
+.note-body ol {
+  padding-left: 22px;
+  margin-bottom: 18px;
+}
+
+.note-summary p {
+  margin-bottom: 6px;
+}
+
+.note-summary ul,
+.note-caution ul {
+  margin-bottom: 0;
+}
+
+.note-summary li,
+.note-body li {
+  margin-bottom: 8px;
+}
+
+.note-caution {
+  background: #FDF3EE;
+  border: 1px solid #EBCDBE;
+  border-radius: var(--lcx-radius-md);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+
+.note-caution p {
+  margin-bottom: 8px;
+}
+
+.note-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.note-body table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  border-top: 2px solid var(--lcx-ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.note-body th,
+.note-body td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--lcx-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.note-body thead th {
+  font-size: 13.5px;
+  color: var(--lcx-soft);
+}
+
+.note-body tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.note-sources h2 {
+  font-size: 17px;
+}
+
+.note-sources ul {
+  font-size: 14px;
+}
+
+.note-disclaimer {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lcx-line);
+  font-size: 13.5px;
+  color: var(--lcx-soft);
+}
+
+/* 글이 3n+1개일 때 첫 글을 한 줄로 넓혀 마지막 줄에 하나만 남지 않게 합니다 */
+.note-card:first-child:nth-last-child(3n+1) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1024px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .glance-list > div {
+    grid-template-columns: 76px 1fr;
+    gap: 10px;
+    padding: 16px 2px;
+  }
+  .note-article {
+    padding-top: 26px;
+    padding-bottom: 64px;
+  }
+  .note-breadcrumb {
+    margin-bottom: 24px;
+  }
+  .note-body h2 {
+    font-size: 20px;
+    margin-top: 40px;
+  }
+  .note-summary,
+  .note-caution {
+    padding: 20px 18px;
+  }
+  .note-body table {
+    min-width: 0;
+    font-size: 14px;
+  }
+  .note-body th,
+  .note-body td {
+    padding: 12px 8px;
+  }
 }
 
 /* Responsive Breakpoints */
