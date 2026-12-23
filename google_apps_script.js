@@ -5,7 +5,7 @@
  *
  * [기능]
  * 1. 웹사이트(https://somaflow.kr)에서 고객이 1:1 상담을 신청하면
- *    구글 스프레드시트에 [접수일시, 성함, 연락처, 관심 프로그램, 희망 시간대, 문의내용, 상담상태]가 자동 저장됩니다.
+ *    구글 스프레드시트에 [접수일시, 성함, 연락처, 관심 프로그램, 희망 시간대, 문의내용, 상담상태, 알게 된 경로]가 자동 저장됩니다.
  * 2. 동시에 운영자 텔레그램으로 바로 알림이 가고(연결한 경우),
  *    운영자 이메일(NOTIFY_EMAIL)로도 알림 메일이 발송됩니다.
  *
@@ -63,6 +63,19 @@ const ALLOWED_TIME = [
   "평일 저녁 (17:00 ~ 21:00)",
   "토요일 (10:00 ~ 15:00)"
 ];
+// 홈페이지 상담 폼(contact/index.html)의 선택지와 글자가 똑같아야 저장됩니다.
+const ALLOWED_SOURCE = [
+  "ChatGPT 등 AI 검색",
+  "네이버 검색 · 지도",
+  "구글 검색 · 지도",
+  "당근",
+  "운동닥터",
+  "인스타그램",
+  "지인 소개",
+  "지나가다가 보고",
+  "기타"
+];
+const SOURCE_HEADER = "알게 된 경로";
 
 // 문자열 정리: 제어문자 제거, 앞뒤 공백 제거, 길이 제한
 function cleanText(value, maxLen, keepNewlines) {
@@ -172,6 +185,16 @@ function connectTelegram() {
     "이제 [배포] → [배포 관리] → 연필 → 버전: 새 버전 → [배포]로 다시 배포해 주세요.");
 }
 
+// "알게 된 경로" 열 번호를 찾습니다. 없으면 기존 열을 건드리지 않고 맨 오른쪽에 새로 만듭니다.
+function getSourceColumn(sheet) {
+  const lastCol = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  const found = headers.indexOf(SOURCE_HEADER);
+  if (found >= 0) return found + 1;
+  sheet.getRange(1, lastCol + 1).setValue(SOURCE_HEADER).setFontWeight("bold").setBackground("#F5EFE2");
+  return lastCol + 1;
+}
+
 function jsonResponse(status, message) {
   return ContentService
     .createTextOutput(JSON.stringify({ status: status, message: message }))
@@ -204,6 +227,7 @@ function doPost(e) {
     const phone = normalizePhone(data.phone);
     const interest = ALLOWED_INTEREST.indexOf(data.interest) >= 0 ? data.interest : "(미선택)";
     const time = ALLOWED_TIME.indexOf(data.time) >= 0 ? data.time : "(미선택)";
+    const source = ALLOWED_SOURCE.indexOf(data.source) >= 0 ? data.source : "(미선택)";
     const message = cleanText(data.message, MAX_LEN.message, true) || "-";
 
     if (data.consent !== true && data.consent !== "true") {
@@ -257,6 +281,14 @@ function doPost(e) {
       "신규 접수"
     ]);
 
+    // 알게 된 경로 저장 (실패해도 접수는 이미 저장되었으므로 계속 진행합니다)
+    try {
+      const row = sheet.getLastRow();
+      sheet.getRange(row, getSourceColumn(sheet)).setValue(source);
+    } catch (err) {
+      console.error("알게 된 경로 저장 중 오류", err);
+    }
+
     cache.put(bucket, String(count + 1), RATE_LIMIT_WINDOW_SEC);
     cache.put(dupKey, "1", DUPLICATE_WINDOW_SEC);
     lock.releaseLock();
@@ -268,6 +300,7 @@ function doPost(e) {
         "<b>" + escapeHtml(name) + "</b>님 · <code>" + escapeHtml(phone) + "</code>\n" +
         "관심: " + escapeHtml(interest) + "\n" +
         "희망 시간: " + escapeHtml(time) + "\n" +
+        "알게 된 경로: " + escapeHtml(source) + "\n" +
         "문의: " + escapeHtml(message) + "\n\n" +
         "접수 " + escapeHtml(timestamp.slice(0, 16))
       );
@@ -285,6 +318,7 @@ function doPost(e) {
         tel: phone.replace(/\D/g, ""),
         interest: escapeHtml(interest),
         time: escapeHtml(time),
+        source: escapeHtml(source),
         message: escapeHtml(message)
       };
       const subject = `[소마플로우 상담신청] ${name}님 (${phone}) 1:1 방문 상담이 접수되었습니다.`;
@@ -312,6 +346,10 @@ function doPost(e) {
             <tr>
               <td style="padding: 12px 14px; border-bottom: 1px solid #EFE8D6; font-weight: bold; color: #7A7168;">희망 시간대</td>
               <td style="padding: 12px 14px; border-bottom: 1px solid #EFE8D6;">${h.time}</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 14px; border-bottom: 1px solid #EFE8D6; font-weight: bold; color: #7A7168;">알게 된 경로</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid #EFE8D6;">${h.source}</td>
             </tr>
             <tr>
               <td style="padding: 12px 14px; font-weight: bold; color: #7A7168;">문의 및 고민부위</td>
