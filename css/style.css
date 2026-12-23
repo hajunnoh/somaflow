@@ -1159,27 +1159,23 @@ input, textarea, select {
   line-height: 1.8;
 }
 
-.review-card {
+.review-score {
   text-align: center;
-}
-
-.review-card strong {
-  display: block;
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--lcx-gold);
-}
-
-.review-card span {
   font-size: 15px;
 }
 
+.review-score strong {
+  display: block;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--lcx-gold);
+}
+
 .review-note {
-  text-align: center;
   font-size: 12.5px;
   color: var(--lcx-soft);
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 #five-flow,
