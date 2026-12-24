@@ -1,26 +1,27 @@
 # 소마플로우 PT 스튜디오 (SOMAFLOW, SomaFlow PT Studio)
 
-> 서울 마포구 대흥역 근처의 1:1 예약제 PT 스튜디오입니다. 물리치료사 면허를 가진 노하준 대표 코치가 몸 상태와 움직임을 먼저 살피고 모든 수업을 직접 지도합니다. 진단, 치료, 물리치료를 제공하지 않는 비의료 운동센터입니다.
+> 서울 마포구 대흥역 근처의 1:1 예약제 PT 스튜디오입니다. 물리치료사 면허를 가진 노하준 대표 코치가 몸 상태와 움직임을 먼저 살피고 모든 수업을 직접 지도합니다. 병원을 다녀도 불편함이 남은 분, 치료가 끝난 뒤 다시 운동으로 돌아가려는 분이 병원과 운동 사이에서 다시 움직이는 법을 배우는 곳입니다.
 
 ## 기본 정보 (2026년 12월 기준)
 
+- 업종: 1:1 예약제 운동센터 (의료기관 아님)
 - 주소: 서울 마포구 백범로20길 24-5, 4층 (대흥동 436-1)
 - 교통: 6호선 대흥역 3번 출구 도보 3분, 공덕역 도보 약 15분, 5호선 마포역 2번 출구 도보 약 14분
 - 운영시간: 평일 10:00~21:00, 토요일 10:00~15:00, 일요일·공휴일 휴무, 100% 사전 예약제
 - 전화: 010-5714-9512
-- 코치: 노하준 대표 코치 (물리치료사 면허, 생활스포츠지도사 2급, 대한물리치료사협회 정회원)
+- 코치: 노하준 대표 코치 (물리치료사 면허, 생활스포츠지도사 2급, 대한물리치료사협회 정회원, 보디빌딩·주짓수 대회 입상)
 - 수업: 1:1 퍼스널 트레이닝, 1회 50분 (회복, 근력·체력, 퍼포먼스 중 목적에 맞춰 진행)
 - 수업료(부가세 포함): 첫 체험 1회 무료, 1회 99,000원, 10회 890,000원, 20회 1,680,000원. 체험 당일 등록 시 5% 할인
 - 이용권 유효기간: 등록 후 첫 수업일부터 10회 70일, 20회 140일
 - 주차: 인근 삼부골든타워 오피스텔(마포구 독막로 295) 주차장 2시간 지원, 스튜디오까지 도보 약 5분
 - 편의시설: 샤워실, 개별 탈의 공간, 반려동물 동반 가능
-- 어울리는 분: 불편함 때문에 운동을 미뤄온 분, 운동이 처음인 분, 의료진 확인을 거쳐 일상 운동으로 돌아가려는 분, 러닝 등 좋아하는 운동을 더 잘하고 싶은 분
+- 어울리는 분: 여러 병원을 다녀봤지만 여전히 불편한 분, 치료는 끝났는데 몸에 자신이 없는 분, 운동이 처음인 분, 러닝 등 좋아하는 운동을 더 잘하고 싶은 분
 
 ## 주요 페이지
 
 - [프로그램과 수업료](https://www.somaflow.kr/programs/): 세 가지 방향, 가격, 환불 기준
 - [코치 소개](https://www.somaflow.kr/coach/): 면허, 자격, 교육, 운동 경력
-- [이용 안내와 자주 묻는 질문](https://www.somaflow.kr/guide/): 진행 과정, 면허 여부, 수업 시간, 유효기간, 환불, 위치, 주차
+- [이용 안내와 자주 묻는 질문](https://www.somaflow.kr/guide/): 진행 과정, 일반 PT와 다른 점, 면허 여부, 수업 시간, 유효기간, 환불, 위치, 주차
 - [오시는 길](https://www.somaflow.kr/location/): 주소, 주변 역에서 걷는 시간, 주차, 운영시간
 - [무료 체험·상담 신청](https://www.somaflow.kr/contact/): 온라인 신청, 네이버 톡톡, 전화
 - [운동 철학](https://www.somaflow.kr/method/): Sense · Move · Build
@@ -29,13 +30,13 @@
 
 ## 움직임 노트
 
-- [허리 통증이 있을 때 PT, 시작하기 전에 확인할 것](https://www.somaflow.kr/notes/back-pain-before-pt/)
-- [물리치료사 출신 PT는 무엇이 다를까? 물리치료와 PT의 차이](https://www.somaflow.kr/notes/physical-therapist-pt/)
+- [병원을 다녀도 허리가 그대로라면, 이제 움직임을 볼 차례입니다](https://www.somaflow.kr/notes/back-pain-before-pt/)
+- [물리치료사 출신 PT는 무엇이 다를까? 병원과 운동 사이를 잇는 일](https://www.somaflow.kr/notes/physical-therapist-pt/)
 - [1:1 PT가 처음이라면: 체험 수업에서 물어볼 질문과 가격 비교법](https://www.somaflow.kr/notes/first-pt-trial-checklist/)
-- [오래 앉아 일하는 직장인의 목·어깨 뻐근함, 운동은 어떻게 시작할까?](https://www.somaflow.kr/notes/desk-worker-neck-shoulder/)
-- [수술이나 부상 후 운동 복귀, 언제 어떻게 시작할까?](https://www.somaflow.kr/notes/exercise-after-injury-surgery/)
+- [풀어도 다시 뭉치는 목과 어깨, 직장인은 운동을 이렇게 시작하세요](https://www.somaflow.kr/notes/desk-worker-neck-shoulder/)
+- [치료는 끝났는데 몸이 예전 같지 않다면: 수술·부상 후 운동 복귀](https://www.somaflow.kr/notes/exercise-after-injury-surgery/)
 - [러닝을 오래 즐기고 싶다면: 러너를 위한 근력 운동 시작하기](https://www.somaflow.kr/notes/running-strength-training/)
-- [무릎이 불편할 때 하체 운동, 해도 될까? 시작 전에 확인할 것](https://www.somaflow.kr/notes/knee-discomfort-lower-body/)
+- [무릎이 불편할 때 하체 운동, 피하지 말고 이렇게 시작하세요](https://www.somaflow.kr/notes/knee-discomfort-lower-body/)
 - [PT는 일주일에 몇 번이 좋을까? 10회와 20회 고르는 법](https://www.somaflow.kr/notes/pt-times-per-week/)
 - [PT와 필라테스, 무엇이 다르고 나에게는 무엇이 맞을까?](https://www.somaflow.kr/notes/pt-vs-pilates/)
-- [부모님 근력 운동, 60대 이후에 시작할 때 확인할 것](https://www.somaflow.kr/notes/strength-training-after-60/)
+- [부모님 근력 운동, 60대 이후에 시작해도 늦지 않습니다](https://www.somaflow.kr/notes/strength-training-after-60/)

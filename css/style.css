@@ -735,7 +735,7 @@ input, textarea, select {
   display: grid;
   grid-template-columns: 320px 1fr;
   gap: 56px;
-  align-items: center;
+  align-items: start;
   max-width: var(--lcx-inner);
   margin: 0 auto;
 }
@@ -764,6 +764,26 @@ input, textarea, select {
   font-size: 15px;
   color: var(--lcx-soft);
   margin-bottom: 28px;
+}
+
+/* 코치가 직접 건네는 말 */
+.director-message {
+  margin-bottom: 32px;
+}
+
+.director-message p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--lcx-ink);
+  margin-bottom: 14px;
+}
+
+.director-message p:last-child {
+  margin-bottom: 0;
+}
+
+.director-message strong {
+  font-weight: 600;
 }
 
 .director-groups {
@@ -1622,14 +1642,6 @@ input, textarea, select {
   color: var(--lcx-gold-deep);
 }
 
-.footer-legal-box {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--lcx-line-ftr);
-  font-size: 12px;
-  color: var(--lcx-soft);
-  line-height: 1.75;
-}
-
 .footer-bottom {
   padding-top: 24px;
   display: flex;
@@ -2214,6 +2226,15 @@ input, textarea, select {
   margin-bottom: 32px;
 }
 
+.note-meta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.note-meta a:hover {
+  color: var(--lcx-gold-deep);
+}
+
 .note-summary {
   background: var(--lcx-bg-tint);
   border: 1px solid var(--lcx-line-gold);
@@ -2241,6 +2262,10 @@ input, textarea, select {
   font-weight: 600;
   line-height: 1.45;
   margin: 48px 0 16px;
+}
+
+.note-body h2[id] {
+  scroll-margin-top: 110px;
 }
 
 .note-body > h2:first-child {
@@ -2328,14 +2353,6 @@ input, textarea, select {
 
 .note-sources ul {
   font-size: 14px;
-}
-
-.note-disclaimer {
-  margin-top: 32px;
-  padding-top: 20px;
-  border-top: 1px solid var(--lcx-line);
-  font-size: 13.5px;
-  color: var(--lcx-soft);
 }
 
 /* 글이 3n+1개일 때 첫 글을 한 줄로 넓혀 마지막 줄에 하나만 남지 않게 합니다 */
@@ -2531,7 +2548,7 @@ input, textarea, select {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 389px) {
   .top-banner {
     flex-direction: column;
     gap: 0;
