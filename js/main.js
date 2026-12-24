@@ -69,19 +69,29 @@ function initSomaflow() {
   const drawerClose = document.querySelector('.drawer-close');
   const mobileLinks = document.querySelectorAll('.mobile-drawer a');
 
-  function openDrawer() {
+  // 키보드로 열고 닫을 때만 선택 위치를 옮깁니다. (손가락으로 누르면 e.detail이 1 이상)
+  function openDrawer(e) {
     if (!mobileDrawer) return;
     mobileDrawer.classList.add('active');
     document.body.style.overflow = 'hidden';
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
+    if (drawerClose && e && e.detail === 0) drawerClose.focus({ preventScroll: true });
   }
 
-  function closeDrawer() {
-    if (!mobileDrawer) return;
+  function closeDrawer(e) {
+    if (!mobileDrawer || !mobileDrawer.classList.contains('active')) return;
     mobileDrawer.classList.remove('active');
     document.body.style.overflow = '';
+    if (mobileToggle) {
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      if (e && (e.type === 'keydown' || e.detail === 0)) mobileToggle.focus({ preventScroll: true });
+    }
   }
 
-  if (mobileToggle) mobileToggle.addEventListener('click', openDrawer);
+  if (mobileToggle) {
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    mobileToggle.addEventListener('click', openDrawer);
+  }
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
   if (mobileDrawer) {
     mobileDrawer.addEventListener('click', (e) => {
@@ -168,39 +178,63 @@ function initSomaflow() {
     });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      closeModal();
+      closeDrawer(e);
+    }
   });
 
   // 6. FAQ Accordion
   const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
+  faqItems.forEach((item, index) => {
     const question = item.querySelector('.faq-question');
     const answer = item.querySelector('.faq-answer');
+    if (!question || !answer) return;
 
-    if (question && answer) {
-      question.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
+    // 첫 질문은 열어 둡니다.
+    item.classList.toggle('active', index === 0);
+    question.setAttribute('aria-expanded', String(index === 0));
+    setFaqLinks(answer, index === 0);
+    if (index === 0) answer.style.maxHeight = 'none';
 
-        faqItems.forEach(otherItem => {
-          otherItem.classList.remove('active');
-          const otherAns = otherItem.querySelector('.faq-answer');
-          if (otherAns) otherAns.style.maxHeight = null;
-        });
+    question.addEventListener('click', () => {
+      const isOpen = item.classList.contains('active');
+      faqItems.forEach(closeFaq);
 
-        if (!isOpen) {
-          item.classList.add('active');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-        }
-      });
-    }
+      if (!isOpen) {
+        item.classList.add('active');
+        question.setAttribute('aria-expanded', 'true');
+        setFaqLinks(answer, true);
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+
+    // 다 열린 뒤에는 높이 제한을 풀어, 화면을 돌리거나 글자를 키워도 답이 잘리지 않게 합니다.
+    answer.addEventListener('transitionend', (e) => {
+      if (e.target === answer && e.propertyName === 'max-height' && item.classList.contains('active')) {
+        answer.style.maxHeight = 'none';
+      }
+    });
   });
 
-  // Open first FAQ by default
-  if (faqItems.length > 0) {
-    const firstItem = faqItems[0];
-    const firstAns = firstItem.querySelector('.faq-answer');
-    firstItem.classList.add('active');
-    if (firstAns) firstAns.style.maxHeight = firstAns.scrollHeight + 'px';
+  function closeFaq(item) {
+    const question = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    if (!question || !answer || !item.classList.contains('active')) return;
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+    void answer.offsetHeight; // 지금 높이에서부터 접히게
+    item.classList.remove('active');
+    question.setAttribute('aria-expanded', 'false');
+    setFaqLinks(answer, false);
+    answer.style.maxHeight = '';
+  }
+
+  // 닫힌 답 안의 링크는 키보드로 선택되지 않게 합니다. (글자는 그대로 읽힙니다)
+  function setFaqLinks(answer, open) {
+    answer.querySelectorAll('a').forEach(link => {
+      if (open) link.removeAttribute('tabindex');
+      else link.tabIndex = -1;
+    });
   }
 
   // 7. Interactive Self-Checklist
@@ -236,8 +270,26 @@ function initSomaflow() {
   const submitBtn = document.getElementById('consult-submit-btn');
 
   if (consultForm) {
+    // 휴대폰 자동 완성이 +82 10-1234-5678처럼 채우면 010-1234-5678로 바꿉니다.
+    const phoneField = document.getElementById('client-phone');
+    if (phoneField) {
+      const toLocalPhone = () => {
+        const local = phoneField.value.replace(/^\s*(?:\+|00)?82[\s-]*0?(?=\d[\d\s-]{7,}$)/, '0');
+        if (local !== phoneField.value) phoneField.value = local;
+      };
+      phoneField.addEventListener('input', toLocalPhone);
+      phoneField.addEventListener('change', toLocalPhone);
+    }
+
+    // 결과 안내를 화면 읽기 프로그램도 읽을 수 있게 합니다. (내용이 없을 때는 자리를 차지하지 않습니다)
+    if (consultFeedback) {
+      consultFeedback.setAttribute('role', 'status');
+      consultFeedback.style.display = 'block';
+    }
+
     consultForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitBtn && submitBtn.disabled) return; // 보내는 중에는 다시 보내지 않습니다.
       const nameInput = document.getElementById('client-name');
       const phoneInput = document.getElementById('client-phone');
       const interestInput = document.getElementById('client-interest');
@@ -296,10 +348,9 @@ function initSomaflow() {
 
         if (accepted) {
           if (consultFeedback) {
-            consultFeedback.style.display = 'block';
             consultFeedback.innerHTML = `
               <div style="background: #FBF7EC; border: 1px solid #C9A84C; border-radius: 10px; padding: 18px 20px; margin-top: 16px; color: #2B2724; font-size: 13.5px; line-height: 1.7;">
-                <strong style="color: #A8862B; font-size: 14.5px;">✓ ${safeName}님의 1:1 방문 상담 신청이 정상 접수되었습니다.</strong><br>
+                <strong style="color: #8A6D1F; font-size: 14.5px;">✓ ${safeName}님의 1:1 방문 상담 신청이 정상 접수되었습니다.</strong><br>
                 남겨주신 연락처(<strong>${safePhone}</strong>)로 빠르게 안내 연락드리겠습니다.
               </div>
             `;
@@ -322,7 +373,6 @@ function initSomaflow() {
             const guide = copied
               ? '아래 버튼으로 네이버 톡톡 상담창을 열고, 입력란에 붙여넣어 전송해 주세요.'
               : `<span style="display: block; white-space: pre-wrap; user-select: all; -webkit-user-select: all; background: #FFFFFF; border: 1px solid #E6DECE; border-radius: 8px; padding: 12px 14px; margin-top: 10px;">${escapeHtml(summary)}</span>`;
-            consultFeedback.style.display = 'block';
             consultFeedback.innerHTML = `
               <div style="background: #FBF7EC; border: 1px solid #C9A84C; border-radius: 10px; padding: 18px 20px; margin-top: 16px; color: #2B2724; font-size: 13.5px; line-height: 1.7;">
                 ${failNotice ? `<span style="display: block; margin-bottom: 6px;">${escapeHtml(failNotice)}</span>` : ''}
@@ -343,6 +393,8 @@ function initSomaflow() {
           submitBtn.disabled = false;
           submitBtn.innerHTML = originalBtnText;
         }
+        // 결과 안내가 화면 아래나 톡톡 버튼 뒤에 가려지지 않게 가운데로 옮깁니다.
+        if (consultFeedback && consultFeedback.innerHTML) consultFeedback.scrollIntoView({ block: 'center' });
       }
     });
   }
