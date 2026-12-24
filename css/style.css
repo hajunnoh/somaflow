@@ -691,6 +691,7 @@ input, textarea, select {
 }
 
 /* 가운데 정렬한 문장의 마지막 한 단어만 다음 줄로 떨어지지 않게 */
+.hero-subtitle,
 .section-subtitle,
 .statement-body {
   text-wrap: balance;
