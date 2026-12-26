@@ -2918,9 +2918,18 @@ input, textarea, select {
   .dual-card + .dual-card {
     margin-top: 40px;
   }
+  .promise-card + .promise-card {
+    margin-top: 16px;
+  }
   .pillars-grid,
   .process-steps-wrapper {
     gap: 12px;
+  }
+  .location-grid {
+    gap: 16px;
+  }
+  .journal-gallery-grid {
+    gap: 36px;
   }
   .entry-grid {
     grid-template-columns: 1fr 1fr;
