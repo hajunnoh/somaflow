@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""올리기 전에 홈페이지 파일을 점검합니다. 문제가 있으면 목록을 보여 주고 1을 돌려줍니다.
+
+    python3 tools/check.py
+
+살피는 곳: 태그 짝, 제목 단계, 내부 링크와 글 안의 위치, 그림 파일과 크기·대체 글,
+검색엔진용 정보와 화면 글의 일치, RSS와 사이트맵, 운영시간·수업료처럼 여러 곳에 적힌 사실
+"""
+import glob, html, json, os, re, sys
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SITE = "https://www.somaflow.kr"; bad = []
+def chk(ok, msg):
+    if not ok: bad.append(msg)
+def rd(p): return open(p, encoding="utf-8").read()
+def text(h): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
+files = ["index.html", "404.html"] + sorted(glob.glob("*/index.html")) + sorted(glob.glob("notes/*/index.html"))
+arts = [f for f in files if re.match(r"notes/[^/]+/index\.html", f)]
+seen = {"제목": {}, "설명": {}}
+
+for f in files:
+    s = rd(f); vis = re.sub(r"<script.*?</script>|<!--.*?-->", "", s, flags=re.S)
+    for tag in "div section ul ol li p a h1 h2 h3 table tr td th strong span main footer figure picture nav details".split():
+        o, c = len(re.findall(rf"<{tag}[ >]", vis)), len(re.findall(rf"</{tag}>", vis)); chk(o == c, f"{f}: <{tag}> 여는 태그 {o}개, 닫는 태그 {c}개")
+    last = 0
+    for m in re.finditer(r"<h([1-6])[^>]*>(.*?)</h\1>", vis, re.S):
+        l = int(m.group(1)); chk(not last or l <= last + 1, f"{f}: 제목 단계가 h{last}에서 h{l}로 건너뜀 ({text(m.group(2))[:20]})"); last = l
+    chk(len(re.findall(r"<h1[ >]", vis)) == 1, f"{f}: h1은 하나여야 함")
+    for h in set(re.findall(r'(?:href|src)="(/[^"]*)"', s)):
+        u = urlparse(h); p = u.path.lstrip("/"); t = os.path.join(p, "index.html") if p == "" or p.endswith("/") else p
+        if not os.path.exists(t): bad.append(f"{f}: 없는 주소 {h}"); continue
+        if u.fragment and t.endswith(".html"): chk(f'id="{u.fragment}"' in rd(t), f"{f}: 없는 위치 {h}")
+    for h in set(re.findall(r'href="#([^"]+)"', vis)): chk(f'id="{h}"' in vis, f"{f}: 글 안에 없는 위치 #{h}")
+    for h in re.findall(r'srcset="([^"]*)"', s):
+        for u in (x.strip().split()[0] for x in h.split(",")): chk(os.path.exists(u.lstrip("/").split("?")[0]), f"{f}: 없는 그림 {u}")
+    for i in re.findall(r"<img[^>]*\ssrc=[^>]*>", vis): chk(all(a in i for a in ("alt=", "width=", "height=")), f"{f}: 그림에 alt, width, height가 모두 있어야 함 {i[:80]}")
+    t = re.search(r"<title>(.*?)</title>", s).group(1); d = re.search(r'<meta name="description" content="(.*?)">', s); d = d.group(1) if d else None
+    if f != "404.html":
+        for k, v in (("제목", t), ("설명", d)):
+            chk(v and v not in seen[k], f"{f}: {k}이 비었거나 {seen[k].get(v)}과 같음"); seen[k][v] = f
+        for k, v in (("og:title", t), ("og:description", d)): chk(f'property="{k}" content="{v}"' in s, f"{f}: {k}이 화면 정보와 다름 (sync.py를 실행하세요)")
+        u = SITE + "/" + f[:-len("index.html")]; chk(f'<link rel="canonical" href="{u}">' in s, f"{f}: 대표 주소가 {u}가 아님")
+    for b in re.findall(r'<script type="application/ld\+json">\n(.*?)\n  </script>', s, re.S):
+        try: g = json.loads(b)
+        except ValueError as e: bad.append(f"{f}: JSON-LD 형식 오류 {e}"); continue
+        body = text(re.search(r"<main.*?</main>", s, re.S).group(0))
+        for n in g.get("@graph", []):
+            if n["@type"] == "FAQPage":
+                for q in n["mainEntity"]: chk(q["name"] in body and q["acceptedAnswer"]["text"] in body, f"{f}: 자주 묻는 질문이 화면과 다름 ({q['name'][:24]})")
+            if n["@type"] == "Article":
+                chk(n["headline"] == text(re.search(r"<h1>(.*?)</h1>", s).group(1)), f"{f}: JSON-LD 제목이 화면과 다름"); chk(n["dateModified"] >= n["datePublished"], f"{f}: 수정일이 발행일보다 앞섬")
+
+lst = re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', rd("notes/index.html")); have = [f.split("/")[1] for f in arts]
+chk(sorted(lst) == sorted(have), f"글 목록과 글 폴더가 다름: {sorted(set(lst) ^ set(have))}")
+for name, pat in (("rss.xml", r"<link>https://www\.somaflow\.kr/notes/([\w-]+)/</link>"), ("sitemap.xml", r"<loc>https://www\.somaflow\.kr/notes/([\w-]+)/</loc>"), ("llms.txt", r"\(https://www\.somaflow\.kr/notes/([\w-]+)/\)")):
+    got = re.findall(pat, rd(name)); chk(sorted(got) == sorted(have), f"{name}에 빠졌거나 겹친 글: {sorted(set(got) ^ set(have)) or '겹침'}")
+for x in ("rss.xml", "sitemap.xml"):
+    try: ET.parse(x)
+    except ET.ParseError as e: bad.append(f"{x}: 형식 오류 {e}")
+chk(not re.search(r'(?:src|href)="/|srcset=', rd("rss.xml")), "rss.xml: 그림과 링크는 https://로 시작해야 함")
+for u in set(re.findall(r"<image:loc>" + re.escape(SITE) + r"/([^<]+)</image:loc>", rd("sitemap.xml"))): chk(os.path.exists(u.split("?")[0]), f"sitemap.xml: 없는 그림 {u}")
+
+# 여러 곳에 적힌 사실. 바꿀 때는 README의 '내용을 바꿀 때'를 참고해 모두 바꾸고, 여기도 함께 고친다
+FACTS = {"index.html": ["99,000원", "890,000원", "1,680,000원", "10:00 ~ 21:00", "10:00 ~ 15:00", "백범로20길 24-5"], "programs/index.html": ["99,000원", "890,000원", "1,680,000원", '"price": "99000"'],
+         "location/index.html": ["10:00 ~ 21:00", "10:00 ~ 15:00", "백범로20길 24-5", "010-5714-9512"], "llms.txt": ["99,000원", "890,000원", "1,680,000원", "10:00~21:00", "10:00~15:00", "010-5714-9512"]}
+for f, xs in FACTS.items():
+    s = rd(f)
+    for x in xs: chk(x in s, f"{f}: '{x}'이(가) 없음. 바뀐 값이라면 다른 곳도 함께 바꾸세요")
+
+print(f"{len(files)}쪽 점검, 문제 {len(bad)}건")
+for b in bad: print("  -", b)
+sys.exit(1 if bad else 0)

@@ -28,6 +28,8 @@ google_apps_script.js     상담 신청 저장·알림용 구글 스크립트 (�
 sitemap.xml, rss.xml      검색엔진에 제출하는 페이지 목록과 새 글 목록
 llms.txt                  AI가 읽기 쉬운 매장 정보 요약
 vercel.json               배포·보안 설정
+tools/                    글을 고친 뒤 쓰는 도구와 그림 원본 (홈페이지에는 올라가지 않음)
+.github/workflows/        새 글 주소를 네이버와 빙에 알리는 자동 실행
 ```
 
 ## 내용을 바꿀 때
@@ -39,7 +41,13 @@ vercel.json               배포·보안 설정
   ```
 
 - 수업료는 쉼표 없는 숫자(`"price": "99000"`)로도 `programs/index.html`의 검색엔진용 정보에 들어 있습니다.
-- 새 페이지를 만들면 `sitemap.xml`에, 새 글이면 `notes/index.html`과 `rss.xml`에도 추가합니다.
+- 글을 고치거나 새로 쓴 뒤에는 도구 두 개를 실행합니다. RSS, 사이트맵, 검색엔진용 정보가 글에 맞춰집니다. 새 글을 더하는 순서는 [tools/README.md](tools/README.md)에 있습니다.
+
+  ```bash
+  python3 tools/sync.py && python3 tools/check.py
+  ```
+
+- 글이 아닌 새 페이지를 만들면 `sitemap.xml`에도 추가합니다.
 - 이 저장소는 공개되어 있습니다. 비밀번호, 토큰, 고객 정보는 올리지 않습니다.
 
 ## 내 컴퓨터에서 보기

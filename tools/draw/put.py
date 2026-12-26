@@ -1,0 +1,53 @@
+"""그린 그림을 홈페이지 파일로 저장한다: python3 put.py 이름...   (이름 없이 실행하면 어느 글의 어느 그림인지 보여 준다)
+public/images/에 PC용(<파일>.webp, <파일>-960.webp)과 휴대폰용(<파일>-mobile.webp), 공유용(share-<글>.jpg)을 만든다.
+이미 올린 그림을 바꿀 때는 파일 이름을 새로 짓거나 주소 끝의 ?v= 숫자를 올린다. 방문자 화면에 이전 그림이 일주일까지 남기 때문이다."""
+import os, sys
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, "..", "..", "public", "images", "")
+# 이름: (글 폴더, 파일 이름, 글의 공유 이미지로도 쓰는가)
+NAMES = {
+    "forest": ("mapo-line6-forest-walks", "daeheung-line6-forest-map", True),
+    "shoulder": ("frozen-shoulder-exercise", "frozen-shoulder-three-stages", True),
+    "downhill": ("downhill-hiking-knee", "downhill-hiking-knee-4-weeks", True),
+    "barefoot": ("barefoot-walking-start", "barefoot-walking-4-weeks", True),
+    "newyear": ("new-year-exercise-habit", "new-year-exercise-4-weeks", True),
+    "injury": ("exercise-after-injury-surgery", "after-injury-four-steps", True),
+    "stenosis": ("spinal-stenosis-walking", "spinal-stenosis-walk-and-rest", True),
+    "sleep": ("sleep-light-rhythm", "sleep-day-light-order", True),
+    "ankle": ("ankle-sprain-balance", "ankle-sprain-walking-surfaces", True),
+    "disc": ("herniated-disc-exercise", "herniated-disc-symptom-signals", True),
+    "winter": ("winter-walking", "winter-walking-daylight", True),
+    "steps": ("how-many-steps-a-day", "daily-steps-curve", True),
+    "plantar": ("plantar-fasciitis-exercise", "plantar-fasciitis-morning-stretch", True),
+    "desk": ("desk-worker-neck-shoulder", "desk-neck-shoulder-exercises", True),
+    "tests": ("pain-with-normal-tests", "chronic-pain-four-roots", True),
+    "protein": ("protein-real-food", "protein-in-korean-meals", True),
+    "pelvic": ("pelvic-tilt-asymmetry", "leg-length-difference-trees", True),
+    "bones": ("osteoporosis-exercise", "osteoporosis-tree-in-the-wind", True),
+    "knee": ("knee-discomfort-lower-body", "squat-progression-for-knees", True),
+    "back": ("back-pain-before-pt", "back-pain-exercise-steps", True),
+    "senior": ("strength-training-after-60", "chair-exercises-for-seniors", True),
+    "run": ("running-strength-training", "strength-moves-for-runners", True),
+    "lift": ("osteoporosis-exercise", "osteoporosis-hip-hinge-lift", False),
+    "sarco": ("strength-training-after-60", "sarcopenia-home-check", False),
+    "discmoves": ("herniated-disc-exercise", "herniated-disc-relief-positions", False),
+    "shouldermoves": ("frozen-shoulder-exercise", "frozen-shoulder-exercises-by-stage", False),
+    "stenosismoves": ("spinal-stenosis-walking", "spinal-stenosis-home-exercises", False),
+    "pelvicmoves": ("pelvic-tilt-asymmetry", "hip-exercises-for-pelvis", False),
+    "anklemoves": ("ankle-sprain-balance", "ankle-balance-8-weeks", False),
+    "plantarmoves": ("plantar-fasciitis-exercise", "plantar-fasciitis-stretches", False),
+    "neckweek": ("desk-worker-neck-shoulder", "neck-shoulder-weekly-exercises", False),
+    "icewalk": ("winter-walking", "how-to-walk-on-ice", False),
+    "stepdown": ("downhill-hiking-knee", "step-down-exercise-knee", False),
+    "downwalk": ("downhill-hiking-knee", "how-to-walk-downhill", False),
+    "bodymap": ("(글 목록)", "find-by-body-part", False),
+}
+if __name__ == "__main__":
+    if not sys.argv[1:]:
+        for k, (a, f, s) in NAMES.items(): print(f"{k:15s} {a:32s} {f}" + ("  + 공유 이미지" if s else ""))
+    for k in sys.argv[1:]:
+        a, f, share = NAMES[k]; o = lambda x: Image.open(os.path.join(HERE, "out", f"{k}-{x}.png")).convert("RGB")
+        big = o("l"); big.save(D + f + ".webp", quality=86, method=6); big.resize((960, round(960 * big.height / big.width)), Image.LANCZOS).save(D + f + "-960.webp", quality=84, method=6)
+        o("p").save(D + f + "-mobile.webp", quality=86, method=6)
+        if share: o("s").save(D + f"share-{a}.jpg", quality=88, optimize=True, progressive=True)
+        print(k, "→", f, [os.path.getsize(D + f + e) // 1024 for e in (".webp", "-960.webp", "-mobile.webp")], "KB")

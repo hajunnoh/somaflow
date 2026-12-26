@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""글을 고치거나 새로 쓴 뒤, 함께 바뀌어야 하는 곳을 화면의 글(HTML)에 맞춥니다.
+
+    python3 tools/sync.py
+
+맞추는 곳
+  - 글마다 있는 '이 글의 순서'
+  - 검색엔진용 정보 (og 태그, JSON-LD, 수정한 시각)
+  - 글 목록과 '함께 읽으면 좋은 글' 카드의 제목, 부위 이름, 설명
+  - rss.xml, llms.txt, sitemap.xml
+
+글의 순서와 묶음, 카드의 부위 이름과 설명은 notes/index.html이 원본입니다.
+여러 번 실행해도 결과는 같습니다. 수정한 시각은 본문이 마지막 커밋과 다를 때만 새로 적습니다.
+"""
+import html, json, os, re, subprocess
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
+SITE = "https://www.somaflow.kr"
+KST = timezone(timedelta(hours=9))
+def now(): return datetime.now(KST).replace(microsecond=0)
+def rd(p): return open(ROOT + p, encoding="utf-8").read()
+def wr(p, s):
+    with open(ROOT + p, "w", encoding="utf-8", newline="") as f: f.write(s)
+def head(p, ref="HEAD"):
+    r = subprocess.run(["git", "-C", ROOT, "show", f"{ref}:{p}"], capture_output=True)
+    return r.stdout.decode("utf-8") if r.returncode == 0 else None
+def text(h): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
+LD = re.compile(r'(<script type="application/ld\+json">\n)(.*?)(\n  </script>)', re.S)
+def ld_get(s): return json.loads(LD.search(s).group(2))
+def ld_set(s, d):
+    out = json.dumps(d, ensure_ascii=False, indent=1)
+    return LD.sub(lambda m: m.group(1) + out + m.group(3), s, count=1)
+def node(d, *t): return next((g for g in d["@graph"] if g["@type"] in t), None)
+PAGES = ["index.html", "about/index.html", "method/index.html", "coach/index.html", "programs/index.html", "studio/index.html",
+         "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html"]
+def slugs():
+    """글 목록의 순서가 원본이다"""
+    return re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', rd("notes/index.html"))
+def arts(): return [f"notes/{x}/index.html" for x in slugs()]
+def allhtml(): return PAGES + arts() + ["404.html"]
+RE_H1 = re.compile(r"<h1>(.*?)</h1>")
+RE_SUM = re.compile(r'(<p><strong>먼저 요약하면</strong></p>\n      <ul>\n)(.*?)(      </ul>\n    </div>)', re.S)
+RE_BODY = re.compile(r'(<div class="note-body">\n)(.*?)(\n      <section class="note-faq" id="faq">)', re.S)
+RE_FAQ = re.compile(r'(<section class="note-faq" id="faq">\n        <h2>자주 묻는 질문</h2>\n)(.*?)(      </section>\n)', re.S)
+RE_SRC = re.compile(r'        <section class="note-sources".*?        </section>\n', re.S)
+def title_of(s): return re.search(r"<title>(.*?)</title>", s).group(1)
+def desc_of(s): return re.search(r'<meta name="description" content="(.*?)">', s).group(1)
+
+
+# 1. 글마다 '이 글의 순서'. 제목(h2)이 원본이다
+def make_toc(p):
+    s = rd(p)
+    s = re.sub(r'\n    <details class="note-toc">.*?</details>', "", s, flags=re.S)
+    a = s.index('<div class="note-body">')
+    b = s.index("<h2>참고 자료</h2>", a) if "<h2>참고 자료</h2>" in s else s.index("</article>", a)
+    body = re.sub(r'<h2 id="s\d+">', "<h2>", s[a:b]); items = []; k = 0
+    def num(m):
+        nonlocal k
+        if m.group(2) == "자주 묻는 질문":
+            assert 'id="faq"' in body, p
+            items.append(("faq", m.group(2))); return m.group(0)
+        k += 1
+        if m.group(1): items.append((m.group(1), m.group(2))); return m.group(0)
+        items.append((f"s{k}", m.group(2))); return f'<h2 id="s{k}">{m.group(2)}</h2>'
+    body = re.sub(r'<h2(?: id="([^"]+)")?>(.*?)</h2>', num, body)
+    names = [t for _, t in items]
+    if "자주 묻는 질문" in names: items.pop(names.index("자주 묻는 질문") - 1)   # 바로 앞의 스튜디오 안내 문단은 순서에서 뺀다
+    lis = "".join(f'        <li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>\n' for i, t in items)
+    s = s[:a] + body + s[b:]
+    m = re.search(r'    <div class="note-summary">.*?\n    </div>', s, re.S); assert m, p
+    toc = f'\n    <details class="note-toc">\n      <summary>이 글의 순서</summary>\n      <ol>\n{lis}      </ol>\n    </details>'
+    wr(p, s[:m.end()] + toc + s[m.end():])
+
+for p in arts(): make_toc(p)
+
+# 2. 카드, 검색엔진용 정보, RSS, llms.txt, 사이트맵
+NOW = now(); TODAY = NOW.strftime("%Y-%m-%d")
+SL = slugs()
+IDX = rd("notes/index.html")
+CARD = {}
+for m in re.finditer(r'<a href="/notes/([\w-]+)/" class="note-card">\s*<span class="entry-card-tag">([^<]*)</span>\s*<h[23] class="note-card-title">(.*?)</h[23]>\s*<p class="entry-card-desc">(.*?)</p>', IDX, re.S):
+    CARD[m.group(1)] = (m.group(2), m.group(4))
+assert list(CARD) == SL, "카드 형식"
+H1 = {x: RE_H1.search(rd(f"notes/{x}/index.html")).group(1) for x in SL}
+
+def core(s):
+    """화면에 보이는 본문만. 머리글·바닥글·관련 글은 뺀다"""
+    m = re.search(r"<main.*?</main>", s, re.S); b = m.group(0) if m else s
+    b = re.sub(r'<section class="section-block notes-related">.*?</section>', "", b, flags=re.S)
+    return re.sub(r"\s+", " ", b)
+
+def cards(s):
+    for x in SL:
+        tag, desc = CARD[x]
+        pat = re.compile(r'(<a href="/notes/' + x + r'/" class="note-card">\s*<span class="entry-card-tag">)[^<]*(</span>\s*<(h[23]) class="note-card-title">).*?(</\3>\s*<p class="entry-card-desc">).*?(</p>)', re.S)
+        s = pat.sub(lambda m: m.group(1) + tag + m.group(2) + H1[x] + m.group(4) + desc + m.group(5), s)
+    return s
+
+def rss_body(s):
+    out = "<ul>" + "".join(re.findall(r"<li>.*?</li>", RE_SUM.search(s).group(2), re.S)) + "</ul>\n"
+    pic = lambda m: '<p><img src="' + m.group(1) + '" alt="' + m.group(2) + '"></p>\n'
+    IMG = re.compile(r'<img\s[^>]*?src="([^"]*)"[^>]*?alt="([^"]*)"[^>]*>')
+    b = RE_BODY.search(s).group(2)
+    def fig(m):
+        c = re.search(r"<figcaption>(.*?)</figcaption>", m.group(0), re.S)
+        return IMG.sub(pic, IMG.search(m.group(0)).group(0)) + (f"<p>{c.group(1).strip()}</p>\n" if c else "")
+    b = re.sub(r"<figure.*?</figure>\n?", fig, b, flags=re.S)
+    hero = re.search(r'<img\s[^>]*class="note-photo"[^>]*>', s)
+    if hero: out = IMG.sub(pic, hero.group(0)) + out
+    b = re.sub(r"</?(?:aside|div|nav|section)[^>]*>\n?", "", b)
+    b = re.sub(r' (?:class|id)="[^"]*"', "", b)
+    b = re.sub(r"\n{2,}", "\n", b.strip("\n"))
+    out += b + "\n<h2>자주 묻는 질문</h2>" + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in re.findall(r"<h3>(.*?)</h3>\n        <p>(.*?)</p>", RE_FAQ.search(s).group(2), re.S))
+    return out.replace('href="/', f'href="{SITE}/').replace('src="/', f'src="{SITE}/')
+
+for p in allhtml():
+    s0 = s = rd(p)
+    t, d = title_of(s), (re.search(r'<meta name="description" content="(.*?)">', s) or [None, None])[1]
+    s = re.sub(r'(<meta property="og:title" content=").*?(">)', lambda m: m.group(1) + t + m.group(2), s)
+    if d is not None: s = re.sub(r'(<meta property="og:description" content=").*?(">)', lambda m: m.group(1) + d + m.group(2), s)
+    s = cards(s)
+    if LD.search(s):
+        g = ld_get(s)
+        pg = node(g, "WebPage", "AboutPage", "ProfilePage", "ContactPage", "CollectionPage")
+        if pg and d is not None: pg["name"], pg["description"] = html.unescape(t), html.unescape(d)
+        if p == "notes/index.html":
+            pg["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/notes/{x}/", "name": text(H1[x])} for i, x in enumerate(SL)]}
+        if p == "guide/index.html":
+            qa = re.findall(r'<button class="faq-question" type="button">\s*<span>(.*?)</span>.*?<div class="faq-answer">\s*(.*?)\s*</div>', s, re.S)
+            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in qa]
+        a = node(g, "Article")
+        if a:
+            x = p.split("/")[1]; h1 = text(H1[x])
+            s = re.sub(r'(<meta property="og:image:alt" content=").*?(">)', lambda m: m.group(1) + H1[x] + ", 소마플로우 움직임 노트" + m.group(2), s)
+            a["headline"], a["description"] = h1, html.unescape(d)
+            a["articleSection"] = CARD[x][0]
+            urls = [html.unescape(u) for u in re.findall(r'<li><a href="(.*?)"', (RE_SRC.search(s) or [""])[0])]
+            a.pop("citation", None)
+            if urls: a["citation"] = urls
+            node(g, "BreadcrumbList")["itemListElement"][2]["name"] = h1
+            faq = re.findall(r"<h3>(.*?)</h3>\n        <p>(.*?)</p>", RE_FAQ.search(s).group(2), re.S)
+            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(z)}} for q, z in faq]
+            o = head(p)
+            if o is None or core(o) != core(s): a["dateModified"] = NOW.isoformat() if o is not None else a["datePublished"]
+            mt = f'  <meta property="article:modified_time" content="{a["dateModified"]}">\n'
+            s = re.sub(r'  <meta property="article:modified_time"[^>]*>\n', "", s)
+            s = re.sub(r'(  <meta property="article:published_time"[^>]*>\n)', lambda m: m.group(1) + mt, s)
+        s = ld_set(s, g)
+    if s != s0: wr(p, s)
+
+# RSS: 발행일이 늦은 글부터
+def pub(x): return datetime.fromisoformat(re.search(r'"datePublished": "(.*?)"', rd(f"notes/{x}/index.html")).group(1))
+r = rd("rss.xml")
+old_order = [m for m in re.findall(r"<link>https://www\.somaflow\.kr/notes/([\w-]+)/</link>", r)]
+order = sorted([x for x in SL if x not in old_order], key=pub, reverse=True) + [x for x in old_order if x in SL]
+order = sorted(order, key=lambda x: pub(x), reverse=True)
+items = ""
+for x in order:
+    s = rd(f"notes/{x}/index.html")
+    items += f"""  <item>
+    <title>{H1[x]}</title>
+    <link>{SITE}/notes/{x}/</link>
+    <guid>{SITE}/notes/{x}/</guid>
+    <category>{CARD[x][0]}</category>
+    <description><![CDATA[{rss_body(s)}]]></description>
+    <pubDate>{format_datetime(pub(x))}</pubDate>
+  </item>
+"""
+r = re.sub(r"  <item>\n.*  </item>\n", lambda m: items, r, flags=re.S)
+r = re.sub(r"(<link>https://www\.somaflow\.kr/notes/</link>\n  <description>).*?(</description>)", lambda m: m.group(1) + desc_of(rd("notes/index.html")) + m.group(2), r)
+wr("rss.xml", r)
+
+# llms.txt 글 목록
+s = rd("llms.txt"); i = s.index("## 움직임 노트\n")
+wr("llms.txt", s[:i] + "## 움직임 노트\n\n" + "".join(f"- [{text(H1[x])}]({SITE}/notes/{x}/): {text(CARD[x][1])}\n" for x in SL))
+
+# 사이트맵: 바뀐 페이지만 날짜를 새로 적고, 화면의 사진을 함께 알려 준다
+sm = rd("sitemap.xml"); last = dict(re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", sm))
+out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+for p in PAGES + arts():
+    u = SITE + "/" + p[:-len("index.html")]; s = rd(p); o = head(p)
+    lm = TODAY if (o is None or core(o) != core(s) or u not in last) else last[u]
+    main = re.search(r"<main.*?</main>", s, re.S); main = main.group(0) if main else s
+    imgs = []
+    for src in re.findall(r'<img[^>]*?\ssrc="(/public/images/[^"]+)"', main):
+        if src not in imgs: imgs.append(src)
+    out += f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{lm}</lastmod>\n" + "".join(f"    <image:image><image:loc>{SITE}{i}</image:loc></image:image>\n" for i in imgs) + "  </url>\n"
+wr("sitemap.xml", out + "</urlset>\n")
+print("맞춤 완료", len(SL), "편", NOW.isoformat())
