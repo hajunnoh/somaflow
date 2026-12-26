@@ -1,0 +1,101 @@
+# main에 새 글이나 고친 페이지가 올라오면 그 공개 주소를 검색엔진에 알립니다 (IndexNow).
+# 보내는 것은 누구나 볼 수 있는 페이지 주소와, 사이트 첫 폴더에 공개된 확인용 열쇠뿐입니다.
+name: 검색엔진에 새 글 알리기
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 바뀐 페이지 주소 알리기
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, time, urllib.error, urllib.request
+
+          SITE = "https://www.somaflow.kr"
+          KEY = "bf13a37eee82acb9d0700142b91d1a17"
+          ENDPOINTS = ["https://api.indexnow.org/indexnow", "https://searchadvisor.naver.com/indexnow"]
+          DRY_RUN = os.environ.get("DRY_RUN") == "1"
+
+          def fetch(url, data=None):
+              headers = {"User-Agent": "indexnow-notify"}
+              if data is not None:
+                  headers["Content-Type"] = "application/json; charset=utf-8"
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=20) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()
+              except OSError as e:
+                  return 0, str(e).encode()
+
+          # 사이트맵에 있는 공개 페이지만 다룬다
+          pages = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          pages = [p for p in pages if p.startswith(SITE + "/") and "/public/" not in p]
+
+          before = os.environ.get("BEFORE", "")
+          send_all = os.environ.get("EVENT") == "workflow_dispatch" or not before.strip("0")
+          changed = []
+          if not send_all:
+              diff = subprocess.run(["git", "diff", "--name-only", before, "HEAD"], capture_output=True, text=True)
+              changed = diff.stdout.split("\n")
+              send_all = diff.returncode != 0 or ".github/workflows/indexnow.yml" in changed
+
+          def file_of(url):
+              return url[len(SITE) + 1:] + "index.html"
+
+          urls = [u for u in pages if send_all or file_of(u) in changed]
+          print(f"알릴 주소 {len(urls)}개")
+          if not urls:
+              raise SystemExit(0)
+
+          # 배포가 끝나 새 내용이 보일 때까지 기다린다 (최대 5분)
+          waiting = set(urls)
+          for _ in range(20):
+              for u in sorted(waiting):
+                  status, body = fetch(u)
+                  if status == 200 and body == open(file_of(u), "rb").read():
+                      waiting.discard(u)
+              if not waiting or DRY_RUN:
+                  break
+              time.sleep(15)
+          if waiting:
+              print("아직 새 내용이 보이지 않는 주소:", *sorted(waiting), sep="\n  ")
+          urls = [u for u in urls if u not in waiting]
+          if not urls:
+              raise SystemExit("새 내용이 확인된 주소가 없어 보내지 않았습니다")
+
+          body = json.dumps({"host": "www.somaflow.kr", "key": KEY,
+                             "keyLocation": f"{SITE}/{KEY}.txt", "urlList": urls}).encode()
+          failed = 0
+          for e in ENDPOINTS:
+              if DRY_RUN:
+                  print("보내지 않고 확인만:", e, len(urls))
+                  continue
+              status, answer = fetch(e, body)
+              print(e, status, answer[:200].decode("utf-8", "replace"))
+              failed += status not in (200, 202)
+          raise SystemExit(1 if failed == len(ENDPOINTS) else 0)
+          PY
