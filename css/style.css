@@ -1252,6 +1252,33 @@ input, textarea, select {
   line-height: 1.8;
 }
 
+/* 프로그램 카드 안에서 알맞은 글로 바로 가는 짧은 길 */
+.topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--lcx-line-gold);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lcx-gold-deep);
+}
+
+.topic-links a:hover {
+  border-color: var(--lcx-gold-light);
+  background: var(--lcx-bg-tint);
+}
+
 .review-score {
   text-align: center;
   font-size: 15px;
@@ -2705,6 +2732,10 @@ input, textarea, select {
   }
   .dual-card + .dual-card {
     margin-top: 40px;
+  }
+  .pillars-grid,
+  .process-steps-wrapper {
+    gap: 12px;
   }
   .entry-grid {
     grid-template-columns: 1fr 1fr;
