@@ -3469,6 +3469,8 @@ input, textarea, select {
   .promise-card,
   .gallery-item,
   .info-card,
+  .location-map-card,
+  .check-section,
   .faq-item {
     break-inside: avoid;
   }
@@ -3488,6 +3490,20 @@ input, textarea, select {
 
   .eyebrow {
     break-after: avoid;
+  }
+
+  .info-card,
+  .location-map-card {
+    padding: 6mm;
+    box-shadow: none;
+  }
+
+  .info-item {
+    padding: 3mm 0;
+  }
+
+  .outro-section {
+    padding: 6mm 0 0;
   }
 
   .hero-wrapper,
