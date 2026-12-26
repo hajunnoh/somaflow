@@ -34,5 +34,5 @@ def scene(P):
 def nav():
     li=''.join(f'            <li style="--mx:{m[0]}%;--my:{m[1]}%;--dx:{d[0]}%;--dy:{d[1]}%"><a href="/notes/{s}/">{t}</a></li>\n' for s,t,_,m,d in LAB)
     return ('        <nav class="body-map" aria-label="아픈 곳으로 글 찾기">\n          <picture>\n            <source media="(max-width: 768px)" srcset="/public/images/find-by-body-part-mobile.webp" width="1000" height="1180">\n'
-            '            <img src="/public/images/find-by-body-part.webp" srcset="/public/images/find-by-body-part-960.webp 960w, /public/images/find-by-body-part.webp 1600w" sizes="(max-width: 768px) 100vw, 1132px" width="1600" height="700" alt="뒤에서 본 사람의 몸에 목과 어깨, 허리, 골반, 무릎, 발목, 발바닥처럼 자주 아픈 곳을 표시한 그림">\n'
+            '            <img src="/public/images/find-by-body-part.webp" srcset="/public/images/find-by-body-part-960.webp 960w, /public/images/find-by-body-part.webp 1600w" sizes="(max-width: 768px) 100vw, 1132px" width="1600" height="700" fetchpriority="high" alt="뒤에서 본 사람의 몸에 목과 어깨, 허리, 골반, 무릎, 발목, 발바닥처럼 자주 아픈 곳을 표시한 그림">\n'
             f'          </picture>\n          <ul>\n{li}          </ul>\n        </nav>\n')

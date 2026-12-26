@@ -2297,7 +2297,10 @@ input, textarea, select {
 }
 
 .notes-more {
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 28px;
   margin-top: 24px;
 }
 
@@ -2519,6 +2522,11 @@ input, textarea, select {
 
 .note-caution p {
   margin-bottom: 8px;
+}
+
+/* 옅은 붉은 바탕에서도 링크가 또렷하게 (명암비 5.3) */
+.note-caution a {
+  color: #7D6218;
 }
 
 /* 글마다 남기는 관점 한 줄 */
