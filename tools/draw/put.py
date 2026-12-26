@@ -41,6 +41,7 @@ NAMES = {
     "stepdown": ("downhill-hiking-knee", "step-down-exercise-knee", False),
     "downwalk": ("downhill-hiking-knee", "how-to-walk-downhill", False),
     "bodymap": ("(글 목록)", "find-by-body-part", False),
+    "studiomap": ("(오시는 길)", "daeheung-station-to-somaflow-map", False),
 }
 if __name__ == "__main__":
     if not sys.argv[1:]:

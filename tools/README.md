@@ -65,6 +65,8 @@ python3 tools/font.py
 
 - 동네별 시간(용강동 6~16분 등)은 공개 지도 자료(Overture Maps 2026-12-16판, OpenStreetMap 바탕)의 길을 따라 시속 4km로 계산했습니다. 동네 건물을 크기만큼 셈에 넣어, 가까운 10%와 먼 10%를 뺀 범위를 적었습니다.
 - 매장을 옮기거나 새 동네를 적을 때는 같은 방법으로 다시 계산합니다. 쓰는 곳은 `location/index.html`, `guide/index.html`의 위치 질문(보이는 답과 검색엔진용 답 두 곳), `llms.txt`입니다.
+- 약도의 길과 건물 자리도 같은 지도 자료(도로, 건물, 공원)에서 뽑아 `tools/draw/studio_map.json`에 담았습니다. 이 자료는 ODbL 조건이라 약도 아래의 "지도 데이터 © OpenStreetMap contributors" 표시를 지우지 않습니다.
+- 대흥역 3번 출구는 공개 자료에서 정확한 지점을 찾지 못해, 약도에는 역의 자리만 표시했습니다.
 
 ## 그림을 고칠 때 (`tools/draw/`)
 
@@ -81,4 +83,4 @@ python3 put.py knee             # public/images/에 저장
 - `python3 put.py`를 이름 없이 실행하면 어느 글의 어느 그림인지 볼 수 있습니다.
 - 이미 올린 그림을 바꿀 때는 파일 이름을 새로 짓거나 주소 끝의 `?v=` 숫자를 올립니다. 방문자 화면에 이전 그림이 일주일까지 남기 때문입니다.
 - 질문 모음과 움직임 노트 목록의 공유 그림은 `share/` 폴더의 HTML에서 글자를 고치고 `node share.js`로 다시 그립니다.
-- 사람의 자세는 `people.py`, 나무와 산과 글자 카드는 `art.py`, 장면은 `jobs1.py`~`jobs8.py`, 6호선 숲 지도는 `forest_map.py`, 글 목록의 몸 그림은 `bodymap.py`에 있습니다.
+- 사람의 자세는 `people.py`, 나무와 산과 글자 카드는 `art.py`, 장면은 `jobs1.py`~`jobs8.py`, 6호선 숲 지도는 `forest_map.py`, 글 목록의 몸 그림은 `bodymap.py`, 오시는 길의 약도는 `studio_map.py`에 있습니다.
