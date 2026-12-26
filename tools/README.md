@@ -11,6 +11,8 @@ python3 tools/check.py   # 태그, 링크, 그림, 검색엔진용 정보, 수�
 
 `check.py`가 "문제 0건"이면 올려도 됩니다. main에 올리면 Vercel이 홈페이지에 반영하고, GitHub Actions의 "검색엔진에 새 글 알리기"가 바뀐 주소를 네이버와 빙에 알립니다.
 
+홈(`index.html`) 머리글에 있는 `google-site-verification`과 `naver-site-verification` 두 줄은 지우지 않습니다. 구글과 네이버가 홈페이지의 주인을 확인하는 표시입니다.
+
 ## 새 글을 쓸 때
 
 1. 비슷한 글의 폴더를 복사해 `notes/새-주소/index.html`로 만듭니다. 주소는 영어 소문자와 붙임표로 짓습니다.

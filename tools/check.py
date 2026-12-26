@@ -20,6 +20,9 @@ files = ["index.html", "404.html"] + sorted(glob.glob("*/index.html")) + sorted(
 arts = [f for f in files if re.match(r"notes/[^/]+/index\.html", f)]
 seen = {"제목": {}, "설명": {}}
 
+for n in ("google-site-verification", "naver-site-verification"):
+    chk(re.search(rf'<meta name="{n}" content="[\w-]{{20,}}"', rd("index.html").split("</head>")[0]), f"index.html: {n} 태그가 없음 (지우면 검색엔진의 소유확인이 풀릴 수 있습니다)")
+
 for f in files:
     s = rd(f); vis = re.sub(r"<script.*?</script>|<!--.*?-->", "", s, flags=re.S)
     for tag in "div section ul ol li p a h1 h2 h3 table tr td th strong span main footer figure picture nav details".split():
