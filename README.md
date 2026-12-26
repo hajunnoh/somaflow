@@ -21,6 +21,7 @@ about/ method/ coach/     브랜드 이야기 · 운동 철학 · 코치 소개
 programs/ studio/         프로그램과 수업료 · 스튜디오 공간
 guide/ location/ contact/ 이용 안내(FAQ) · 오시는 길 · 상담 신청
 notes/                    움직임 노트 (글 목록과 글)
+questions/                질문으로 찾기 (글마다 있는 질문을 모은 쪽, tools/sync.py가 만듦)
 404.html                  없는 주소로 들어왔을 때 보이는 화면
 css/style.css             전체 스타일
 js/main.js, js/icons.js   동작, 아이콘
