@@ -2409,6 +2409,7 @@ input, textarea, select {
 
 .note-body th,
 .note-body td {
+  overflow-wrap: break-word;
   padding: 13px 12px;
   border-bottom: 1px solid var(--lcx-line);
   text-align: left;
