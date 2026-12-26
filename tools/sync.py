@@ -5,7 +5,7 @@
 
 맞추는 곳
   - 글마다 있는 '이 글의 순서'
-  - 검색엔진용 정보 (og 태그, JSON-LD, 수정한 시각)
+  - 검색엔진용 정보 (og 태그, JSON-LD, 수정한 시각)와 화면에 보이는 쓴 날·고친 날
   - 글 목록과 '함께 읽으면 좋은 글' 카드의 제목, 부위 이름, 설명
   - rss.xml, llms.txt, sitemap.xml
 
@@ -86,10 +86,14 @@ assert list(CARD) == SL, "카드 형식"
 H1 = {x: RE_H1.search(rd(f"notes/{x}/index.html")).group(1) for x in SL}
 
 def core(s):
-    """화면에 보이는 본문만. 머리글·바닥글·관련 글은 뺀다"""
+    """화면에 보이는 본문만. 머리글·바닥글·관련 글·날짜 줄은 뺀다"""
     m = re.search(r"<main.*?</main>", s, re.S); b = m.group(0) if m else s
     b = re.sub(r'<section class="section-block notes-related">.*?</section>', "", b, flags=re.S)
+    b = re.sub(r'<p class="note-meta">.*?</p>', "", b)
     return re.sub(r"\s+", " ", b)
+
+def day(d, year=True):
+    y, m, x = d[:10].split("-"); return (f"{y}년 " if year else "") + f"{int(m)}월 {int(x)}일"
 
 def cards(s):
     for x in SL:
@@ -147,6 +151,10 @@ for p in allhtml():
             mt = f'  <meta property="article:modified_time" content="{a["dateModified"]}">\n'
             s = re.sub(r'  <meta property="article:modified_time"[^>]*>\n', "", s)
             s = re.sub(r'(  <meta property="article:published_time"[^>]*>\n)', lambda m: m.group(1) + mt, s)
+            # 화면의 날짜: 처음 쓴 날, 다른 날에 고쳤다면 고친 날도
+            d0, d1 = a["datePublished"][:10], a["dateModified"][:10]
+            seen = f'<time datetime="{d0}">{day(d0)}</time>' + (f' · <time datetime="{d1}">{day(d1, d1[:4] != d0[:4])} 고침</time>' if d1 != d0 else "")
+            s = re.sub(r'(<p class="note-meta">글 <a href="/coach/">노하준</a> · ).*?(</p>)', lambda m: m.group(1) + seen + m.group(2), s)
         s = ld_set(s, g)
     if s != s0: wr(p, s)
 
