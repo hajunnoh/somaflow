@@ -70,16 +70,19 @@
     <loc>https://www.somaflow.kr/notes/herniated-disc-exercise/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/herniated-disc-symptom-signals.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/herniated-disc-relief-positions.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/spinal-stenosis-walking/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/spinal-stenosis-walk-and-rest.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/spinal-stenosis-home-exercises.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/pelvic-tilt-asymmetry/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/leg-length-difference-trees.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/hip-exercises-for-pelvis.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/desk-worker-neck-shoulder/</loc>
@@ -90,6 +93,7 @@
     <loc>https://www.somaflow.kr/notes/frozen-shoulder-exercise/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/frozen-shoulder-three-stages.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/frozen-shoulder-exercises-by-stage.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/knee-discomfort-lower-body/</loc>
@@ -100,11 +104,13 @@
     <loc>https://www.somaflow.kr/notes/plantar-fasciitis-exercise/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/plantar-fasciitis-morning-stretch.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/plantar-fasciitis-stretches.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/ankle-sprain-balance/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/ankle-sprain-walking-surfaces.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/ankle-balance-8-weeks.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/osteoporosis-exercise/</loc>
