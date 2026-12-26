@@ -2438,6 +2438,18 @@ input, textarea, select {
   margin-bottom: 10px;
 }
 
+.note-map-inline {
+  margin: 28px 0 32px;
+}
+
+.note-map-inline img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: var(--lcx-radius-md);
+}
+
 .note-map figcaption {
   font-size: 13px;
   line-height: 1.6;
