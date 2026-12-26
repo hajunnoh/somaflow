@@ -65,7 +65,7 @@ python3 tools/font.py
 
 - 동네별 시간(용강동 6~16분 등)은 공개 지도 자료(Overture Maps 2026-12-16판, OpenStreetMap 바탕)의 길을 따라 시속 4km로 계산했습니다. 동네 건물을 크기만큼 셈에 넣어, 가까운 10%와 먼 10%를 뺀 범위를 적었습니다.
 - 매장을 옮기거나 새 동네를 적을 때는 같은 방법으로 다시 계산합니다. 쓰는 곳은 `location/index.html`, `guide/index.html`의 위치 질문(보이는 답과 검색엔진용 답 두 곳), `llms.txt`입니다.
-- 약도의 길과 건물 자리도 같은 지도 자료(도로, 건물, 공원)에서 뽑아 `tools/draw/studio_map.json`에 담았습니다. 이 자료는 ODbL 조건이라 약도 아래의 "지도 데이터 © OpenStreetMap contributors" 표시를 지우지 않습니다.
+- 약도의 길과 건물 자리도 같은 지도 자료(도로, 건물, 공원)에서 뽑아 `tools/draw/studio_map.json`에 담았습니다. 이 자료는 ODbL 조건이라 약도 아래의 "지도 데이터 © OpenStreetMap" 표시와 링크를 지우지 않습니다.
 - 대흥역 3번 출구는 공개 자료에서 정확한 지점을 찾지 못해, 약도에는 역의 자리만 표시했습니다.
 
 ## 그림을 고칠 때 (`tools/draw/`)

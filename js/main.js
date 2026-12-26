@@ -421,7 +421,8 @@ function initSomaflow() {
             consultFeedback.innerHTML = `
               <div style="background: #FBF7EC; border: 1px solid #C9A84C; border-radius: 10px; padding: 18px 20px; margin-top: 16px; color: #2B2724; font-size: 13.5px; line-height: 1.7;">
                 <strong style="color: #8A6D1F; font-size: 14.5px;">✓ ${safeName}님의 1:1 방문 상담 신청이 정상 접수되었습니다.</strong><br>
-                남겨 주신 연락처(<strong>${safePhone}</strong>)로 빠르게 안내 연락드리겠습니다.
+                남겨 주신 연락처(<strong>${safePhone}</strong>)로 빠르게 안내 연락드리겠습니다.<br>
+                <a href="/location/" class="text-link-gold" style="display: inline-block; padding: 8px 0 2px;">오시는 길과 약도 보기 ›</a>
               </div>
             `;
           } else {
