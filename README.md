@@ -25,6 +25,7 @@ questions/                질문으로 찾기 (글마다 있는 질문을 모은
 moves/                    그림 보고 따라 하는 운동 (글에 있는 운동 그림을 모은 쪽)
 404.html                  없는 주소로 들어왔을 때 보이는 화면
 css/style.css             전체 스타일
+css/fonts.css, fonts/      글꼴 (홈페이지에서 쓰는 글자만 담은 파일, tools/font.py가 만듦)
 js/main.js, js/icons.js   동작, 아이콘
 google_apps_script.js     상담 신청 저장·알림용 구글 스크립트 (따로 배포)
 sitemap.xml, rss.xml      검색엔진에 제출하는 페이지 목록과 새 글 목록

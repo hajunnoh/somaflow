@@ -4,7 +4,7 @@
     python3 tools/check.py
 
 살피는 곳: 태그 짝, 제목 단계, 내부 링크와 글 안의 위치, 그림 파일과 크기·대체 글,
-검색엔진용 정보와 화면 글의 일치, RSS와 사이트맵, 운영시간·수업료처럼 여러 곳에 적힌 사실
+검색엔진용 정보와 화면 글의 일치, RSS와 사이트맵, 글꼴 파일, 운영시간·수업료처럼 여러 곳에 적힌 사실
 """
 import glob, html, json, os, re, sys
 import xml.etree.ElementTree as ET
@@ -87,6 +87,10 @@ for f, xs in FACTS.items():
     s = rd(f)
     for x in xs: chk(x in s, f"{f}: '{x}'이(가) 없음. 바뀐 값이라면 다른 곳도 함께 바꾸세요")
 
+sys.dont_write_bytecode = True; import font  # tools/font.py
+new = sorted(c for c in font.used_chars() - font.covered() if 0xAC00 <= c <= 0xD7A3)
+if new: print(f"알림: 글꼴 파일에 없는 글자 {len(new)}자({''.join(map(chr, new[:20]))}). 화면에는 나오지만 python3 tools/font.py를 실행하면 더 빨리 뜹니다")
+for f in files: chk(re.search(r'<link rel="preload" href="/fonts/sans-[0-9a-f]{8}\.woff2"', rd(f)), f"{f}: 글꼴을 미리 부르는 줄이 없음 (python3 tools/font.py)")
 print(f"{len(files)}쪽 점검, 문제 {len(bad)}건")
 for b in bad: print("  -", b)
 sys.exit(1 if bad else 0)

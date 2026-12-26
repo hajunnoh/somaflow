@@ -3,8 +3,8 @@
 
 :root {
   /* Lucier-inspired Font Stack */
-  --lcx-font-sans: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Pretendard Fallback', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --lcx-font-serif: 'Cormorant Garamond', 'Pretendard Variable', 'Pretendard', Georgia, serif;
+  --lcx-font-sans: 'Somaflow Sans', 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Pretendard Fallback', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --lcx-font-serif: 'Cormorant Garamond', 'Somaflow Sans', 'Pretendard Variable', 'Pretendard', Georgia, serif;
 
   /* Backgrounds & Warm Surfaces */
   --lcx-bg: #FCFBF8;
@@ -2062,6 +2062,7 @@ input, textarea, select {
 
 .price-benefit-title strong {
   color: var(--lcx-gold-deep);
+  font-weight: 700;
   font-size: 20px;
 }
 
