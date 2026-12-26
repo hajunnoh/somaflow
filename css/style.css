@@ -2427,6 +2427,24 @@ input, textarea, select {
   margin-bottom: 40px;
 }
 
+/* 글 맨 위에 사진 대신 놓는 그림지도 */
+.note-map {
+  margin: 0 0 40px;
+}
+
+.note-map .note-photo {
+  height: auto;
+  aspect-ratio: auto;
+  margin-bottom: 10px;
+}
+
+.note-map figcaption {
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--lcx-soft);
+}
+
 .note-summary,
 .note-body {
   font-size: 16px;
