@@ -54,6 +54,12 @@ for f in files:
 
 lst = re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', rd("notes/index.html")); have = [f.split("/")[1] for f in arts]
 chk(sorted(lst) == sorted(have), f"글 목록과 글 폴더가 다름: {sorted(set(lst) ^ set(have))}")
+told = set()  # '함께 읽으면 좋은 글'에 나온 글
+for f in arts:
+    m = re.search(r'<section class="section-block notes-related">.*?</section>', rd(f), re.S)
+    r = re.findall(r'href="/notes/([\w-]+)/"', m.group(0)) if m else []; me = f.split("/")[1]
+    chk(r and me not in r and len(set(r)) == len(r), f"{f}: '함께 읽으면 좋은 글'이 비었거나, 겹치거나, 자기 글을 가리킴"); told |= set(r)
+for x in sorted(set(have) - told): bad.append(f"notes/{x}/index.html: 다른 글의 '함께 읽으면 좋은 글'에 한 번도 나오지 않음")
 for name, pat in (("rss.xml", r"<link>https://www\.somaflow\.kr/notes/([\w-]+)/</link>"), ("sitemap.xml", r"<loc>https://www\.somaflow\.kr/notes/([\w-]+)/</loc>"), ("llms.txt", r"\(https://www\.somaflow\.kr/notes/([\w-]+)/\)")):
     got = re.findall(pat, rd(name)); chk(sorted(got) == sorted(have), f"{name}에 빠졌거나 겹친 글: {sorted(set(got) ^ set(have)) or '겹침'}")
 for x in ("rss.xml", "sitemap.xml"):
