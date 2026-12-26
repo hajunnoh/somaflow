@@ -2551,6 +2551,30 @@ input, textarea, select {
   line-height: 1.75;
 }
 
+.note-share {
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 20px;
+  border: 1px solid var(--lcx-line-gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lcx-gold-deep);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--lcx-dur-fast) ease;
+}
+
+.note-share:hover {
+  background: var(--lcx-bg-tint, #FBF7EC);
+}
+
+.note-share:focus-visible {
+  outline: 2px solid var(--lcx-gold-deep);
+  outline-offset: 3px;
+}
+
 .note-table-wrap {
   overflow-x: auto;
   margin-bottom: 20px;

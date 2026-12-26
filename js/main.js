@@ -237,6 +237,37 @@ function initSomaflow() {
     });
   }
 
+  // 글 끝의 '이 글 보내기': 휴대폰에서는 공유 창을 열고, 열 수 없는 곳에서는 주소를 복사합니다.
+  const takeaway = document.querySelector('.note-takeaway');
+  if (takeaway) {
+    const label = '필요한 분께 이 글 보내기';
+    const title = document.querySelector('h1').textContent.trim();
+    const url = document.querySelector('link[rel="canonical"]').href;
+    const shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.className = 'note-share';
+    shareBtn.setAttribute('aria-live', 'polite');
+    shareBtn.textContent = label;
+    shareBtn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, url });
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return; // 보내지 않고 창을 닫은 경우
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = '주소를 복사했습니다. 대화창에 붙여 넣으세요';
+        setTimeout(() => { shareBtn.textContent = label; }, 3500);
+      } catch (err) {
+        window.prompt('아래 주소를 복사해 보내 주세요', url);
+      }
+    });
+    takeaway.appendChild(shareBtn);
+  }
+
   // 7. Interactive Self-Checklist
   const checkItems = document.querySelectorAll('.check-item');
   const resultAlert = document.getElementById('check-result');
