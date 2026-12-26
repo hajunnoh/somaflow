@@ -185,7 +185,6 @@ function initSomaflow() {
     let timer;
     box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 200); });
     finder.addEventListener('submit', event => { event.preventDefault(); clearTimeout(timer); search(); box.blur(); });
-    finder.hidden = false;
     // /questions/?q=무릎 처럼 들어오면 그 말로 찾아 둡니다. 뒤로 돌아왔을 때 남아 있는 말도 다시 찾습니다.
     const asked = new URLSearchParams(window.location.search).get('q');
     if (asked) box.value = asked;

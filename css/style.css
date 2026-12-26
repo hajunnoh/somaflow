@@ -2752,8 +2752,10 @@ input, textarea, select {
   margin: -16px auto 20px;
 }
 
-.q-find[hidden] {
-  display: none;
+@media (scripting: none) {
+  .q-find {
+    display: none;
+  }
 }
 
 .q-find label {
