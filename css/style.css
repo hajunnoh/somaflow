@@ -2699,6 +2699,77 @@ input, textarea, select {
   color: var(--lcx-soft);
 }
 
+/* 아픈 곳을 눌러 글을 찾는 그림. 이름표 자리는 그림 크기에 대한 비율(--d: PC, --m: 휴대폰) */
+.body-map {
+  position: relative;
+  max-width: var(--lcx-inner);
+  margin: 0 auto 28px;
+}
+
+.body-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background: var(--lcx-bg-tint);
+}
+
+.body-map ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.body-map li {
+  position: absolute;
+  left: var(--dx);
+  top: var(--dy);
+  transform: translate(-50%, -50%);
+}
+
+.body-map a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--lcx-line-gold);
+  border-radius: 999px;
+  background: var(--lcx-bg-cream);
+  box-shadow: 0 4px 14px rgba(90, 69, 32, 0.12);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--lcx-ink);
+  white-space: nowrap;
+}
+
+.body-map a:hover {
+  border-color: var(--lcx-gold);
+  color: var(--lcx-gold-deep);
+}
+
+.body-map a:focus-visible {
+  outline: 2px solid var(--lcx-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .body-map li {
+    left: var(--mx);
+    top: var(--my);
+  }
+  .body-map a {
+    padding: 0 13px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 350px) {
+  .body-map a {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+}
+
 /* 한 줄에 세 편씩 놓을 때 마지막 줄이 비지 않도록 첫 글을 넓힙니다 */
 @media (min-width: 1025px) {
   .note-card:first-child:nth-last-child(3n+1) {
