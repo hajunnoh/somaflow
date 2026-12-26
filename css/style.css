@@ -1262,6 +1262,12 @@ input, textarea, select {
   list-style: none;
 }
 
+.topic-links-center {
+  justify-content: center;
+  max-width: 720px;
+  margin: 32px auto 0;
+}
+
 .topic-links a {
   display: inline-flex;
   align-items: center;
@@ -2341,6 +2347,76 @@ input, textarea, select {
   border-radius: var(--lcx-radius-md);
   padding: 24px 26px;
   margin-bottom: 32px;
+}
+
+/* 글의 순서: 눌러서 펼치고, 원하는 곳으로 바로 간다 */
+.note-toc {
+  margin: -8px 0 32px;
+  border: 1px solid var(--lcx-line-soft);
+  border-radius: var(--lcx-radius-md);
+  background: var(--lcx-surface);
+}
+
+.note-toc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.note-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.note-toc summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 1.5px solid var(--lcx-gold-deep);
+  border-bottom: 1.5px solid var(--lcx-gold-deep);
+  transform: rotate(45deg);
+  transition: transform var(--lcx-dur-fast) ease;
+}
+
+.note-toc[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.note-toc summary:focus-visible {
+  outline: 2px solid var(--lcx-gold);
+  outline-offset: 3px;
+  border-radius: var(--lcx-radius-md);
+}
+
+.note-toc ol {
+  margin: 0;
+  padding: 0 26px 16px 46px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.note-toc li::marker {
+  color: var(--lcx-gold-deep);
+}
+
+.note-toc a {
+  display: block;
+  padding: 8px 0;
+}
+
+.note-toc a:hover {
+  color: var(--lcx-gold-deep);
+}
+
+.note-faq {
+  scroll-margin-top: 90px;
 }
 
 .note-photo {
