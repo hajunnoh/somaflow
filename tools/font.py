@@ -27,6 +27,8 @@ SOURCES = {  # 이름: (주소, sha256)
     "serif": (CORMORANT + "CormorantGaramond%5Bwght%5D.ttf", "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0"),
     "serif-italic": (CORMORANT + "CormorantGaramond-Italic%5Bwght%5D.ttf", "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d"),
 }
+# 아직 쓰지 않았지만 글을 고칠 때 나올 만한 글자. 미리 담아 두면 글꼴을 다시 만들 일이 줄어든다
+LATER = "삭쇄쟁꿰뭅윙륭텨톰훌톤갤곗괄낱녕놔댐덮덴델돔딸떡뚫뜰렌롱룡륙륜맘맺맹멋멍멘묘뭐밸뱀뵙뷔빅빔빚뺨뻔뼘샌샘샵섹솜솥쇠쑥앤엠옅옥옳욱웃윈윌젤좀죄죽줌즉짙쫓찻챔첩첼촬춧캘캠컬컴컷켠콤쾌쿡쿨퀸큐킹탑탱텍텐템톱투툴팀팜팝팬펄펌펜폴픽핏핸햄혁혹훔훼흑흠흰"
 LATIN = set(range(0x20, 0x7F)) | {0xB7, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D}
 
 
@@ -36,7 +38,7 @@ def used_chars():
     t = "".join(html.unescape(open(f, encoding="utf-8").read()) for f in files)
     t = re.sub(r' data-more="[^"]*"', "", t)  # 질문 찾기에만 쓰는 비슷한말
     t += "".join(re.findall(r"content: *['\"]([^'\"]*)", open("css/style.css", encoding="utf-8").read()))
-    return {ord(c) for c in t if ord(c) >= 32} | set(range(0x20, 0x7F))
+    return {ord(c) for c in t + LATER if ord(c) >= 32} | set(range(0x20, 0x7F))
 
 
 def ranges(us):
