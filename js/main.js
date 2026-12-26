@@ -135,11 +135,21 @@ function initSomaflow() {
   openTabFromHash();
   window.addEventListener('hashchange', openTabFromHash);
 
-  // 글꼴·이미지가 뜨면서 밀린 위치를 주소(#faq 등)에 맞게 다시 잡아줍니다.
-  window.addEventListener('load', () => {
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target && target.matches('#faq, #five-flow, #tracks, #price')) target.scrollIntoView({ behavior: 'instant' });
-  });
+  // 문단 주소(#faq 등)로 들어온 경우, 글꼴과 그림이 뜨면서 밀린 위치를 그 문단에 다시 맞춥니다.
+  // 그사이 화면을 움직이셨다면 그대로 둡니다. 프로그램 탭은 위의 openTabFromHash가 맡습니다.
+  const landing = document.getElementById(window.location.hash.slice(1));
+  if (landing && landing.closest('main') && !landing.matches('.program-card-detail')) {
+    let moved = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
+      window.addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+    });
+    const align = () => { if (!moved) landing.scrollIntoView({ behavior: 'instant' }); };
+    align();
+    window.addEventListener('load', () => {
+      align();
+      if (document.fonts) document.fonts.ready.then(align);
+    });
+  }
 
   // 5. Facility Lightbox Modal
   const galleryItems = document.querySelectorAll('.gallery-item');
