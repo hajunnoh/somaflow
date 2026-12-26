@@ -3397,6 +3397,7 @@ input, textarea, select {
   .notes-related,
   .notes-jump,
   .notes-more,
+  .screen-only,
   .page-closing {
     display: none !important;
   }
@@ -3412,6 +3413,40 @@ input, textarea, select {
     width: auto;
     max-width: 100%;
     margin: 0 auto;
+  }
+
+  /* 운동 그림 모음은 한 장에 두 개씩, 몸의 자리마다 새 장에서 시작 */
+  .move {
+    display: block;
+    padding: 5mm 0;
+  }
+
+  .move img {
+    max-height: 84mm;
+  }
+
+  .move p {
+    margin: 3mm 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .move a {
+    display: none;
+  }
+
+  .move-rules {
+    margin-bottom: 6mm;
+  }
+
+  .move-group .notes-group-title {
+    margin-bottom: 3mm;
+    break-after: avoid;
+  }
+
+  .move-group + .move-group {
+    margin-top: 0;
+    break-before: page;
   }
 
   .note-article figure,
