@@ -1447,7 +1447,7 @@ input, textarea, select {
   flex-shrink: 0;
 }
 
-.info-body h4 {
+.info-body h2 {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.22em;
