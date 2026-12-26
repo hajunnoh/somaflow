@@ -111,7 +111,8 @@ function initSomaflow() {
     const topics = [...document.querySelectorAll('.q-topic')].map(topic => ({
       topic,
       about: plain(topic.querySelector('h3').textContent + topic.dataset.words),
-      items: [...topic.querySelectorAll('li')].map(item => ({ item, says: plain(item.textContent) })),
+      // data-more: 답에는 있지만 이 쪽에는 보이지 않는 말과 비슷한말 (tools/sync.py가 붙입니다)
+      items: [...topic.querySelectorAll('li')].map(item => ({ item, says: plain(`${item.textContent} ${item.dataset.more || ''}`) })),
     }));
     const jumps = document.querySelectorAll('.notes-jump a');
     // '무릎이'라고 적어도 '무릎'이 들어 있는 질문을 찾습니다.
@@ -228,16 +229,19 @@ function initSomaflow() {
 
   // 6. FAQ Accordion
   const faqItems = document.querySelectorAll('.faq-item');
+  const askedHeading = document.getElementById(window.location.hash.slice(1));
+  const askedItem = askedHeading && askedHeading.closest('.faq-item');
   faqItems.forEach((item, index) => {
     const question = item.querySelector('.faq-question');
     const answer = item.querySelector('.faq-answer');
     if (!question || !answer) return;
 
-    // 첫 질문은 열어 둡니다.
-    item.classList.toggle('active', index === 0);
-    question.setAttribute('aria-expanded', String(index === 0));
-    setFaqLinks(answer, index === 0);
-    if (index === 0) answer.style.maxHeight = 'none';
+    // 첫 질문을 열어 둡니다. 질문 주소(#g3 등)로 들어오셨다면 그 질문을 엽니다.
+    const open = item === askedItem || (!askedItem && index === 0);
+    item.classList.toggle('active', open);
+    question.setAttribute('aria-expanded', String(open));
+    setFaqLinks(answer, open);
+    if (open) answer.style.maxHeight = 'none';
 
     question.addEventListener('click', () => {
       const isOpen = item.classList.contains('active');

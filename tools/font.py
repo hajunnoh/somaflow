@@ -34,6 +34,7 @@ def used_chars():
     """모든 페이지와 js, css에 나오는 글자. 화면에 보이지 않는 설명 글도 함께 담는다."""
     files = glob.glob("**/index.html", recursive=True) + ["404.html"] + glob.glob("js/*.js")
     t = "".join(html.unescape(open(f, encoding="utf-8").read()) for f in files)
+    t = re.sub(r' data-more="[^"]*"', "", t)  # 질문 찾기에만 쓰는 비슷한말
     t += "".join(re.findall(r"content: *['\"]([^'\"]*)", open("css/style.css", encoding="utf-8").read()))
     return {ord(c) for c in t if ord(c) >= 32} | set(range(0x20, 0x7F))
 

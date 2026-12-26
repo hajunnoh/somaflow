@@ -7,7 +7,7 @@
   - 글마다 있는 '이 글의 순서'
   - 검색엔진용 정보 (og 태그, JSON-LD, 수정한 시각)와 화면에 보이는 쓴 날·고친 날
   - 글 목록과 '함께 읽으면 좋은 글' 카드의 제목, 부위 이름, 설명
-  - 질문마다 붙는 위치 이름(q1, q2 …)과 그 질문을 모은 questions/index.html
+  - 질문마다 붙는 위치 이름(q1, q2 …, 이용 안내는 g1, g2 …)과 그 질문을 모은 questions/index.html
   - 줄 끝에서 조사만 떨어지지 않게 묶는 표시(<span class="nb">). 손으로 넣지 않아도 됩니다
   - rss.xml, llms.txt, sitemap.xml
 
@@ -105,6 +105,16 @@ def name_questions(p):
 
 for p in arts(): make_toc(p); name_questions(p)
 
+# 이용 안내의 질문에도 같은 방식으로 이름을 붙인다 (g1, g2 …)
+RE_GQ = re.compile(r'<h3 class="faq-heading"(?: id="(g\d+)")?><button class="faq-question" type="button">\s*<span>(.*?)</span>.*?<div class="faq-answer">\s*(.*?)\s*</div>', re.S)
+def name_guide():
+    s = rd("guide/index.html"); n = max([int(x) for x in re.findall(r'<h3 class="faq-heading" id="g(\d+)">', s)] or [0])
+    def f(_):
+        nonlocal n
+        n += 1; return f'<h3 class="faq-heading" id="g{n}">'
+    wr("guide/index.html", re.sub(r'<h3 class="faq-heading">', f, s))
+name_guide()
+
 # 2. 카드, 검색엔진용 정보, RSS, llms.txt, 사이트맵
 NOW = now(); TODAY = NOW.strftime("%Y-%m-%d")
 SL = slugs()
@@ -163,15 +173,41 @@ def first(a):
         if len(out) >= 26 or (out and len(out + x) > 130): break
         out = (out + " " + x).strip()
     return html.escape(out, quote=False)
+# 찾는 말과 글에 적힌 말이 다를 때 이어 준다. 오른쪽 말이 질문이나 답에 있으면 왼쪽 말로도 찾아진다
+ALIKE = [
+    ("다이어트 감량 비만", r"살(?:을|이) (?:더 )?(?:빼|빠)|체중 감량|체지방"), ("수면 불면증", r"밤잠|잠을 |잠이 |잠들|낮잠|몇 시간을 자"),
+    ("식단 식사", r"끼니|단백질|음식"), ("당뇨 혈당", r"혈당|당뇨"), ("매트리스 침대 베개", r"매트리스|베개"),
+    ("비용 가격 요금 수강료", r"수업료|1회 금액"), ("환불 위약금 취소", r"환불|위약금"), ("초보 헬린이 입문", r"완전히 처음|해 ?본 적이|이제 막 시작"),
+    ("노인 시니어 어르신 부모님", r"60대|65세|70대|부모님|어르신|나이가 많아도|넘어지지 않으려면"), ("일자목 거북목", r"거북목"),
+    ("근감소증 근손실", r"근감소|근육도 빠|근육을 지키|근육이 줄"), ("붓기 부기", r"붓|부었|부어|물이 찼"), ("추위 한파 겨울", r"겨울|영하 "),
+    ("마라톤 조깅 러닝 달리기", r"러닝|달리기|달릴|조깅"), ("헬스 웨이트", r"근력 운동|헬스장"), ("스트레스 우울증 불안", r"걱정을 곱씹|우울"),
+    ("MRI 엑스레이 영상", r"MRI|엑스레이|검사에서|골밀도 검사"), ("피티", r"PT"), ("임산부 산모 임신 출산", r"임신|출산"),
+    ("어린이 청소년 학생", r"아이도|아이와|사춘기"), ("영업시간 휴무 토요일 일요일 공휴일", r"운영시간"), ("위치 주소 지하철", r"공덕역에서도|걸어갈 수 있"),
+    ("운동복 옷 샤워", r"탈의"), ("약 진통제", r"진통제|혈압약|당뇨병 약"), ("골프엘보 배드민턴 테니스", r"테니스엘보"), ("체형교정 자세교정", r"체형교정|골반 교정"),
+    ("담 결림 뭉침", r"뭉친|뭉칠|뻣뻣"), ("강아지 고양이", r"반려동물"), ("코어 복근", r"플랭크"),
+    ("수족냉증 손저림 저림", r"저린|저림"), ("재발", r"그때뿐|돌아오"), ("카페인", r"커피"), ("여자 여성", r"생리|갱년기|출산|임신"),
+]
+# 질문에는 없지만 글에서 다루는 말. 이 말로 찾으면 그 글의 질문이 모두 나온다
+EXTRA = {"exercise-after-injury-surgery": " 십자인대 골절 깁스 축구"}
+def more(seen, full):
+    """눈에 보이는 말(seen)에는 없지만 답까지 읽으면(full) 맞는 말"""
+    seen = re.sub(r"\s+", "", seen).lower(); w = []
+    for keys, pat in ALIKE:
+        if re.search(pat, full): w += [k for k in keys.split() if k.lower() not in seen and k not in w]
+    return f' data-more="{" ".join(w)}"' if w else ""
+def qlist(url, q, about):
+    return "".join(f'              <li{more(about + text(t) + first(a), text(t + " " + a))}><a href="{url}#{i}"><strong>{t}</strong> <span>{first(a)}</span></a></li>\n' for i, t, a in q)
 def questions():
     out = ""; n = 0
     for g, name, xs in GROUPS:
         out += f'      <section class="notes-group q-group" id="{g}" aria-labelledby="{g}-title">\n        <h2 class="notes-group-title" id="{g}-title">{name}</h2>\n        <div class="q-topics">\n'
         for x in xs:
             q = qa(rd(f"notes/{x}/index.html")); n += len(q)
-            lis = "".join(f'              <li><a href="/notes/{x}/#{i}"><strong>{t}</strong> <span>{first(a)}</span></a></li>\n' for i, t, a in q)
-            words = html.escape(text(H1[x] + " " + CARD[x][1]))
+            words = html.escape(text(H1[x] + " " + CARD[x][1]) + EXTRA.get(x, "")); lis = qlist(f"/notes/{x}/", q, CARD[x][0] + words)
             out += f'          <details class="q-topic" data-words="{words}">\n            <summary><h3>{CARD[x][0]}</h3><span>질문 {len(q)}개</span></summary>\n            <ul>\n{lis}            </ul>\n            <p class="q-more"><a href="/notes/{x}/">{H1[x]}</a></p>\n          </details>\n'
+        if (g, name, xs) == GROUPS[-1]:
+            q = RE_GQ.findall(rd("guide/index.html")); n += len(q)
+            out += f'          <details class="q-topic" data-words="이용 안내">\n            <summary><h3>이용 안내</h3><span>질문 {len(q)}개</span></summary>\n            <ul>\n{qlist("/guide/", q, "이용 안내")}            </ul>\n            <p class="q-more"><a href="/guide/">처음 오시는 분을 위한 이용 안내</a></p>\n          </details>\n'
         out += "        </div>\n      </section>\n"
     s = rd("questions/index.html")
     s = re.sub(r"(<!-- 질문 목록: tools/sync.py가 만듭니다 -->\n).*?(      <!-- 질문 목록 끝 -->)", lambda m: m.group(1) + out + m.group(2), s, flags=re.S)
@@ -199,8 +235,7 @@ for p in allhtml():
         if p == "notes/index.html":
             pg["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/notes/{x}/", "name": text(H1[x])} for i, x in enumerate(SL)]}
         if p == "guide/index.html":
-            pairs = re.findall(r'<button class="faq-question" type="button">\s*<span>(.*?)</span>.*?<div class="faq-answer">\s*(.*?)\s*</div>', s, re.S)
-            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in pairs]
+            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(z)}} for _, q, z in RE_GQ.findall(s)]
         a = node(g, "Article")
         if a:
             x = p.split("/")[1]; h1 = text(H1[x])

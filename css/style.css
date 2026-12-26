@@ -2265,6 +2265,7 @@ input, textarea, select {
 .faq-heading {
   font-size: inherit;
   font-weight: inherit;
+  scroll-margin-top: 110px;
 }
 
 .notes-grid {
