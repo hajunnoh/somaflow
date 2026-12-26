@@ -3367,7 +3367,8 @@ input, textarea, select {
     border-bottom: 0;
   }
 
-  .note-article::after {
+  .note-article::after,
+  .page:not(:has(.note-article))::after {
     content: "소마플로우 PT 스튜디오 · 마포 대흥역 3번 출구 · www.somaflow.kr";
     display: block;
     margin-top: 10mm;
