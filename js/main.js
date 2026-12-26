@@ -310,32 +310,18 @@ function initSomaflow() {
     takeaway.appendChild(shareBtn);
   }
 
-  // 7. Interactive Self-Checklist
-  const checkItems = document.querySelectorAll('.check-item');
-  const resultAlert = document.getElementById('check-result');
-
-  checkItems.forEach(item => {
+  // 7. 해당하는 내용을 누르면 먼저 읽어 볼 글을 보여 줍니다
+  const checkResult = document.getElementById('check-result');
+  document.querySelectorAll('.check-item').forEach(item => {
     item.addEventListener('click', () => {
-      item.classList.toggle('selected');
-      updateCheckResult();
+      const on = item.getAttribute('aria-pressed') !== 'true';
+      item.setAttribute('aria-pressed', String(on));
+      checkResult.querySelectorAll(`[data-check="${item.dataset.check}"]`).forEach(note => {
+        note.hidden = !on;
+      });
+      checkResult.hidden = !document.querySelector('.check-item[aria-pressed="true"]');
     });
   });
-
-  function updateCheckResult() {
-    const selectedCount = document.querySelectorAll('.check-item.selected').length;
-    if (resultAlert) {
-      if (selectedCount > 0) {
-        resultAlert.style.display = 'block';
-        resultAlert.innerHTML = `
-          <strong>💡 체크 결과 (${selectedCount}개 항목 해당):</strong><br>
-          운동을 시작하기 어렵거나 불편함이 있다면,
-          먼저 <strong>1:1 움직임 평가</strong>로 현재 상태를 함께 확인해 보세요.
-        `;
-      } else {
-        resultAlert.style.display = 'none';
-      }
-    }
-  }
 
   // 8. Consultation Form Submission (Google Sheets + Email Real-time Notification)
   const consultForm = document.getElementById('consult-form');

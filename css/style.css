@@ -1276,7 +1276,8 @@ input, textarea, select {
 .check-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 44px;
+  grid-template-rows: 1fr auto;
+  gap: 24px 44px;
   align-items: center;
 }
 
@@ -1292,19 +1293,59 @@ input, textarea, select {
   font-size: 14px;
   color: var(--lcx-soft);
   line-height: 1.8;
-  margin-bottom: 20px;
 }
 
 .checklist {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+/* 고른 항목에 맞는 글. 넓은 화면은 왼쪽 글 아래, 휴대폰은 목록 아래에 놓입니다. */
+.check-result {
+  align-self: end;
+  background: var(--lcx-surface);
+  border: 1px solid var(--lcx-gold-light);
+  border-radius: var(--lcx-radius-sm);
+  padding: 18px 20px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--lcx-ink);
+}
+
+.check-result ul {
+  list-style: none;
+  margin: 8px 0 12px;
+}
+
+.check-result li + li {
+  margin-top: 6px;
+}
+
+.check-result a {
+  color: var(--lcx-gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.check-result p {
+  color: var(--lcx-soft);
+}
+
+.check-result[hidden],
+.check-result li[hidden] {
+  display: none;
 }
 
 .check-item {
   display: flex;
   align-items: center;
   gap: 14px;
+  width: 100%;
+  font: inherit;
+  text-align: left;
   background: var(--lcx-surface);
   border: 1px solid var(--lcx-line);
   border-radius: var(--lcx-radius-sm);
@@ -1314,7 +1355,7 @@ input, textarea, select {
 }
 
 .check-item:hover,
-.check-item.selected {
+.check-item[aria-pressed="true"] {
   border-color: var(--lcx-gold);
   background: var(--lcx-bg-select);
 }
@@ -1331,7 +1372,7 @@ input, textarea, select {
   transition: all var(--lcx-dur-fast) ease;
 }
 
-.check-item.selected .check-box {
+.check-item[aria-pressed="true"] .check-box {
   background: var(--lcx-gold);
   border-color: var(--lcx-gold);
 }
@@ -1344,8 +1385,8 @@ input, textarea, select {
   display: none;
 }
 
-.check-item.selected .check-box i,
-.check-item.selected .check-box svg {
+.check-item[aria-pressed="true"] .check-box i,
+.check-item[aria-pressed="true"] .check-box svg {
   display: block;
 }
 
@@ -3122,6 +3163,14 @@ input, textarea, select {
   .footer-top-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .check-grid {
+    grid-template-rows: none;
+    gap: 24px;
+  }
+  .checklist {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 
