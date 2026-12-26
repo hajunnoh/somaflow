@@ -207,40 +207,49 @@ function initSomaflow() {
     });
   }
 
-  // 5. Facility Lightbox Modal
-  const galleryItems = document.querySelectorAll('.gallery-item');
+  // 5. 시설 사진 크게 보기
   const modalOverlay = document.getElementById('lightbox-modal');
-  const modalImg = document.getElementById('modal-img');
   const modalCaption = document.getElementById('modal-caption');
   const modalClose = document.getElementById('modal-close');
+  let modalImg = null;     // 처음 열 때 만듭니다
+  let modalOpener = null;  // 닫은 뒤 돌아갈 자리
 
-  galleryItems.forEach(item => {
-    item.addEventListener('click', () => {
-      const img = item.querySelector('img');
-      const caption = item.querySelector('.gallery-caption');
-      if (img && modalOverlay && modalImg) {
-        modalImg.src = img.src;
-        modalImg.alt = img.alt || '소마플로우 시설 전경';
-        if (modalCaption && caption) {
-          modalCaption.textContent = caption.textContent;
-        }
-        modalOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    });
-  });
-
-  function closeModal() {
-    if (modalOverlay) {
-      modalOverlay.classList.remove('active');
-      document.body.style.overflow = '';
+  function openModal(item) {
+    const img = item.querySelector('img');
+    const caption = item.querySelector('.gallery-caption');
+    if (!img || !caption || !modalOverlay) return;
+    if (!modalImg) {
+      modalImg = new Image();
+      modalImg.className = 'modal-img';
+      modalCaption.before(modalImg);
     }
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+    modalCaption.textContent = caption.textContent;
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    modalOpener = item.querySelector('.gallery-zoom-hint');
+    modalClose.focus({ preventScroll: true });
   }
 
-  if (modalClose) modalClose.addEventListener('click', closeModal);
+  function closeModal() {
+    if (!modalOverlay || !modalOverlay.classList.contains('active')) return;
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+    if (modalOpener) modalOpener.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => openModal(item));
+  });
   if (modalOverlay) {
+    modalClose.addEventListener('click', closeModal);
     modalOverlay.addEventListener('click', (e) => {
       if (e.target === modalOverlay) closeModal();
+    });
+    // 열려 있는 동안 선택할 수 있는 것은 닫기 버튼 하나입니다.
+    modalOverlay.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') e.preventDefault();
     });
   }
   document.addEventListener('keydown', (e) => {

@@ -1158,12 +1158,21 @@ input, textarea, select {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
   opacity: 0;
   transition: opacity var(--lcx-dur) ease;
 }
 
-.gallery-item:hover .gallery-zoom-hint {
+.gallery-item:hover .gallery-zoom-hint,
+.gallery-zoom-hint:focus-visible {
   opacity: 1;
+}
+
+/* 손가락으로 보는 화면에서는 크게 볼 수 있다는 표시를 늘 보여 줍니다 */
+@media (hover: none) {
+  .gallery-zoom-hint {
+    opacity: 1;
+  }
 }
 
 .gallery-tag {
