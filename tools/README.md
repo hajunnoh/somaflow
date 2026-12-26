@@ -11,7 +11,7 @@ python3 tools/check.py   # 태그, 링크, 그림, 검색엔진용 정보, 수�
 
 `check.py`가 "문제 0건"이면 올려도 됩니다. main에 올리면 Vercel이 홈페이지에 반영하고, GitHub Actions의 "검색엔진에 새 글 알리기"가 바뀐 주소를 네이버와 빙에 알립니다.
 
-고친 것은 모아서 main에 한 번에 올립니다. Vercel 무료 요금제는 하루에 100번까지만 반영하고, 작업 브랜치에 올려도 미리보기로 한 번씩 셉니다. 한도를 넘으면 GitHub에는 올라가지만 홈페이지는 바뀌지 않습니다. 올린 뒤에는 커밋 옆의 Vercel 표시가 성공인지 꼭 봅니다.
+고친 것은 모아서 main에 한 번에 올립니다. Vercel 무료 요금제는 하루에 100번까지만 반영하고, 작업 브랜치에 올려도 미리보기로 한 번씩 셉니다. 그래서 `claude/rewrite-site-voice`는 `vercel.json`의 `git.deploymentEnabled`에서 꺼 두었습니다. 새 작업 브랜치를 쓰면 거기에 이름을 더합니다. 한도를 넘으면 GitHub에는 올라가지만 홈페이지는 바뀌지 않습니다. 올린 뒤에는 커밋 옆의 Vercel 표시가 성공인지 꼭 봅니다.
 
 홈(`index.html`) 머리글에 있는 `google-site-verification`과 `naver-site-verification` 두 줄은 지우지 않습니다. 구글과 네이버가 홈페이지의 주인을 확인하는 표시입니다.
 
