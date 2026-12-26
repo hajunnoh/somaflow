@@ -646,6 +646,12 @@ input, textarea, select {
   letter-spacing: 0.01em;
 }
 
+/* 줄바꿈(br)으로 나눈 문장 하나하나를 고르게 접는다 */
+.statement-body .line {
+  display: inline-block;
+  text-wrap: balance;
+}
+
 .statement-body strong {
   color: var(--lcx-ink);
   font-weight: 600;
@@ -1809,6 +1815,13 @@ input, textarea, select {
 .floating-btn-reserve:hover {
   background: var(--lcx-gold);
   color: #FFFFFF;
+}
+
+/* 상담 신청 쪽: 떠 있는 버튼이 입력 칸을 가리지 않게 (톡톡 버튼은 본문 위쪽에 있음) */
+@media (max-width: 1400px) {
+  .floating-actions-form {
+    display: none;
+  }
 }
 
 /* Lightbox Modal */
