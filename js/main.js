@@ -102,39 +102,6 @@ function initSomaflow() {
     link.addEventListener('click', closeDrawer);
   });
 
-  // 4. Program Tabs
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabPanels = document.querySelectorAll('.program-card-detail');
-
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-tab');
-
-      tabBtns.forEach(b => b.classList.remove('active'));
-      tabPanels.forEach(p => p.classList.remove('active'));
-
-      btn.classList.add('active');
-      const targetPanel = document.getElementById(targetId);
-      if (targetPanel) {
-        targetPanel.classList.add('active');
-        if (window.lucide) {
-          try { window.lucide.createIcons(); } catch (_) {}
-        }
-      }
-    });
-  });
-
-  // /programs/#program-2 처럼 주소에 탭이 지정되면 해당 탭을 열어 보여줍니다.
-  function openTabFromHash() {
-    const id = window.location.hash.slice(1);
-    const btn = id && document.querySelector(`.tab-btn[data-tab="${CSS.escape(id)}"]`);
-    if (!btn) return;
-    btn.click();
-    document.querySelector('.programs-tabs-nav').scrollIntoView({ behavior: 'instant' });
-  }
-  openTabFromHash();
-  window.addEventListener('hashchange', openTabFromHash);
-
   // 질문으로 찾기: 적은 말이 들어 있는 질문만 남깁니다. 여러 말을 띄어 적으면 모두 들어 있는 질문을 찾고, 없으면 하나라도 들어 있는 질문을 모읍니다.
   const finder = document.querySelector('.q-find');
   if (finder) {
@@ -192,9 +159,9 @@ function initSomaflow() {
   }
 
   // 문단 주소(#faq 등)로 들어온 경우, 글꼴과 그림이 뜨면서 밀린 위치를 그 문단에 다시 맞춥니다.
-  // 그사이 화면을 움직이셨다면 그대로 둡니다. 프로그램 탭은 위의 openTabFromHash가 맡습니다.
+  // 그사이 화면을 움직이셨다면 그대로 둡니다.
   const landing = document.getElementById(window.location.hash.slice(1));
-  if (landing && landing.closest('main') && !landing.matches('.program-card-detail')) {
+  if (landing && landing.closest('main')) {
     let moved = false;
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
       window.addEventListener(type, () => { moved = true; }, { once: true, passive: true });

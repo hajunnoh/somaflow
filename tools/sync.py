@@ -103,7 +103,7 @@ def core(s):
     m = re.search(r"<main.*?</main>", s, re.S); b = m.group(0) if m else s
     b = re.sub(r'<section class="section-block notes-related">.*?</section>', "", b, flags=re.S)
     b = re.sub(r'<p class="note-meta">.*?</p>', "", b)
-    b = re.sub(r'<h3 id="q\d+">', "<h3>", b)
+    b = re.sub(r'<h3 id="q\d+">', "<h3>", b); b = re.sub(r' aria-label="[^"]*"', "", b)
     return re.sub(r"\s+", " ", b)
 
 def day(d, year=True):

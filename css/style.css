@@ -143,13 +143,6 @@ input, textarea, select {
   padding: 0 24px;
 }
 
-.container-inner {
-  width: 100%;
-  max-width: var(--lcx-inner);
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
 /* Typography & Editorial Eyebrows */
 .eyebrow {
   display: inline-block;
@@ -182,10 +175,6 @@ input, textarea, select {
   line-height: 1.8;
   letter-spacing: 0.01em;
   font-weight: 400;
-}
-
-.serif-accent {
-  font-family: var(--lcx-font-serif);
 }
 
 /* Top Announcement Bar */
@@ -555,20 +544,6 @@ input, textarea, select {
    ========================================================================== */
 .section-block {
   padding: var(--lcx-section-gap) 0;
-}
-
-.brand-intro-top {
-  text-align: center;
-  margin-bottom: 44px;
-}
-
-.brand-intro-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--lcx-ink);
-  letter-spacing: 0.14em;
-  display: block;
-  margin-top: 4px;
 }
 
 .dual-feature-grid {
@@ -967,40 +942,8 @@ input, textarea, select {
 }
 
 /* ==========================================================================
-   5. Programs Showcase (Lucier Product / Editorial Card Hybrid + Tabs)
+   5. Programs Showcase (Lucier Product / Editorial Card Hybrid)
    ========================================================================== */
-.programs-tabs-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  padding: 10px 24px;
-  border-radius: 28px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--lcx-soft);
-  background: var(--lcx-surface);
-  border: 1px solid var(--lcx-line);
-  transition: all var(--lcx-dur) ease;
-}
-
-.tab-btn:hover {
-  border-color: var(--lcx-gold);
-  color: var(--lcx-gold-deep);
-}
-
-.tab-btn.active {
-  background: var(--lcx-ink);
-  color: #FFF9EC;
-  border-color: var(--lcx-ink);
-}
-
 .program-card-detail {
   display: none;
   grid-template-columns: 1.05fr 0.95fr;
@@ -1248,11 +1191,6 @@ input, textarea, select {
   margin-bottom: 88px;
 }
 
-.who-grid {
-  grid-template-columns: repeat(4, 1fr);
-  margin-bottom: 0;
-}
-
 .method-list {
   margin: 14px 0 0;
   padding: 14px 0 0 16px;
@@ -1314,8 +1252,7 @@ input, textarea, select {
 }
 
 #five-flow,
-#faq,
-.programs-tabs-nav {
+#faq {
   scroll-margin-top: 120px;
 }
 
@@ -3160,9 +3097,6 @@ input, textarea, select {
 }
 
 @media (max-width: 1024px) {
-  .who-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .pillars-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -3227,7 +3161,6 @@ input, textarea, select {
   .journal-gallery-grid,
   .process-steps-wrapper,
   .method-grid,
-  .who-grid,
   .location-grid,
   .form-grid-2 {
     grid-template-columns: 1fr;
