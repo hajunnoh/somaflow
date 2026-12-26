@@ -2493,9 +2493,70 @@ input, textarea, select {
   font-size: 14px;
 }
 
-/* 글이 3n+1개일 때 첫 글을 한 줄로 넓혀 마지막 줄에 하나만 남지 않게 합니다 */
-.note-card:first-child:nth-last-child(3n+1) {
-  grid-column: 1 / -1;
+/* 움직임 노트 목록: 주제별 묶음 */
+.notes-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: -16px 0 56px;
+}
+
+.notes-jump a {
+  padding: 10px 18px;
+  border: 1px solid var(--lcx-line-gold);
+  border-radius: 999px;
+  background: var(--lcx-surface);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--lcx-gold-deep);
+}
+
+.notes-jump a:hover {
+  border-color: var(--lcx-gold-light);
+  background: var(--lcx-bg-tint);
+}
+
+.notes-jump a:focus-visible {
+  outline: 2px solid var(--lcx-gold);
+  outline-offset: 3px;
+}
+
+.notes-group {
+  scroll-margin-top: 110px;
+}
+
+.notes-group + .notes-group {
+  margin-top: 72px;
+}
+
+.notes-group-title,
+.notes-group-desc {
+  max-width: var(--lcx-inner);
+  margin: 0 auto;
+}
+
+.notes-group-title {
+  margin-bottom: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.notes-group-desc {
+  margin-bottom: 24px;
+  font-size: 14.5px;
+  color: var(--lcx-soft);
+}
+
+/* 한 줄에 세 편씩 놓을 때 마지막 줄이 비지 않도록 첫 글을 넓힙니다 */
+@media (min-width: 1025px) {
+  .note-card:first-child:nth-last-child(3n+1) {
+    grid-column: 1 / -1;
+  }
+  .note-card:first-child:nth-last-child(3n+2) {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 1024px) {
