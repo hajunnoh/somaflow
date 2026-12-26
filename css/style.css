@@ -3055,3 +3055,91 @@ input, textarea, select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 인쇄: 운동 순서를 종이로 뽑아 쓰는 분을 위해 글과 그림만 남깁니다 */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  body {
+    padding: 0 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .top-banner,
+  .site-header,
+  .site-footer,
+  .mobile-drawer,
+  .floating-actions,
+  .note-breadcrumb,
+  .note-toc,
+  .note-share,
+  .notes-related,
+  .page-closing {
+    display: none !important;
+  }
+
+  .page,
+  .note-article {
+    padding: 0 !important;
+  }
+
+  .note-map img {
+    max-height: 105mm;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .note-article figure,
+  .note-article tr,
+  .note-article li,
+  .note-summary,
+  .note-caution,
+  .note-takeaway {
+    break-inside: avoid;
+  }
+
+  .note-article h2,
+  .note-article h3 {
+    break-after: avoid;
+  }
+
+  .note-article p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .note-article a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 0;
+  }
+
+  .note-article::after {
+    content: "소마플로우 PT 스튜디오 · 마포 대흥역 3번 출구 · www.somaflow.kr";
+    display: block;
+    margin-top: 10mm;
+    padding-top: 4mm;
+    border-top: 1px solid var(--lcx-line);
+    font-size: 13px;
+    color: var(--lcx-soft);
+  }
+
+  .faq-answer {
+    max-height: none !important;
+    visibility: visible !important;
+  }
+}
