@@ -1,0 +1,5 @@
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;position:relative;overflow:hidden;font-family:P;background:#fcf8ed;color:#1f1b18;word-break:keep-all}
+.k{position:absolute;left:64px;top:152px;font-size:23px;font-weight:500;color:#7d611a;letter-spacing:-.2px}
+h1{position:absolute;left:62px;top:196px;font-size:62px;line-height:1.32;font-weight:700;letter-spacing:-1.6px}
+.s{position:absolute;left:64px;top:392px;font-size:27px;line-height:1.5;color:#5b534b;letter-spacing:-.4px}
