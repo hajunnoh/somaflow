@@ -98,7 +98,7 @@ def main():
     sans, a = build("sans", "sans", used, (400, 700), "Somaflow Sans")
     more, _ = build("sans-more", "sans", (hangul | set(range(0x3131, 0x3164))) - used, (400, 700), "Somaflow Sans")
     serif, c = build("serif", "serif", LATIN, 600)
-    italic, d = build("serif-italic", "serif-italic", LATIN, 500)
+    italic, d = build("serif-italic", "serif-italic", LATIN, 400)
 
     def face(family, path, weight, chars, style="normal"):
         return (f"@font-face{{font-family:'{family}';font-style:{style};font-weight:{weight};font-display:swap;"
@@ -110,7 +110,7 @@ def main():
            "   Pretendard, Cormorant Garamond: SIL Open Font License 1.1 (fonts 폴더의 OFL 파일) */\n\n" + fallback + "\n"
            + face("Somaflow Sans", more, "400 700", set(range(0x3131, 0x3164)) | set(range(0xAC00, 0xD7A4)))  # 겹치는 글자는 뒤에 적은 쪽이 먼저 쓰인다
            + face("Somaflow Sans", sans, "400 700", a)
-           + face("Cormorant Garamond", serif, 600, c) + face("Cormorant Garamond", italic, 500, d, "italic"))
+           + face("Cormorant Garamond", serif, 600, c) + face("Cormorant Garamond", italic, 400, d, "italic"))
     pages = glob.glob("**/index.html", recursive=True) + ["404.html"]
     ver = max(int(v) for p in pages for v in re.findall(r"/css/fonts\.css\?v=(\d+)", open(p, encoding="utf-8").read()))
     if new != css: ver += 1; open("css/fonts.css", "w", encoding="utf-8").write(new)
