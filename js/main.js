@@ -135,7 +135,7 @@ function initSomaflow() {
   openTabFromHash();
   window.addEventListener('hashchange', openTabFromHash);
 
-  // 질문으로 찾기: 적은 말이 들어 있는 질문만 남깁니다. 여러 말을 띄어 적으면 모두 들어 있는 질문을 찾습니다.
+  // 질문으로 찾기: 적은 말이 들어 있는 질문만 남깁니다. 여러 말을 띄어 적으면 모두 들어 있는 질문을 찾고, 없으면 하나라도 들어 있는 질문을 모읍니다.
   const finder = document.querySelector('.q-find');
   if (finder) {
     const box = finder.querySelector('input');
@@ -146,24 +146,39 @@ function initSomaflow() {
       about: plain(topic.querySelector('h3').textContent + topic.dataset.words),
       items: [...topic.querySelectorAll('li')].map(item => ({ item, says: plain(item.textContent) })),
     }));
-    const search = () => {
-      // 아직 다 쓰지 않은 글자(무ㄹ의 ㄹ)는 빼고 찾습니다.
-      const words = box.value.toLowerCase().replace(/[ㄱ-ㅎㅏ-ㅣ]/g, ' ').split(/\s+/).filter(Boolean);
+    const jumps = document.querySelectorAll('.notes-jump a');
+    // '무릎이'라고 적어도 '무릎'이 들어 있는 질문을 찾습니다.
+    const has = (says, word) => says.includes(word) || says.includes(word.replace(/^(.{2,}?)(?:에서|으로|은|는|이|가|을|를|에|의|도|로)$/, '$1'));
+    const show = match => {
       let found = 0;
       topics.forEach(({ topic, about, items }) => {
         let here = 0;
         items.forEach(({ item, says }) => {
-          item.hidden = !words.every(word => says.includes(word) || about.includes(word));
+          item.hidden = !match(about + says);
           if (!item.hidden) here += 1;
         });
         topic.hidden = here === 0;
-        topic.open = words.length > 0 && here > 0;
+        topic.querySelector('summary span').textContent = `질문 ${here}개`;
         found += here;
       });
+      return found;
+    };
+    const search = () => {
+      // 아직 다 쓰지 않은 글자(무ㄹ의 ㄹ)는 빼고 찾습니다.
+      const words = box.value.toLowerCase().replace(/[^0-9a-z가-힣]+/g, ' ').split(' ').filter(Boolean);
+      let found = show(says => words.every(word => has(says, word)));
+      let near = false;
+      if (found === 0 && words.length > 1) {
+        found = show(says => words.some(word => word.length > 1 && has(says, word)));
+        near = found > 0;
+      }
+      topics.forEach(({ topic }) => { topic.open = words.length > 0 && !topic.hidden; });
       document.querySelectorAll('.q-group').forEach(group => {
         group.hidden = !group.querySelector('.q-topic:not([hidden])');
       });
+      jumps.forEach(jump => { jump.hidden = document.querySelector(jump.hash).hidden; });
       if (words.length === 0) status.textContent = '';
+      else if (near) status.textContent = `적으신 말과 가까운 질문 ${found}개를 모았습니다.`;
       else if (found > 0) status.textContent = `질문 ${found}개를 찾았습니다.`;
       else status.textContent = '맞는 질문을 찾지 못했습니다. 더 짧은 말로 찾아보시거나 톡톡으로 물어봐 주세요.';
     };
