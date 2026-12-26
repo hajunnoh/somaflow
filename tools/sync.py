@@ -104,6 +104,7 @@ def core(s):
     b = re.sub(r'<section class="section-block notes-related">.*?</section>', "", b, flags=re.S)
     b = re.sub(r'<p class="note-meta">.*?</p>', "", b)
     b = re.sub(r'<h3 id="q\d+">', "<h3>", b); b = re.sub(r' aria-label="[^"]*"', "", b)
+    b = re.sub(r'<span class="nb">(.*?)</span>', r"\1", b)  # 줄이 갈라지지 않게 묶은 표시는 내용이 아니다
     return re.sub(r"\s+", " ", b)
 
 def day(d, year=True):
