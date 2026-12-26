@@ -51,6 +51,8 @@ for f in files:
         body = text(re.search(r"<main.*?</main>", s, re.S).group(0))
         for n in g.get("@graph", []):
             if n["@type"] == "FAQPage":
+                faq = re.search(r'<section class="note-faq" id="faq">\s*<h2>.*?</h2>(.*?)</section>', s, re.S)
+                chk(not faq or text(faq.group(1)) == " ".join(q["name"] + " " + q["acceptedAnswer"]["text"] for q in n["mainEntity"]), f"{f}: 자주 묻는 질문의 답이 검색엔진용 정보에서 빠지거나 다름 (sync.py를 실행하세요)")
                 for q in n["mainEntity"]: chk(q["name"] in body and q["acceptedAnswer"]["text"] in body, f"{f}: 자주 묻는 질문이 화면과 다름 ({q['name'][:24]})")
             if n["@type"] == "Article":
                 chk(n["headline"] == text(re.search(r"<h1>(.*?)</h1>", s).group(1)), f"{f}: JSON-LD 제목이 화면과 다름"); chk(n["dateModified"] >= n["datePublished"], f"{f}: 수정일이 발행일보다 앞섬")

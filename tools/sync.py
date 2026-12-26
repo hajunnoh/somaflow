@@ -47,7 +47,7 @@ RE_SUM = re.compile(r'(<p><strong>먼저 요약하면</strong></p>\n      <ul>\n
 RE_BODY = re.compile(r'(<div class="note-body">\n)(.*?)(\n      <section class="note-faq" id="faq">)', re.S)
 RE_FAQ = re.compile(r'(<section class="note-faq" id="faq">\n        <h2>자주 묻는 질문</h2>\n)(.*?)(      </section>\n)', re.S)
 RE_SRC = re.compile(r'        <section class="note-sources".*?        </section>\n', re.S)
-RE_QA = re.compile(r'<h3(?: id="(q\d+)")?>(.*?)</h3>\n        <p>(.*?)</p>', re.S)
+RE_QA = re.compile(r'<h3(?: id="(q\d+)")?>(.*?)</h3>\n        <p>(.*?)</p>(?=\s*(?:<h3|\Z))', re.S)   # 답은 여러 문단이어도 된다
 def qa(s): return RE_QA.findall(RE_FAQ.search(s).group(2))   # (위치 이름, 질문, 답)
 def title_of(s): return re.search(r"<title>(.*?)</title>", s).group(1)
 def desc_of(s): return re.search(r'<meta name="description" content="(.*?)">', s).group(1)
