@@ -3,6 +3,14 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "somaflow-woad.vercel.app" }],
+      "destination": "https://www.somaflow.kr/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

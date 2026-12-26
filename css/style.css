@@ -277,7 +277,7 @@ input, textarea, select {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
   list-style: none;
   justify-self: center;
 }
@@ -285,7 +285,7 @@ input, textarea, select {
 .nav-link {
   font-size: 14.5px;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--lcx-ink);
   padding: 8px 0;
   position: relative;
@@ -2476,13 +2476,8 @@ input, textarea, select {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1200px) {
-  .nav-menu {
-    gap: 20px;
-  }
-}
-
-@media (max-width: 1120px) {
+/* 메뉴 여덟 개가 붙어 보이는 폭부터는 접이식 메뉴로 */
+@media (max-width: 1159px) {
   .nav-container {
     display: flex;
     justify-content: space-between;
