@@ -3408,13 +3408,80 @@ input, textarea, select {
   .note-caution,
   .note-takeaway,
   .move,
-  .move-rules {
+  .move-rules,
+  .process-step-card,
+  .program-detail-media,
+  .price-table tr,
+  .price-benefit,
+  .price-notes,
+  .entry-card,
+  .note-card,
+  .pillar-card,
+  .promise-card,
+  .gallery-item,
+  .info-card,
+  .faq-item {
     break-inside: avoid;
   }
 
   .note-article h2,
-  .note-article h3 {
+  .note-article h3,
+  .section-header,
+  .program-detail-title {
     break-after: avoid;
+  }
+
+  .section-header {
+    break-inside: avoid;
+    margin-bottom: 6mm;
+    padding-top: 7mm;
+  }
+
+  .eyebrow {
+    break-after: avoid;
+  }
+
+  .hero-wrapper,
+  .section-block {
+    padding: 4mm 0 0;
+  }
+
+  .hero-card {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .hero-card picture,
+  .hero-cta-group {
+    display: none;
+  }
+
+  .hero-card-overlay {
+    position: static;
+    min-height: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .hero-eyebrow,
+  .hero-title,
+  .hero-subtitle {
+    color: var(--lcx-ink);
+    text-shadow: none;
+  }
+
+  .process-steps-wrapper,
+  .method-grid {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 8mm;
+  }
+
+  .program-detail-media {
+    aspect-ratio: auto;
+    height: 60mm;
   }
 
   .note-article p {
