@@ -58,8 +58,12 @@
     <image:image><image:loc>https://www.somaflow.kr/public/images/find-by-body-part.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.somaflow.kr/questions/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://www.somaflow.kr/notes/pain-with-normal-tests/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/chronic-pain-four-roots.webp</image:loc></image:image>
   </url>
   <url>
@@ -104,19 +108,19 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/plantar-fasciitis-exercise/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/plantar-fasciitis-morning-stretch.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/plantar-fasciitis-stretches.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/ankle-sprain-balance/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/ankle-sprain-walking-surfaces.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/ankle-balance-8-weeks.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/osteoporosis-exercise/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/osteoporosis-tree-in-the-wind.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/osteoporosis-hip-hinge-lift.webp</image:loc></image:image>
   </url>
@@ -127,7 +131,7 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/mapo-line6-forest-walks/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/daeheung-line6-forest-map.webp</image:loc></image:image>
   </url>
   <url>
@@ -148,7 +152,7 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/downhill-hiking-knee/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/downhill-hiking-knee-4-weeks.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/step-down-exercise-knee.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/how-to-walk-downhill.webp</image:loc></image:image>
@@ -166,7 +170,7 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/new-year-exercise-habit/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/new-year-exercise-4-weeks.webp</image:loc></image:image>
   </url>
   <url>
@@ -181,12 +185,12 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/first-pt-trial-checklist/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-consulting-table.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/physical-therapist-pt/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-consulting-table.webp</image:loc></image:image>
   </url>
   <url>

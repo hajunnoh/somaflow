@@ -7,6 +7,7 @@
   - 글마다 있는 '이 글의 순서'
   - 검색엔진용 정보 (og 태그, JSON-LD, 수정한 시각)와 화면에 보이는 쓴 날·고친 날
   - 글 목록과 '함께 읽으면 좋은 글' 카드의 제목, 부위 이름, 설명
+  - 질문마다 붙는 위치 이름(q1, q2 …)과 그 질문을 모은 questions/index.html
   - rss.xml, llms.txt, sitemap.xml
 
 글의 순서와 묶음, 카드의 부위 이름과 설명은 notes/index.html이 원본입니다.
@@ -34,7 +35,7 @@ def ld_set(s, d):
     return LD.sub(lambda m: m.group(1) + out + m.group(3), s, count=1)
 def node(d, *t): return next((g for g in d["@graph"] if g["@type"] in t), None)
 PAGES = ["index.html", "about/index.html", "method/index.html", "coach/index.html", "programs/index.html", "studio/index.html",
-         "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html"]
+         "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html", "questions/index.html"]
 def slugs():
     """글 목록의 순서가 원본이다"""
     return re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', rd("notes/index.html"))
@@ -45,6 +46,8 @@ RE_SUM = re.compile(r'(<p><strong>먼저 요약하면</strong></p>\n      <ul>\n
 RE_BODY = re.compile(r'(<div class="note-body">\n)(.*?)(\n      <section class="note-faq" id="faq">)', re.S)
 RE_FAQ = re.compile(r'(<section class="note-faq" id="faq">\n        <h2>자주 묻는 질문</h2>\n)(.*?)(      </section>\n)', re.S)
 RE_SRC = re.compile(r'        <section class="note-sources".*?        </section>\n', re.S)
+RE_QA = re.compile(r'<h3(?: id="(q\d+)")?>(.*?)</h3>\n        <p>(.*?)</p>', re.S)
+def qa(s): return RE_QA.findall(RE_FAQ.search(s).group(2))   # (위치 이름, 질문, 답)
 def title_of(s): return re.search(r"<title>(.*?)</title>", s).group(1)
 def desc_of(s): return re.search(r'<meta name="description" content="(.*?)">', s).group(1)
 
@@ -73,7 +76,17 @@ def make_toc(p):
     toc = f'\n    <details class="note-toc">\n      <summary>이 글의 순서</summary>\n      <ol>\n{lis}      </ol>\n    </details>'
     wr(p, s[:m.end()] + toc + s[m.end():])
 
-for p in arts(): make_toc(p)
+# 질문마다 위치 이름. 한번 붙은 이름은 질문의 순서가 바뀌어도 그대로 둔다 (밖에서 이어 둔 주소가 끊기지 않게)
+def name_questions(p):
+    s = rd(p); m = RE_FAQ.search(s); assert m, p
+    n = max([int(x) for x in re.findall(r'<h3 id="q(\d+)">', m.group(2))] or [0])
+    def f(_):
+        nonlocal n
+        n += 1; return f'<h3 id="q{n}">'
+    b = re.sub(r"<h3>", f, m.group(2))
+    if b != m.group(2): wr(p, s[:m.start(2)] + b + s[m.end(2):])
+
+for p in arts(): make_toc(p); name_questions(p)
 
 # 2. 카드, 검색엔진용 정보, RSS, llms.txt, 사이트맵
 NOW = now(); TODAY = NOW.strftime("%Y-%m-%d")
@@ -90,6 +103,7 @@ def core(s):
     m = re.search(r"<main.*?</main>", s, re.S); b = m.group(0) if m else s
     b = re.sub(r'<section class="section-block notes-related">.*?</section>', "", b, flags=re.S)
     b = re.sub(r'<p class="note-meta">.*?</p>', "", b)
+    b = re.sub(r'<h3 id="q\d+">', "<h3>", b)
     return re.sub(r"\s+", " ", b)
 
 def day(d, year=True):
@@ -116,8 +130,35 @@ def rss_body(s):
     b = re.sub(r"</?(?:aside|div|nav|section)[^>]*>\n?", "", b)
     b = re.sub(r' (?:class|id)="[^"]*"', "", b)
     b = re.sub(r"\n{2,}", "\n", b.strip("\n"))
-    out += b + "\n<h2>자주 묻는 질문</h2>" + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in re.findall(r"<h3>(.*?)</h3>\n        <p>(.*?)</p>", RE_FAQ.search(s).group(2), re.S))
+    out += b + "\n<h2>자주 묻는 질문</h2>" + "".join(f"<h3>{q}</h3><p>{a}</p>" for _, q, a in qa(s))
     return out.replace('href="/', f'href="{SITE}/').replace('src="/', f'src="{SITE}/')
+
+# 질문으로 찾기: 글 목록의 묶음 순서대로, 질문과 답의 첫 문장을 모은다
+GROUPS = [(m.group(1), m.group(2), re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', m.group(3)))
+          for m in re.finditer(r'<section class="notes-group" id="([\w-]+)"[^>]*>\s*<h2[^>]*>(.*?)</h2>(.*?)\n      </section>', IDX, re.S)]
+assert [x for g in GROUPS for x in g[2]] == SL, "글 목록의 묶음 형식"
+def first(a):
+    """답의 첫 문장. 짧으면 다음 문장까지"""
+    out = ""
+    for x in re.split(r"(?<=[.?!])\s+", text(a)):
+        if len(out) >= 26 or (out and len(out + x) > 130): break
+        out = (out + " " + x).strip()
+    return html.escape(out, quote=False)
+def questions():
+    out = ""; n = 0
+    for g, name, xs in GROUPS:
+        out += f'      <section class="notes-group q-group" id="{g}" aria-labelledby="{g}-title">\n        <h2 class="notes-group-title" id="{g}-title">{name}</h2>\n        <div class="q-topics">\n'
+        for x in xs:
+            q = qa(rd(f"notes/{x}/index.html")); n += len(q)
+            lis = "".join(f'              <li><a href="/notes/{x}/#{i}"><strong>{t}</strong> <span>{first(a)}</span></a></li>\n' for i, t, a in q)
+            words = html.escape(text(H1[x] + " " + CARD[x][1]))
+            out += f'          <details class="q-topic" data-words="{words}">\n            <summary><h3>{CARD[x][0]}</h3><span>질문 {len(q)}개</span></summary>\n            <ul>\n{lis}            </ul>\n            <p class="q-more"><a href="/notes/{x}/">{H1[x]}</a></p>\n          </details>\n'
+        out += "        </div>\n      </section>\n"
+    s = rd("questions/index.html")
+    s = re.sub(r"(<!-- 질문 목록: tools/sync.py가 만듭니다 -->\n).*?(      <!-- 질문 목록 끝 -->)", lambda m: m.group(1) + out + m.group(2), s, flags=re.S)
+    s = re.sub(r"질문 \d+가지", f"질문 {n}가지", s); s = re.sub(r"노트 \d+편", f"노트 {len(SL)}편", s)
+    wr("questions/index.html", s)
+questions()
 
 for p in allhtml():
     s0 = s = rd(p)
@@ -132,8 +173,8 @@ for p in allhtml():
         if p == "notes/index.html":
             pg["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/notes/{x}/", "name": text(H1[x])} for i, x in enumerate(SL)]}
         if p == "guide/index.html":
-            qa = re.findall(r'<button class="faq-question" type="button">\s*<span>(.*?)</span>.*?<div class="faq-answer">\s*(.*?)\s*</div>', s, re.S)
-            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in qa]
+            pairs = re.findall(r'<button class="faq-question" type="button">\s*<span>(.*?)</span>.*?<div class="faq-answer">\s*(.*?)\s*</div>', s, re.S)
+            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in pairs]
         a = node(g, "Article")
         if a:
             x = p.split("/")[1]; h1 = text(H1[x])
@@ -144,8 +185,7 @@ for p in allhtml():
             a.pop("citation", None)
             if urls: a["citation"] = urls
             node(g, "BreadcrumbList")["itemListElement"][2]["name"] = h1
-            faq = re.findall(r"<h3>(.*?)</h3>\n        <p>(.*?)</p>", RE_FAQ.search(s).group(2), re.S)
-            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(z)}} for q, z in faq]
+            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(z)}} for _, q, z in qa(s)]
             o = head(p)
             if o is None or core(o) != core(s): a["dateModified"] = NOW.isoformat() if o is not None else a["datePublished"]
             mt = f'  <meta property="article:modified_time" content="{a["dateModified"]}">\n'

@@ -23,6 +23,7 @@
 - [프로그램과 수업료](https://www.somaflow.kr/programs/): 세 가지 방향, 가격, 환불 기준
 - [코치 소개](https://www.somaflow.kr/coach/): 수업에서 중요하게 여기는 것, 자격과 교육 이력
 - [이용 안내와 자주 묻는 질문](https://www.somaflow.kr/guide/): 진행 과정, 일반 PT와 다른 점, 면허 여부, 수업 시간, 유효기간, 환불, 위치, 주차
+- [질문으로 찾기](https://www.somaflow.kr/questions/): 움직임 노트에 나눠 담은 운동과 통증 질문을 주제별로 모은 쪽
 - [오시는 길](https://www.somaflow.kr/location/): 주소, 주변 역에서 걷는 시간, 주차, 운영시간
 - [무료 체험·상담 신청](https://www.somaflow.kr/contact/): 온라인 신청, 네이버 톡톡, 전화
 - [운동 철학](https://www.somaflow.kr/method/): Sense · Move · Build, 수면·호흡·영양·심리·운동의 5-Flow

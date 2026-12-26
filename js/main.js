@@ -135,6 +135,48 @@ function initSomaflow() {
   openTabFromHash();
   window.addEventListener('hashchange', openTabFromHash);
 
+  // 질문으로 찾기: 적은 말이 들어 있는 질문만 남깁니다. 여러 말을 띄어 적으면 모두 들어 있는 질문을 찾습니다.
+  const finder = document.querySelector('.q-find');
+  if (finder) {
+    const box = finder.querySelector('input');
+    const status = finder.querySelector('[role="status"]');
+    const plain = value => value.toLowerCase().replace(/\s+/g, '');
+    const topics = [...document.querySelectorAll('.q-topic')].map(topic => ({
+      topic,
+      about: plain(topic.querySelector('h3').textContent + topic.dataset.words),
+      items: [...topic.querySelectorAll('li')].map(item => ({ item, says: plain(item.textContent) })),
+    }));
+    const search = () => {
+      // 아직 다 쓰지 않은 글자(무ㄹ의 ㄹ)는 빼고 찾습니다.
+      const words = box.value.toLowerCase().replace(/[ㄱ-ㅎㅏ-ㅣ]/g, ' ').split(/\s+/).filter(Boolean);
+      let found = 0;
+      topics.forEach(({ topic, about, items }) => {
+        let here = 0;
+        items.forEach(({ item, says }) => {
+          item.hidden = !words.every(word => says.includes(word) || about.includes(word));
+          if (!item.hidden) here += 1;
+        });
+        topic.hidden = here === 0;
+        topic.open = words.length > 0 && here > 0;
+        found += here;
+      });
+      document.querySelectorAll('.q-group').forEach(group => {
+        group.hidden = !group.querySelector('.q-topic:not([hidden])');
+      });
+      if (words.length === 0) status.textContent = '';
+      else if (found > 0) status.textContent = `질문 ${found}개를 찾았습니다.`;
+      else status.textContent = '맞는 질문을 찾지 못했습니다. 더 짧은 말로 찾아보시거나 톡톡으로 물어봐 주세요.';
+    };
+    let timer;
+    box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 200); });
+    finder.addEventListener('submit', event => { event.preventDefault(); clearTimeout(timer); search(); box.blur(); });
+    finder.hidden = false;
+    // /questions/?q=무릎 처럼 들어오면 그 말로 찾아 둡니다. 뒤로 돌아왔을 때 남아 있는 말도 다시 찾습니다.
+    const asked = new URLSearchParams(window.location.search).get('q');
+    if (asked) box.value = asked;
+    window.addEventListener('pageshow', () => { if (box.value) search(); });
+  }
+
   // 문단 주소(#faq 등)로 들어온 경우, 글꼴과 그림이 뜨면서 밀린 위치를 그 문단에 다시 맞춥니다.
   // 그사이 화면을 움직이셨다면 그대로 둡니다. 프로그램 탭은 위의 openTabFromHash가 맡습니다.
   const landing = document.getElementById(window.location.hash.slice(1));
