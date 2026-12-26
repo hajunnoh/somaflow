@@ -35,7 +35,7 @@ def ld_set(s, d):
     return LD.sub(lambda m: m.group(1) + out + m.group(3), s, count=1)
 def node(d, *t): return next((g for g in d["@graph"] if g["@type"] in t), None)
 PAGES = ["index.html", "about/index.html", "method/index.html", "coach/index.html", "programs/index.html", "studio/index.html",
-         "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html", "questions/index.html"]
+         "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html", "questions/index.html", "moves/index.html"]
 def slugs():
     """글 목록의 순서가 원본이다"""
     return re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', rd("notes/index.html"))
@@ -159,6 +159,13 @@ def questions():
     s = re.sub(r"질문 \d+가지", f"질문 {n}가지", s); s = re.sub(r"노트 \d+편", f"노트 {len(SL)}편", s)
     wr("questions/index.html", s)
 questions()
+
+# 그림 보고 따라 하는 운동: 그림을 더하거나 빼면 장수를 맞춘다
+def moves():
+    s = rd("moves/index.html"); n = s.count('<article class="move"')
+    wr("moves/index.html", re.sub(r"그림 \d+장", f"그림 {n}장", s))
+    t = rd("llms.txt"); wr("llms.txt", re.sub(r"운동 그림 \d+장", f"운동 그림 {n}장", t))
+moves()
 
 for p in allhtml():
     s0 = s = rd(p)

@@ -68,6 +68,10 @@ for f in arts:
     b = re.search(r'<section class="note-faq" id="faq">.*?</section>', rd(f), re.S).group(0); ids = re.findall(r'<h3 id="(q\d+)">', b); x = f.split("/")[1]
     chk(ids and len(set(ids)) == b.count("<h3"), f"{f}: 질문의 위치 이름이 빠졌거나 겹침 (sync.py를 실행하세요)")
     chk(ids == re.findall(rf'href="/notes/{x}/#(q\d+)"', q), f"questions/index.html: 글의 질문과 다름, {x} (sync.py를 실행하세요)")
+mv = rd("moves/index.html")
+for m in re.findall(r'<article class="move" id="[\w-]+">.*?</article>', mv, re.S):
+    x, i = re.search(r'href="/notes/([\w-]+)/#', m).group(1), re.search(r'<img src="([^"]+)".*?alt="([^"]*)"', m, re.S)
+    b = rd(f"notes/{x}/index.html"); chk(i.group(1) in b and f'alt="{i.group(2)}"' in b, f"moves/index.html: 그림이나 대체 글이 글과 다름, {i.group(1).split('/')[-1]} ({x})")
 for name, pat in (("rss.xml", r"<link>https://www\.somaflow\.kr/notes/([\w-]+)/</link>"), ("sitemap.xml", r"<loc>https://www\.somaflow\.kr/notes/([\w-]+)/</loc>"), ("llms.txt", r"\(https://www\.somaflow\.kr/notes/([\w-]+)/\)")):
     got = re.findall(pat, rd(name)); chk(sorted(got) == sorted(have), f"{name}에 빠졌거나 겹친 글: {sorted(set(got) ^ set(have)) or '겹침'}")
 for x in ("rss.xml", "sitemap.xml"):

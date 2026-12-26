@@ -2924,6 +2924,107 @@ input, textarea, select {
   }
 }
 
+/* 그림 보고 따라 하는 운동 */
+.move-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: var(--lcx-inner);
+  margin: 0 auto 64px;
+  padding: 0;
+  list-style: none;
+}
+
+.move-rules li {
+  padding: 20px 24px;
+  border-radius: var(--lcx-radius-md);
+  background: var(--lcx-bg-tint);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.move-rules strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--lcx-gold-deep);
+}
+
+.move-group .notes-group-title {
+  margin-bottom: 18px;
+}
+
+.move {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: 40px;
+  max-width: var(--lcx-inner);
+  margin: 0 auto;
+  padding: 28px 0;
+  border-top: 1px solid var(--lcx-line-soft);
+  scroll-margin-top: 90px;
+}
+
+.move picture {
+  grid-row: 1 / -1;
+}
+
+.move img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--lcx-radius-md);
+}
+
+.move h3,
+.move p,
+.move a {
+  grid-column: 2;
+}
+
+.move h3 {
+  grid-row: 2;
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.move p {
+  grid-row: 3;
+  margin-bottom: 14px;
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+
+.move a {
+  grid-row: 4;
+  justify-self: start;
+}
+
+@media (max-width: 768px) {
+  .move-rules {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 48px;
+  }
+
+  .move-rules li {
+    padding: 16px 20px;
+  }
+
+  .move {
+    display: block;
+    padding: 24px 0 30px;
+  }
+
+  .move p {
+    margin: 14px 0 12px;
+  }
+}
+
 /* 아픈 곳을 눌러 글을 찾는 그림. 이름표 자리는 그림 크기에 대한 비율(--d: PC, --m: 휴대폰) */
 .body-map {
   position: relative;
@@ -3280,6 +3381,8 @@ input, textarea, select {
   .note-toc,
   .note-share,
   .notes-related,
+  .notes-jump,
+  .notes-more,
   .page-closing {
     display: none !important;
   }
@@ -3289,7 +3392,8 @@ input, textarea, select {
     padding: 0 !important;
   }
 
-  .note-map img {
+  .note-map img,
+  .move img {
     max-height: 105mm;
     width: auto;
     max-width: 100%;
@@ -3301,7 +3405,9 @@ input, textarea, select {
   .note-article li,
   .note-summary,
   .note-caution,
-  .note-takeaway {
+  .note-takeaway,
+  .move,
+  .move-rules {
     break-inside: avoid;
   }
 
