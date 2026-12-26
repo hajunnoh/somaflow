@@ -819,6 +819,31 @@ input, textarea, select {
   border-top: 1px solid var(--lcx-line);
 }
 
+/* 교육과 활동 이력은 궁금한 분만 펼쳐 봅니다 */
+.director-more {
+  margin-top: 28px;
+  border-top: 1px solid var(--lcx-line);
+}
+
+.director-more summary {
+  padding: 16px 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--lcx-gold-deep);
+  cursor: pointer;
+}
+
+.director-more summary:focus-visible {
+  outline: 2px solid var(--lcx-gold);
+  outline-offset: 3px;
+}
+
+.director-more .director-groups {
+  padding: 8px 0 4px;
+  border-top: 0;
+}
+
+.director-group h2,
 .director-group h3 {
   font-size: 15px;
   font-weight: 600;
@@ -2344,6 +2369,28 @@ input, textarea, select {
 
 .note-caution p {
   margin-bottom: 8px;
+}
+
+/* 글마다 남기는 관점 한 줄 */
+.note-takeaway {
+  margin: 48px 0 0;
+  padding: 26px 0 28px;
+  border-top: 1px solid var(--lcx-line-gold);
+  border-bottom: 1px solid var(--lcx-line-gold);
+}
+
+.note-body .note-takeaway-label {
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lcx-gold-deep);
+}
+
+.note-body .note-takeaway-text {
+  margin-bottom: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.75;
 }
 
 .note-table-wrap {
