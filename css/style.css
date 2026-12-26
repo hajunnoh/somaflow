@@ -2426,6 +2426,65 @@ input, textarea, select {
   white-space: nowrap;
 }
 
+/* 지하철 노선도처럼 이어지는 길 안내 */
+.note-body .line-stops {
+  list-style: none;
+  padding-left: 0;
+  margin: 24px 0 32px;
+}
+
+.note-body .line-stops > li {
+  position: relative;
+  margin-bottom: 0;
+  padding: 0 0 30px 38px;
+}
+
+.note-body .line-stops > li:last-child {
+  padding-bottom: 0;
+}
+
+.line-stops > li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: -6px;
+  left: 7px;
+  width: 3px;
+  background: var(--lcx-gold-light);
+}
+
+.line-stops > li:last-child::before {
+  display: none;
+}
+
+.line-stops > li::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--lcx-gold);
+  border-radius: 50%;
+  background: var(--lcx-bg);
+}
+
+.note-body .line-stop-station {
+  margin-bottom: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lcx-gold-deep);
+}
+
+.note-body .line-stops h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.note-body .line-stops p:last-child {
+  margin-bottom: 0;
+}
+
 .note-sources h2 {
   font-size: 17px;
 }
