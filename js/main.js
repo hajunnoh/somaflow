@@ -421,11 +421,11 @@ function initSomaflow() {
             consultFeedback.innerHTML = `
               <div style="background: #FBF7EC; border: 1px solid #C9A84C; border-radius: 10px; padding: 18px 20px; margin-top: 16px; color: #2B2724; font-size: 13.5px; line-height: 1.7;">
                 <strong style="color: #8A6D1F; font-size: 14.5px;">✓ ${safeName}님의 1:1 방문 상담 신청이 정상 접수되었습니다.</strong><br>
-                남겨주신 연락처(<strong>${safePhone}</strong>)로 빠르게 안내 연락드리겠습니다.
+                남겨 주신 연락처(<strong>${safePhone}</strong>)로 빠르게 안내 연락드리겠습니다.
               </div>
             `;
           } else {
-            alert(`[소마플로우] ${payload.name}님의 1:1 방문 상담 신청이 정상 접수되었습니다.\n남겨주신 연락처(${payload.phone})로 빠르게 연락드리겠습니다.`);
+            alert(`[소마플로우] ${payload.name}님의 1:1 방문 상담 신청이 정상 접수되었습니다.\n남겨 주신 연락처(${payload.phone})로 빠르게 연락드리겠습니다.`);
           }
           consultForm.reset();
         } else {
@@ -438,8 +438,8 @@ function initSomaflow() {
 
           if (consultFeedback) {
             const heading = copied
-              ? '신청 내용을 복사했습니다. 톡톡으로 보내주시면 접수됩니다.'
-              : '아래 신청 내용을 복사해 톡톡으로 보내주시면 접수됩니다.';
+              ? '신청 내용을 복사했습니다. 톡톡으로 보내 주시면 접수됩니다.'
+              : '아래 신청 내용을 복사해 톡톡으로 보내 주시면 접수됩니다.';
             const guide = copied
               ? '아래 버튼으로 네이버 톡톡 상담창을 열고, 입력란에 붙여넣어 전송해 주세요.'
               : `<span style="display: block; white-space: pre-wrap; user-select: all; -webkit-user-select: all; background: #FFFFFF; border: 1px solid #E6DECE; border-radius: 8px; padding: 12px 14px; margin-top: 10px;">${escapeHtml(summary)}</span>`;
