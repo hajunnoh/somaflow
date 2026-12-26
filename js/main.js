@@ -403,19 +403,26 @@ function initSomaflow() {
         let failNotice = '';
         if (GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/')) {
           failNotice = '온라인 접수가 완료되지 않았습니다.';
+          // 답이 오지 않으면 25초 뒤에 그만 기다리고 톡톡으로 안내합니다.
+          const waiting = new AbortController();
+          const giveUp = setTimeout(() => waiting.abort(), 25000);
           try {
             const response = await fetch(GOOGLE_SCRIPT_URL, {
               method: 'POST',
               headers: {
                 'Content-Type': 'text/plain;charset=utf-8'
               },
-              body: JSON.stringify(payload)
+              body: JSON.stringify(payload),
+              signal: waiting.signal
             });
             const result = await response.json();
             accepted = result.status === 'success';
             if (!accepted && result.message) failNotice = result.message;
           } catch (err) {
+            failNotice = '온라인 접수가 되었는지 확인하지 못했습니다.';
             console.warn('상담 접수 응답을 확인하지 못했습니다:', err);
+          } finally {
+            clearTimeout(giveUp);
           }
         }
 
