@@ -949,6 +949,23 @@ input, textarea, select {
   line-height: 1.68;
 }
 
+.pillar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lcx-gold-deep);
+  transition: color var(--lcx-dur-fast) ease;
+}
+
+.pillar-link:hover {
+  color: var(--lcx-ink);
+}
+
 /* ==========================================================================
    5. Programs Showcase (Lucier Product / Editorial Card Hybrid + Tabs)
    ========================================================================== */
