@@ -8,6 +8,7 @@
   - 검색엔진용 정보 (og 태그, JSON-LD, 수정한 시각)와 화면에 보이는 쓴 날·고친 날
   - 글 목록과 '함께 읽으면 좋은 글' 카드의 제목, 부위 이름, 설명
   - 질문마다 붙는 위치 이름(q1, q2 …)과 그 질문을 모은 questions/index.html
+  - 줄 끝에서 조사만 떨어지지 않게 묶는 표시(<span class="nb">). 손으로 넣지 않아도 됩니다
   - rss.xml, llms.txt, sitemap.xml
 
 글의 순서와 묶음, 카드의 부위 이름과 설명은 notes/index.html이 원본입니다.
@@ -50,6 +51,22 @@ RE_QA = re.compile(r'<h3(?: id="(q\d+)")?>(.*?)</h3>\n        <p>(.*?)</p>', re.
 def qa(s): return RE_QA.findall(RE_FAQ.search(s).group(2))   # (위치 이름, 질문, 답)
 def title_of(s): return re.search(r"<title>(.*?)</title>", s).group(1)
 def desc_of(s): return re.search(r'<meta name="description" content="(.*?)">', s).group(1)
+
+# 닫는 괄호나 따옴표, % 뒤에 붙은 조사가 다음 줄로 혼자 떨어지지 않게 앞말과 묶는다: <span class="nb">2019)에서</span>
+NB = re.compile(r'<span class="nb">(.*?)</span>', re.S)
+JOSA = re.compile(r"[^\s<>]*[)\]’”%][가-힣][^\s<>]*")
+SKIP = re.compile(r'(<!--.*?-->|<(script|style|svg|textarea|select|button|h1|h2)\b.*?</\2>|<a [^>]*class="note-card">.*?</a>|<span class="nb">.*?</span>|<[^>]+>)', re.S)
+def bind(m):
+    w = m.group(0); i = w.find("(")
+    if len(w) > 10 and 0 < i < w.find(")"): return f'{w[:i]}<span class="nb">{w[i:]}</span>'   # 긴 이름은 괄호부터만
+    return f'<span class="nb">{w}</span>'
+def keep(s):
+    m = re.search(r"<main.*?</main>", s, re.S)
+    if not m: return s
+    b = NB.sub(lambda k: k.group(1) if JOSA.fullmatch(k.group(1)) else k.group(0), m.group(0))
+    out = ""; at = 0
+    for t in SKIP.finditer(b): out += JOSA.sub(bind, b[at:t.start()]) + t.group(0); at = t.end()
+    return s[:m.start()] + out + JOSA.sub(bind, b[at:]) + s[m.end():]
 
 
 # 1. 글마다 '이 글의 순서'. 제목(h2)이 원본이다
@@ -104,7 +121,7 @@ def core(s):
     b = re.sub(r'<section class="section-block notes-related">.*?</section>', "", b, flags=re.S)
     b = re.sub(r'<p class="note-meta">.*?</p>', "", b)
     b = re.sub(r'<h3 id="q\d+">', "<h3>", b); b = re.sub(r' aria-label="[^"]*"', "", b)
-    b = re.sub(r'<span class="nb">(.*?)</span>', r"\1", b)  # 줄이 갈라지지 않게 묶은 표시는 내용이 아니다
+    b = NB.sub(r"\1", b)  # 줄이 갈라지지 않게 묶은 표시는 내용이 아니다
     return re.sub(r"\s+", " ", b)
 
 def day(d, year=True):
@@ -118,6 +135,7 @@ def cards(s):
     return s
 
 def rss_body(s):
+    s = NB.sub(r"\1", s)
     out = "<ul>" + "".join(re.findall(r"<li>.*?</li>", RE_SUM.search(s).group(2), re.S)) + "</ul>\n"
     pic = lambda m: '<p><img src="' + m.group(1) + '" alt="' + m.group(2) + '"></p>\n'
     IMG = re.compile(r'<img\s[^>]*?src="([^"]*)"[^>]*?alt="([^"]*)"[^>]*>')
@@ -173,7 +191,7 @@ for p in allhtml():
     t, d = title_of(s), (re.search(r'<meta name="description" content="(.*?)">', s) or [None, None])[1]
     s = re.sub(r'(<meta property="og:title" content=").*?(">)', lambda m: m.group(1) + t + m.group(2), s)
     if d is not None: s = re.sub(r'(<meta property="og:description" content=").*?(">)', lambda m: m.group(1) + d + m.group(2), s)
-    s = cards(s)
+    s = keep(cards(s))
     if LD.search(s):
         g = ld_get(s)
         pg = node(g, "WebPage", "AboutPage", "ProfilePage", "ContactPage", "CollectionPage")
