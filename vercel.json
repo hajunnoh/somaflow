@@ -3,6 +3,9 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "trailingSlash": true,
+  "git": {
+    "deploymentEnabled": { "claude/rewrite-site-voice": false }
+  },
   "redirects": [
     {
       "source": "/:path*",
