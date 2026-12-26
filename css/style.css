@@ -1573,6 +1573,15 @@ input, textarea, select {
   gap: 10px;
 }
 
+/* 휴대폰 글자를 크게 해 둔 분에게는 단추 글을 두 줄로 보여 줍니다. */
+.channel-buttons .btn {
+  white-space: normal;
+}
+
+.channel-buttons .btn svg {
+  flex-shrink: 0;
+}
+
 .form-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2143,6 +2152,9 @@ input, textarea, select {
 @media (max-width: 768px) {
   .price-table {
     font-size: 14px;
+  }
+  .price-table td:not([colspan]) {
+    white-space: nowrap;
   }
   .price-table th,
   .price-table td {
