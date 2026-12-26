@@ -32,9 +32,9 @@ const OLD_SECTION_LINKS = {
 
 function initSomaflow() {
   if (window.location.pathname === '/') {
-    const id = window.location.hash.slice(1);
-    if (Object.hasOwn(OLD_SECTION_LINKS, id)) {
-      window.location.replace(OLD_SECTION_LINKS[id]);
+    const target = OLD_SECTION_LINKS[window.location.hash.slice(1)];
+    if (typeof target === 'string') {
+      window.location.replace(target);
       return;
     }
   }
