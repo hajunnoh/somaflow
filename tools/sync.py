@@ -36,7 +36,7 @@ def ld_set(s, d):
     return LD.sub(lambda m: m.group(1) + out + m.group(3), s, count=1)
 def node(d, *t): return next((g for g in d["@graph"] if g["@type"] in t), None)
 PAGES = ["index.html", "about/index.html", "method/index.html", "coach/index.html", "programs/index.html", "studio/index.html",
-         "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html", "questions/index.html", "moves/index.html"]
+         "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html", "questions/index.html", "moves/index.html", "privacy/index.html"]
 def slugs():
     """글 목록의 순서가 원본이다"""
     return re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', rd("notes/index.html"))
