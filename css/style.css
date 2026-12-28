@@ -1203,6 +1203,15 @@ input, textarea, select {
   margin-bottom: 88px;
 }
 
+/* 코치 소개: 배운 것을 쓰는 방식 */
+.coach-how {
+  margin-bottom: 28px;
+}
+
+.coach-how-more {
+  text-align: center;
+}
+
 .method-list {
   margin: 14px 0 0;
   padding: 14px 0 0 16px;
@@ -1264,6 +1273,8 @@ input, textarea, select {
 }
 
 #five-flow,
+#in-session,
+#how,
 #faq {
   scroll-margin-top: 120px;
 }
@@ -2649,6 +2660,26 @@ input, textarea, select {
   line-height: 1.75;
 }
 
+/* 운동 순서 바로 뒤: 해 보면서 무엇을 느낄지 묻는 한 칸 */
+.note-sense {
+  margin: 4px 0 24px;
+  padding: 20px 24px 22px;
+  border: 1px solid var(--lcx-line-gold);
+  border-radius: var(--lcx-radius-md);
+  background: var(--lcx-surface);
+}
+
+.note-body .note-sense p:last-child {
+  margin-bottom: 0;
+}
+
+.note-body .note-sense-label {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lcx-gold-deep);
+}
+
 .note-share {
   min-height: 44px;
   margin-top: 16px;
@@ -3204,7 +3235,8 @@ input, textarea, select {
     margin-top: 40px;
   }
   .note-summary,
-  .note-caution {
+  .note-caution,
+  .note-sense {
     padding: 20px 18px;
   }
   .note-body table {
@@ -3518,6 +3550,7 @@ input, textarea, select {
   .note-article li,
   .note-summary,
   .note-caution,
+  .note-sense,
   .note-takeaway,
   .move,
   .move-rules,
