@@ -431,7 +431,7 @@ function initSomaflow() {
           consultForm.reset();
         } else {
           // 자동 접수 미설정 또는 실패 시: 신청 내용을 복사해 톡톡으로 보내도록 안내
-          const summary = `[소마플로우 1:1 상담 신청]\n- 성함: ${payload.name}\n- 연락처: ${payload.phone}\n- 관심 프로그램: ${payload.interest}\n- 희망 시간대: ${payload.time}\n- 알게 된 경로: ${payload.source || '미선택'}\n- 문의내용: ${payload.message || '없음'}`;
+          const summary = `[소마플로우 1:1 상담 신청]\n- 성함: ${payload.name}\n- 연락처: ${payload.phone}\n- 관심 프로그램: ${payload.interest}\n- 희망 시간대: ${timeInput ? timeInput.selectedOptions[0].text : ''}\n- 알게 된 경로: ${payload.source || '미선택'}\n- 문의내용: ${payload.message || '없음'}`;
           let copied = false;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             copied = await navigator.clipboard.writeText(summary).then(() => true, () => false);

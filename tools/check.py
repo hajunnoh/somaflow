@@ -85,12 +85,17 @@ chk(not re.search(r'(?:src|href)="/|srcset=', rd("rss.xml")), "rss.xml: 그림�
 for u in set(re.findall(r"<image:loc>" + re.escape(SITE) + r"/([^<]+)</image:loc>", rd("sitemap.xml"))): chk(os.path.exists(u.split("?")[0]), f"sitemap.xml: 없는 그림 {u}")
 
 # 여러 곳에 적힌 사실. 바꿀 때는 README의 '내용을 바꿀 때'를 참고해 모두 바꾸고, 여기도 함께 고친다
-FACTS = {"index.html": ["99,000원", "890,000원", "1,680,000원", "10:00 ~ 21:00", "10:00 ~ 15:00", "백범로20길 24-5"], "programs/index.html": ["99,000원", "890,000원", "1,680,000원", '"price": "99000"'],
-         "location/index.html": ["10:00 ~ 21:00", "10:00 ~ 15:00", "백범로20길 24-5", "010-5714-9512"], "llms.txt": ["99,000원", "890,000원", "1,680,000원", "10:00~21:00", "10:00~15:00", "010-5714-9512"]}
-for f in glob.glob("programs/*/index.html"): FACTS[f] = ["99,000원", "890,000원", "1,680,000원", "10:00 ~ 21:00", "10:00 ~ 15:00", '"price": "99000"']
+FACTS = {"index.html": ["99,000원", "890,000원", "1,680,000원", "10:00 ~ 22:00", "10:00 ~ 13:00", "백범로20길 24-5"], "programs/index.html": ["99,000원", "890,000원", "1,680,000원", '"price": "99000"'],
+         "location/index.html": ["10:00 ~ 22:00", "10:00 ~ 13:00", "백범로20길 24-5", "010-5714-9512"], "llms.txt": ["99,000원", "890,000원", "1,680,000원", "10:00~22:00", "10:00~13:00", "010-5714-9512"]}
+for f in glob.glob("programs/*/index.html"): FACTS[f] = ["99,000원", "890,000원", "1,680,000원", "10:00 ~ 22:00", "10:00 ~ 13:00", '"price": "99000"']
 for f, xs in FACTS.items():
     s = rd(f)
     for x in xs: chk(x in s, f"{f}: '{x}'이(가) 없음. 바뀐 값이라면 다른 곳도 함께 바꾸세요")
+# 구조화 데이터의 매장 정보는 어느 쪽에서나 홈과 같아야 한다
+for k in ("telephone", "priceRange", "streetAddress", "postalCode"):
+    pat = rf'"{k}": "([^"]+)"'; base = set(re.findall(pat, rd("index.html")))
+    for f in files:
+        if '"ExerciseGym"' in rd(f): chk(set(re.findall(pat, rd(f))) == base, f"{f}: 구조화 데이터의 {k}이(가) 홈과 다르거나 없음")
 
 sys.dont_write_bytecode = True; import font  # tools/font.py
 new = sorted(c for c in font.used_chars() - font.covered() if 0xAC00 <= c <= 0xD7A3)

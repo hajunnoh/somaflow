@@ -9,7 +9,7 @@
 질병관리청 글의 새 번호는 포털의 건강정보 목록에서 제목으로 찾습니다."""
 import glob, html, os, re, subprocess
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.4 Safari/605.1.15"
@@ -22,6 +22,8 @@ def look(url, again=True):
     code, _, end = r.partition(" ")
     a, b = urlparse(url), urlparse(end)
     front = len(a.path.strip("/")) > 8 and len(b.path.strip("/")) < len(a.path.strip("/")) / 2
+    if front and any(x in unquote(b.query) for x in ("소마플로우", "삼부골든타워")):  # 지도 길찾기는 도착지가 우리 매장이나 주차장이면 맞게 열린 것
+        front = False
     if front and code == "200":
         return "첫 화면으로 감"
     if code in ("000", "") and again:  # 잠깐 끊긴 것일 수 있어 한 번 더 본다
