@@ -35,7 +35,8 @@ def ld_set(s, d):
     out = json.dumps(d, ensure_ascii=False, indent=1)
     return LD.sub(lambda m: m.group(1) + out + m.group(3), s, count=1)
 def node(d, *t): return next((g for g in d["@graph"] if g["@type"] in t), None)
-PAGES = ["index.html", "about/index.html", "method/index.html", "coach/index.html", "programs/index.html", "studio/index.html",
+PAGES = ["index.html", "about/index.html", "method/index.html", "coach/index.html", "programs/index.html",
+         "programs/rehab/index.html", "programs/posture/index.html", "programs/senior/index.html", "programs/running-hiking/index.html", "studio/index.html",
          "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html", "questions/index.html", "moves/index.html", "privacy/index.html"]
 def slugs():
     """글 목록의 순서가 원본이다"""
@@ -104,6 +105,9 @@ def name_questions(p):
     if b != m.group(2): wr(p, s[:m.start(2)] + b + s[m.end(2):])
 
 for p in arts(): make_toc(p); name_questions(p)
+SERVICE = [p for p in PAGES if p.startswith("programs/") and p.count("/") == 2]   # 재활 PT처럼 프로그램 아래에 있는 안내 쪽
+for p in SERVICE: name_questions(p)
+SERVICE_NAME = {"rehab": "재활 PT", "posture": "체형교정 PT", "senior": "시니어 PT", "running-hiking": "러닝 · 등산 PT"}   # 새 안내 쪽을 만들면 여기에도 이름을 적는다
 
 # 이용 안내의 질문에도 같은 방식으로 이름을 붙인다 (g1, g2 …)
 RE_GQ = re.compile(r'<h3 class="faq-heading"(?: id="(g\d+)")?><button class="faq-question" type="button">\s*<span>(.*?)</span>.*?<div class="faq-answer">\s*(.*?)\s*</div>', re.S)
@@ -174,6 +178,7 @@ def first(a):
         out = (out + " " + x).strip()
     return html.escape(out, quote=False)
 # 찾는 말과 글에 적힌 말이 다를 때 이어 준다. 오른쪽 말이 질문이나 답에 있으면 왼쪽 말로도 찾아진다
+# 한 줄은 600바이트(한글 200자쯤) 안쪽으로 나눕니다. 더 길면 맥의 파이썬 3.9가 "Non-UTF-8 code" 오류를 내고 멈춥니다.
 ALIKE = [
     ("다이어트 감량 비만", r"살(?:을|이) (?:더 )?(?:빼|빠)|체중 감량|체지방"), ("수면 불면증", r"밤잠|잠을 |잠이 |잠들|낮잠|몇 시간을 자"),
     ("식단 식사", r"끼니|단백질|음식"), ("당뇨 혈당", r"혈당|당뇨"), ("매트리스 침대 베개", r"매트리스|베개"),
@@ -183,9 +188,14 @@ ALIKE = [
     ("마라톤 조깅 러닝 달리기", r"러닝|달리기|달릴|조깅"), ("헬스 웨이트", r"근력 운동|헬스장"), ("스트레스 우울증 불안", r"걱정을 곱씹|우울"),
     ("MRI 엑스레이 영상", r"MRI|엑스레이|검사에서|골밀도 검사"), ("피티", r"PT"), ("임산부 산모 임신 출산", r"임신|출산"),
     ("어린이 청소년 학생", r"아이도|아이와|사춘기"), ("영업시간 휴무 토요일 일요일 공휴일", r"운영시간"), ("위치 주소 지하철", r"공덕역에서도|걸어갈 수 있"),
-    ("운동복 옷 샤워", r"탈의"), ("약 진통제", r"진통제|혈압약|당뇨병 약"), ("골프엘보 배드민턴 테니스", r"테니스엘보"), ("체형교정 자세교정", r"체형교정|골반 교정"),
+    ("운동복 옷 샤워", r"탈의"), ("약 진통제", r"진통제|혈압약|당뇨병 약"), ("골프엘보 배드민턴 테니스", r"테니스엘보"), ("체형교정 자세교정", r"체형교정|골반 교정|라운드숄더"), ("굽은등 말린어깨 라운드숄더", r"라운드숄더|굽은 등"), ("회전근개 충돌증후군 어깨힘줄", r"회전근개|어깨충돌증후군"), ("고관절 엉덩관절 사타구니", r"고관절"), ("목디스크 경추디스크 팔저림", r"목디스크"), ("견갑골 어깨뼈 등통증", r"날개뼈"), ("허벅지뒤 뒷벅지", r"햄스트링"), ("갱년기 폐경 여성", r"갱년기|폐경"), ("홈트 맨몸운동", r"집에 덤벨이|의자에 앉아 하는"),
     ("담 결림 뭉침", r"뭉친|뭉칠|뻣뻣"), ("강아지 고양이", r"반려동물"), ("코어 복근", r"플랭크"),
-    ("수족냉증 손저림 저림", r"저린|저림"), ("재발", r"그때뿐|돌아오"), ("카페인", r"커피"), ("트레드밀 헬스장", r"러닝머신과"), ("스탠딩데스크 모션데스크", r"서서 일하는 책상"), ("냉수 얼음물 냉탕", r"찬물에 들어"), ("시간제한 공복", r"간헐적 단식"), ("체력검사 체력장 손목닥터", r"체력인증센터"), ("여자 여성", r"생리|갱년기|출산|임신"),
+    ("수족냉증 손저림 저림", r"저린|저림"), ("재발", r"그때뿐|돌아오"), ("카페인", r"커피"), ("트레드밀 헬스장", r"러닝머신과"),
+    ("자가진단 테스트", r"테니스엘보면|손목 때문인가요"), ("유연성", r"햄스트링이 짧은|스트레칭이나 폼롤러|몸이 많이 뻣뻣"),
+    ("피티샵 스튜디오 헬스장 차이", r"PT샵과"), ("스탠딩데스크 모션데스크", r"서서 일하는 책상"), ("냉수 얼음물 냉탕", r"찬물에 들어"), ("시간제한 공복", r"간헐적 단식"), ("체력검사 체력장 손목닥터", r"체력인증센터"), ("힙브릿지 브리지", r"브릿지"), ("휜다리 o다리 안짱다리", r"오다리"), ("걸음걸이 안짱걸음 발끝", r"팔자걸음"), ("엄지발가락 발가락변형 버선발", r"무지외반증"), ("종아리경련 근육경련 다리쥐 마그네슘", r"쥐가 나면"),
+    ("시간 기록 코어 버티기", r"플랭크는 몇 초"), ("홈트 홈트레이닝 집", r"집에 덤벨|플랭크"), ("스윙 러시안스윙", r"케틀벨"), ("금지운동 피해야할운동 나쁜운동 안좋은운동 조심", r"하면 안 되는 운동"), ("수면자세 잠자는자세 자는자세", r"어떤 자세로 자면|자는 자세|어떻게 자면"), ("사이클 실내자전거 스피닝", r"자전거"), ("낫는기간 완치기간 치료기간 얼마나걸려", r"회복기간|재활 기간"), ("어깨뭉침 목뭉침 담", r"승모근"),
+    ("골프엘보 팔꿈치통증", r"테니스엘보"), ("교통사고후유증 접촉사고 추돌", r"교통사고"), ("전방십자인대 후방십자인대 acl", r"십자인대"), ("복직근이개 산후 출산후", r"배 근육이 벌어"), ("식단표 식단관리 다이어트식단", r"PT 식단"), ("불면증 불면 잠안옴 수면", r"잠이 안 올 때"), ("열량 kcal 소모", r"칼로리"), ("옷 옷차림 장갑 바지", r"러닝 복장"), ("노인 어르신 고령 부모님", r"70대, 80대"), ("효과 효능 주의", r"맨발걷기 부작용"),
+    ("무릎연골 연골파열 연골찢어짐", r"반월상연골판"), ("오리궁둥이 후방경사", r"전방경사|일자허리"), ("트레이너 선생님 강사 자격증", r"매번 같은 코치|담당 코치|트레이너 자격증"), ("여자 여성", r"생리|갱년기|출산|임신"),
 ]
 # 질문에는 없지만 글에서 다루는 말. 이 말로 찾으면 그 글의 질문이 모두 나온다
 EXTRA = {"exercise-after-injury-surgery": " 십자인대 골절 깁스 축구"}
@@ -208,6 +218,9 @@ def questions():
         if (g, name, xs) == GROUPS[-1]:
             q = RE_GQ.findall(rd("guide/index.html")); n += len(q)
             out += f'          <details class="q-topic" data-words="이용 안내">\n            <summary><h3>이용 안내</h3><span>질문 {len(q)}개</span></summary>\n            <ul>\n{qlist("/guide/", q, "이용 안내")}            </ul>\n            <p class="q-more"><a href="/guide/">처음 오시는 분을 위한 이용 안내</a></p>\n          </details>\n'
+            for p in SERVICE:
+                t = rd(p); q = qa(t); n += len(q); u = "/" + p[:-len("index.html")]; nm = SERVICE_NAME[p.split("/")[1]]; h1 = text(re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S).group(1)); words = html.escape(nm + " " + h1)
+                out += f'          <details class="q-topic" data-words="{words}">\n            <summary><h3>{nm}</h3><span>질문 {len(q)}개</span></summary>\n            <ul>\n{qlist(u, q, words)}            </ul>\n            <p class="q-more"><a href="{u}">{h1}</a></p>\n          </details>\n'
         out += "        </div>\n      </section>\n"
     s = rd("questions/index.html")
     s = re.sub(r"(<!-- 질문 목록: tools/sync.py가 만듭니다 -->\n).*?(      <!-- 질문 목록 끝 -->)", lambda m: m.group(1) + out + m.group(2), s, flags=re.S)
@@ -236,6 +249,8 @@ for p in allhtml():
             pg["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/notes/{x}/", "name": text(H1[x])} for i, x in enumerate(SL)]}
         if p == "guide/index.html":
             node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(z)}} for _, q, z in RE_GQ.findall(s)]
+        if p in SERVICE:
+            node(g, "FAQPage")["mainEntity"] = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(z)}} for _, q, z in qa(s)]
         a = node(g, "Article")
         if a:
             x = p.split("/")[1]; h1 = text(H1[x])

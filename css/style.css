@@ -1253,6 +1253,18 @@ input, textarea, select {
   background: var(--lcx-bg-tint);
 }
 
+/* 방향마다 따로 있는 안내 쪽(재활 PT 등)으로 가는 줄 */
+.track-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 16px 0 0;
+}
+
+.track-more a {
+  min-height: 36px;
+}
+
 .review-score {
   text-align: center;
   font-size: 15px;
@@ -2326,7 +2338,14 @@ input, textarea, select {
 
 .glance-list a {
   white-space: nowrap;
-  margin-left: 4px;
+}
+
+/* 여러 안내로 가는 링크를 한 줄에 고르게 놓는다 */
+.glance-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 4px;
 }
 
 .glance-note {
@@ -2444,6 +2463,31 @@ input, textarea, select {
   border-radius: var(--lcx-radius-md);
   padding: 24px 26px;
   margin-bottom: 32px;
+}
+
+/* 프로그램 아래의 안내 쪽(재활 PT, 체형교정 PT …). 글과 같은 폭이고, 한눈에 보기가 맨 위에 온다 */
+.service-lead {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--lcx-soft);
+  margin-bottom: 30px;
+}
+
+.service-cta {
+  margin: 24px 0 52px;
+}
+
+.note-body .topic-links {
+  margin: 0;
+  padding-left: 0;
+}
+
+.note-body .topic-links li {
+  margin-bottom: 0;
+}
+
+.note-body .topic-links a {
+  text-decoration: none;
 }
 
 /* 글의 순서: 눌러서 펼치고, 원하는 곳으로 바로 간다 */

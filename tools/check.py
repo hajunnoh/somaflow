@@ -16,7 +16,7 @@ def chk(ok, msg):
     if not ok: bad.append(msg)
 def rd(p): return open(p, encoding="utf-8").read()
 def text(h): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
-files = ["index.html", "404.html"] + sorted(glob.glob("*/index.html")) + sorted(glob.glob("notes/*/index.html"))
+files = ["index.html", "404.html"] + sorted(glob.glob("*/index.html")) + sorted(glob.glob("programs/*/index.html")) + sorted(glob.glob("notes/*/index.html"))
 arts = [f for f in files if re.match(r"notes/[^/]+/index\.html", f)]
 seen = {"제목": {}, "설명": {}}
 
@@ -70,6 +70,8 @@ for f in arts:
     b = re.search(r'<section class="note-faq" id="faq">.*?</section>', rd(f), re.S).group(0); ids = re.findall(r'<h3 id="(q\d+)">', b); x = f.split("/")[1]
     chk(ids and len(set(ids)) == b.count("<h3"), f"{f}: 질문의 위치 이름이 빠졌거나 겹침 (sync.py를 실행하세요)")
     chk(ids == re.findall(rf'href="/notes/{x}/#(q\d+)"', q), f"questions/index.html: 글의 질문과 다름, {x} (sync.py를 실행하세요)")
+for f in sorted(glob.glob("programs/*/index.html")):
+    ids = re.findall(r'<h3 id="(q\d+)">', rd(f)); chk(ids and ids == re.findall(rf'href="/{f[:-len("index.html")]}#(q\d+)"', q), f"questions/index.html: 프로그램 안내의 질문과 다름, {f} (sync.py를 실행하세요)")
 mv = rd("moves/index.html")
 for m in re.findall(r'<article class="move" id="[\w-]+">.*?</article>', mv, re.S):
     x, i = re.search(r'href="/notes/([\w-]+)/#', m).group(1), re.search(r'<img src="([^"]+)".*?alt="([^"]*)"', m, re.S)
@@ -85,6 +87,7 @@ for u in set(re.findall(r"<image:loc>" + re.escape(SITE) + r"/([^<]+)</image:loc
 # 여러 곳에 적힌 사실. 바꿀 때는 README의 '내용을 바꿀 때'를 참고해 모두 바꾸고, 여기도 함께 고친다
 FACTS = {"index.html": ["99,000원", "890,000원", "1,680,000원", "10:00 ~ 21:00", "10:00 ~ 15:00", "백범로20길 24-5"], "programs/index.html": ["99,000원", "890,000원", "1,680,000원", '"price": "99000"'],
          "location/index.html": ["10:00 ~ 21:00", "10:00 ~ 15:00", "백범로20길 24-5", "010-5714-9512"], "llms.txt": ["99,000원", "890,000원", "1,680,000원", "10:00~21:00", "10:00~15:00", "010-5714-9512"]}
+for f in glob.glob("programs/*/index.html"): FACTS[f] = ["99,000원", "890,000원", "1,680,000원", "10:00 ~ 21:00", "10:00 ~ 15:00", '"price": "99000"']
 for f, xs in FACTS.items():
     s = rd(f)
     for x in xs: chk(x in s, f"{f}: '{x}'이(가) 없음. 바뀐 값이라면 다른 곳도 함께 바꾸세요")

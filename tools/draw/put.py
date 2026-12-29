@@ -40,6 +40,12 @@ NAMES = {
     "icewalk": ("winter-walking", "how-to-walk-on-ice", False),
     "stepdown": ("downhill-hiking-knee", "step-down-exercise-knee", False),
     "downwalk": ("downhill-hiking-knee", "how-to-walk-downhill", False),
+    "armlift": ("rounded-shoulder-upper-back", "rounded-shoulder-arm-raise", True),
+    "roundmoves": ("rounded-shoulder-upper-back", "rounded-shoulder-exercises", False),
+    "midlife": ("strength-training-40s-50s", "strength-moves-40s-50s", True),
+    "neckdisc": ("neck-disc-exercise", "neck-disc-exercises", True),
+    "hip": ("hip-pain-exercise", "hip-pain-exercises", True),
+    "cuff": ("rotator-cuff-exercise", "rotator-cuff-exercises", True),
     "bodymap": ("(글 목록)", "find-by-body-part", False),
     "studiomap": ("(오시는 길)", "daeheung-station-to-somaflow-map", False),
 }
@@ -47,7 +53,10 @@ if __name__ == "__main__":
     if not sys.argv[1:]:
         for k, (a, f, s) in NAMES.items(): print(f"{k:15s} {a:32s} {f}" + ("  + 공유 이미지" if s else ""))
     for k in sys.argv[1:]:
-        a, f, share = NAMES[k]; o = lambda x: Image.open(os.path.join(HERE, "out", f"{k}-{x}.png")).convert("RGB")
+        o = lambda x: Image.open(os.path.join(HERE, "out", f"{k}-{x}.png")).convert("RGB")
+        if k.startswith("program-"):   # 프로그램 안내 쪽은 공유 이미지만 (program_share.py)
+            o("s").save(D + f"share-{k}.jpg", quality=88, optimize=True, progressive=True); print(k, "→", f"share-{k}.jpg"); continue
+        a, f, share = NAMES[k]
         big = o("l"); big.save(D + f + ".webp", quality=86, method=6); big.resize((960, round(960 * big.height / big.width)), Image.LANCZOS).save(D + f + "-960.webp", quality=84, method=6)
         o("p").save(D + f + "-mobile.webp", quality=86, method=6)
         if share: o("s").save(D + f"share-{a}.jpg", quality=88, optimize=True, progressive=True)

@@ -23,6 +23,7 @@
 index.html                메인
 about/ method/ coach/     브랜드 이야기 · 운동 철학 · 코치 소개
 programs/ studio/         프로그램과 수업료 · 스튜디오 공간
+programs/rehab/ 등        재활 PT · 체형교정 PT · 시니어 PT · 러닝과 등산 PT 안내 (네 쪽)
 guide/ location/ contact/ 이용 안내(FAQ) · 오시는 길 · 상담 신청
 notes/                    움직임 노트 (글 목록과 글)
 questions/                질문으로 찾기 (글마다 있는 질문을 모은 쪽, tools/sync.py가 만듦)
@@ -47,14 +48,14 @@ tools/                    글을 고친 뒤 쓰는 도구와 그림 원본 (홈�
   grep -rln "99,000" --include="*.html" --include="llms.txt" --include="README.md" .
   ```
 
-- 수업료는 쉼표 없는 숫자(`"price": "99000"`)로도 `programs/index.html`의 검색엔진용 정보에 들어 있습니다.
+- 수업료는 쉼표 없는 숫자(`"price": "99000"`)로도 `programs/index.html`과 `programs/` 아래 안내 네 쪽의 검색엔진용 정보에 들어 있습니다.
 - 글을 고치거나 새로 쓴 뒤에는 도구 두 개를 실행합니다. RSS, 사이트맵, 검색엔진용 정보가 글에 맞춰집니다. 새 글을 더하는 순서는 [tools/README.md](tools/README.md)에 있습니다.
 
   ```bash
   python3 tools/sync.py && python3 tools/check.py
   ```
 
-- 글이 아닌 새 페이지를 만들면 `sitemap.xml`에도 추가합니다.
+- 글이 아닌 새 페이지를 만들면 `tools/sync.py`의 `PAGES`에 주소를 더합니다. 사이트맵은 도구가 맞춥니다.
 - 이 저장소는 공개되어 있습니다. 비밀번호, 토큰, 고객 정보는 올리지 않습니다.
 
 ## 내 컴퓨터에서 보기

@@ -76,12 +76,12 @@ def put(cx,cy,side,a,b,fs,gap=46):
     dx,dy=side[1] if len(side)>1 else (0,0)
     return card(round(x+dx),round(y+dy),w,a,b,fs=fs)
 def sky(top,mid,low,idn='sky2'): return f'<linearGradient id="{idn}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset=".6" stop-color="{mid}"/><stop offset="1" stop-color="{low}"/></linearGradient>'
-def frame(P,body,extra='',bg='url(#sky)',title=None,tc=INK,sc='#8A6D1F'):
+def frame(P,body,extra='',bg='url(#sky)',title=None,tc=INK,sc='#8A6D1F',sub='소마플로우 움직임 노트'):
     W,H,_=lay(P); size=f'width="{W}" height="{H}" viewBox="0 0 {W} {H}"'; t=''
     if title:
         size='width="1200" height="630" viewBox="0 30 1600 840"'
         t=''.join(f'<text x="78" y="{148+i*84}" font-size="{62 if max(len(x) for x in title)>11 else 64}" font-weight="800" fill="{tc}" letter-spacing="-1">{l}</text>' for i,l in enumerate(title))
-        t+=f'<text x="80" y="{148+len(title)*84-20}" font-size="30" font-weight="600" fill="{sc}">소마플로우 움직임 노트</text>'
+        t+=f'<text x="80" y="{148+len(title)*84-20}" font-size="30" font-weight="600" fill="{sc}">{sub}</text>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" {size} font-family="Pretendard Variable, Pretendard">{DEFS_.replace("</defs>",extra+"</defs>")}<rect y="-10" width="{W}" height="{H+20}" fill="{bg}"/>{body}{t}</svg>'
 
 import numpy as np
