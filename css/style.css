@@ -806,32 +806,12 @@ input, textarea, select {
   border-top: 1px solid var(--lcx-line);
 }
 
-/* 교육과 활동 이력은 궁금한 분만 펼쳐 봅니다 */
-.director-more {
-  margin-top: 28px;
-  border-top: 1px solid var(--lcx-line);
+/* 가장 긴 '교육 과정' 옆에 짧은 두 묶음을 나란히 둡니다 */
+.director-group:nth-child(3) {
+  grid-row: span 2;
 }
 
-.director-more summary {
-  padding: 16px 0;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--lcx-gold-deep);
-  cursor: pointer;
-}
-
-.director-more summary:focus-visible {
-  outline: 2px solid var(--lcx-gold);
-  outline-offset: 3px;
-}
-
-.director-more .director-groups {
-  padding: 8px 0 4px;
-  border-top: 0;
-}
-
-.director-group h2,
-.director-group h3 {
+.director-group h2 {
   font-size: 15px;
   font-weight: 600;
   margin-bottom: 8px;
@@ -3350,6 +3330,9 @@ input, textarea, select {
   .director-layout,
   .director-groups {
     grid-template-columns: 1fr;
+  }
+  .director-group:nth-child(3) {
+    grid-row: auto;
   }
   .director-layout {
     gap: 28px;
