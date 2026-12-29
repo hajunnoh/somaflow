@@ -919,15 +919,7 @@ input, textarea, select {
   font-size: 17px;
   font-weight: 600;
   color: var(--lcx-ink);
-  margin-bottom: 4px;
-}
-
-.pillar-eng {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--lcx-soft);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .pillar-desc {
@@ -954,108 +946,113 @@ input, textarea, select {
 }
 
 /* ==========================================================================
-   5. Programs Showcase (Lucier Product / Editorial Card Hybrid)
+   5. Programs: 세 가지 방향
    ========================================================================== */
-.program-card-detail {
-  display: none;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 44px;
-  align-items: center;
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
   max-width: var(--lcx-inner);
   margin: 0 auto;
+}
+
+.track-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--lcx-surface);
   border: 1px solid var(--lcx-line);
   border-radius: var(--lcx-radius-lg);
-  padding: 44px;
-  box-shadow: var(--lcx-shadow-sm);
 }
 
-.program-card-detail.active {
-  display: grid;
-  animation: lcxFade 0.3s ease-out;
-}
-
-@keyframes lcxFade {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.program-detail-media {
-  width: 100%;
-  aspect-ratio: 4 / 3.1;
-  border-radius: var(--lcx-radius-md);
-  overflow: hidden;
+.track-media {
+  aspect-ratio: 16 / 10;
   background: var(--lcx-bg-placeholder);
-  border: 1px solid var(--lcx-line-soft);
-  position: relative;
 }
 
-.program-detail-media img {
+.track-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.program-badge-rect {
-  display: inline-block;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--lcx-gold-deep);
-  background: var(--lcx-bg-tint);
-  border: 1px solid var(--lcx-line-gold);
-  padding: 4px 10px;
-  border-radius: 4px;
-  margin-bottom: 14px;
-}
-
-.program-detail-title {
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--lcx-ink);
-  line-height: 1.35;
-  margin-bottom: 8px;
-}
-
-.program-detail-sub {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--lcx-gold-deep);
-  margin-bottom: 18px;
-}
-
-.program-detail-desc {
-  font-size: 14px;
-  color: var(--lcx-soft);
-  line-height: 1.85;
-  margin-bottom: 24px;
-}
-
-.program-points-list {
-  list-style: none;
+.track-body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--lcx-line-soft);
+  padding: 24px 26px 18px;
 }
 
-.program-point-item {
+.track-title {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.track-desc {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--lcx-soft);
+  text-wrap: balance;
+}
+
+.track-more {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 13.5px;
-  color: var(--lcx-ink);
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: auto;
+  padding-top: 10px;
 }
 
-.program-point-item svg {
-  margin-top: 3px;
+.track-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+/* 휴대폰에서는 사진을 왼쪽에 작게 두어 가격표까지 금방 내려가게 */
+@media (max-width: 768px) {
+  .track-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .track-card {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+  .track-media {
+    position: relative;
+    aspect-ratio: auto;
+  }
+  .track-media img {
+    position: absolute;
+    inset: 0;
+  }
+  .track-body {
+    padding: 18px 18px 8px;
+  }
+  .track-title {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .track-desc {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .track-more {
+    padding-top: 2px;
+  }
+}
+
+@media (max-width: 350px) {
+  .track-desc .nb {
+    white-space: normal;
+  }
 }
 
 /* 문장이 길어도 아이콘이 눌려 작아지지 않게 */
-.program-point-item svg,
 .faq-question svg {
   flex-shrink: 0;
 }
@@ -1144,12 +1141,6 @@ input, textarea, select {
   margin-bottom: 4px;
 }
 
-.gallery-subdesc {
-  font-size: 13px;
-  color: var(--lcx-soft);
-  line-height: 1.6;
-}
-
 /* ==========================================================================
    7. Step-by-Step Process & Warm Sand Self-Check
    ========================================================================== */
@@ -1201,24 +1192,15 @@ input, textarea, select {
   margin-bottom: 88px;
 }
 
-/* 코치 소개: 배운 것을 쓰는 방식 */
-.coach-how {
-  margin-bottom: 28px;
+/* 운동 철학: 수업에서 여쭤보는 말 */
+.step-card-ask {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--lcx-gold-deep);
 }
 
-.coach-how-more {
-  text-align: center;
-}
-
-.method-list {
-  margin: 14px 0 0;
-  padding: 14px 0 0 16px;
-  border-top: 1px solid var(--lcx-line-soft);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* 프로그램 카드 안에서 알맞은 글로 바로 가는 짧은 길 */
+/* 안내 쪽 끝에서 다른 안내로 가는 짧은 길 */
 .topic-links {
   display: flex;
   flex-wrap: wrap;
@@ -1226,12 +1208,6 @@ input, textarea, select {
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
-}
-
-.topic-links-center {
-  justify-content: center;
-  max-width: 720px;
-  margin: 32px auto 0;
 }
 
 .topic-links a {
@@ -1249,18 +1225,6 @@ input, textarea, select {
 .topic-links a:hover {
   border-color: var(--lcx-gold-light);
   background: var(--lcx-bg-tint);
-}
-
-/* 방향마다 따로 있는 안내 쪽(재활 PT 등)으로 가는 줄 */
-.track-more {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  margin: 16px 0 0;
-}
-
-.track-more a {
-  min-height: 36px;
 }
 
 .review-score {
@@ -1539,19 +1503,6 @@ input, textarea, select {
   text-underline-offset: 2px;
 }
 
-.map-embed-box {
-  width: 100%;
-  border-radius: var(--lcx-radius-md);
-  background: linear-gradient(150deg, #FFFEFA 30%, #F1E9D5);
-  border: 1px solid var(--lcx-line-gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  text-align: center;
-  padding: 24px;
-}
-
 .map-actions {
   display: flex;
   gap: 10px;
@@ -1785,13 +1736,6 @@ input, textarea, select {
   font-weight: 500;
   font-style: italic;
   color: var(--lcx-ink);
-  letter-spacing: 0.04em;
-  margin-bottom: 10px;
-}
-
-.outro-signoff-sub {
-  font-size: 13.5px;
-  color: var(--lcx-soft);
   letter-spacing: 0.04em;
 }
 
@@ -2133,12 +2077,6 @@ input, textarea, select {
   color: var(--lcx-gold-deep);
 }
 
-.entry-card-desc {
-  font-size: 14px;
-  color: var(--lcx-soft);
-  line-height: 1.65;
-}
-
 /* 수업료 안내 */
 .price-section {
   padding-top: 0;
@@ -2150,7 +2088,7 @@ input, textarea, select {
 }
 
 .price-table-wrap {
-  max-width: 760px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
@@ -2158,144 +2096,93 @@ input, textarea, select {
   width: 100%;
   border-collapse: collapse;
   border-top: 2px solid var(--lcx-ink);
-  font-size: 15px;
 }
 
 .price-table th,
 .price-table td {
-  padding: 20px 16px;
+  padding: 20px 8px;
   border-bottom: 1px solid var(--lcx-line);
-  text-align: center;
-  font-weight: 400;
 }
 
-.price-table thead th {
-  font-size: 13px;
-  color: var(--lcx-soft);
-  padding: 14px 16px;
-}
-
-.price-table tbody th {
-  font-weight: 600;
+.price-table th {
   text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.price-table td {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 21px;
+  line-height: calc(27 / 21); /* 왼쪽 횟수와 같은 줄 높이 */
+}
+
+.price-table small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--lcx-soft);
 }
 
 .price-table strong {
-  font-size: 18px;
   font-weight: 600;
 }
 
-.price-trial td strong {
+.price-trial strong {
   color: var(--lcx-gold-deep);
-  margin-right: 10px;
-}
-
-.price-trial td span {
-  font-size: 13.5px;
-  color: var(--lcx-soft);
 }
 
 .price-benefit {
-  margin-top: 28px;
-  padding: 24px 28px;
-  text-align: center;
-  background: linear-gradient(150deg, var(--lcx-bg-cream) 20%, var(--lcx-bg-sand) 100%);
-  border: 1px solid var(--lcx-gold-light);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--lcx-bg-tint);
+  border: 1px solid var(--lcx-line-gold);
   border-radius: var(--lcx-radius-md);
+  font-size: 15px;
 }
 
-.price-benefit-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  margin-bottom: 10px;
-  border-radius: var(--lcx-radius-pill);
-  background: var(--lcx-gold-deep);
-  color: #FFFFFF;
-  font-size: 12px;
+.price-benefit strong {
   font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.price-benefit-title {
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.5;
-  margin-bottom: 6px;
-}
-
-.price-benefit-title strong {
   color: var(--lcx-gold-deep);
-  font-weight: 700;
-  font-size: 20px;
 }
 
-.price-benefit-sub {
+.price-terms {
+  margin-top: 24px;
   font-size: 14px;
-  color: var(--lcx-soft);
+  line-height: 1.75;
 }
 
-.price-benefit-sub s {
-  color: var(--lcx-soft);
-  margin-right: 4px;
+.price-terms > div {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  padding: 6px 8px;
 }
 
-.price-benefit-sub strong {
-  color: var(--lcx-ink);
+.price-terms dt {
   font-weight: 600;
 }
 
-.price-benefit-sub .pb-sep {
-  margin: 0 8px;
-}
-
-.price-notes {
-  margin: 20px 0 0;
-  padding-left: 18px;
-  font-size: 13.5px;
+.price-terms dd {
   color: var(--lcx-soft);
-  line-height: 1.9;
 }
 
-@media (max-width: 768px) {
-  .price-table {
-    font-size: 14px;
-  }
-  .price-table td:not([colspan]) {
-    white-space: nowrap;
-  }
-  .price-table th,
-  .price-table td {
-    padding: 16px 8px;
-  }
-  .price-table strong {
-    font-size: 16px;
-  }
-  .price-trial td strong {
-    display: block;
-    margin: 0;
-  }
-  .price-benefit {
-    padding: 22px 18px;
-  }
-  .price-benefit-sub .pb-item {
-    display: block;
-  }
-  .price-benefit-sub .pb-sep {
-    display: none;
-  }
+.price-more {
+  margin-top: 18px;
+  text-align: center;
 }
 
 .page-closing {
   text-align: center;
-  padding-top: 56px;
-  padding-bottom: 88px;
-}
-
-.page-closing-title {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--lcx-ink);
-  margin-bottom: 20px;
+  padding-top: 40px;
+  padding-bottom: 80px;
 }
 
 .page-closing-links {
@@ -2379,7 +2266,7 @@ input, textarea, select {
 
 .note-card {
   display: block;
-  padding: 28px 24px;
+  padding: 22px 24px;
   background: var(--lcx-surface);
   border: 1px solid var(--lcx-line);
   border-radius: var(--lcx-radius-md);
@@ -2402,7 +2289,6 @@ input, textarea, select {
   font-weight: 600;
   line-height: 1.5;
   color: var(--lcx-ink);
-  margin-bottom: 8px;
 }
 
 .notes-related {
@@ -2465,15 +2351,7 @@ input, textarea, select {
   color: var(--lcx-gold-deep);
 }
 
-.note-summary {
-  background: var(--lcx-bg-tint);
-  border: 1px solid var(--lcx-line-gold);
-  border-radius: var(--lcx-radius-md);
-  padding: 24px 26px;
-  margin-bottom: 32px;
-}
-
-/* 프로그램 아래의 안내 쪽(재활 PT, 체형교정 PT …). 글과 같은 폭이고, 한눈에 보기가 맨 위에 온다 */
+/* 프로그램 아래의 안내 쪽(재활 PT, 체형교정 PT …). 글과 같은 폭 */
 .service-lead {
   font-size: 17px;
   line-height: 1.8;
@@ -2482,6 +2360,10 @@ input, textarea, select {
 }
 
 .service-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
   margin: 24px 0 52px;
 }
 
@@ -2500,7 +2382,7 @@ input, textarea, select {
 
 /* 글의 순서: 눌러서 펼치고, 원하는 곳으로 바로 간다 */
 .note-toc {
-  margin: -8px 0 32px;
+  margin: 0 0 32px;
   border: 1px solid var(--lcx-line-soft);
   border-radius: var(--lcx-radius-md);
   background: var(--lcx-surface);
@@ -2577,10 +2459,29 @@ input, textarea, select {
   scroll-margin-top: 110px;
 }
 
-/* 질문 주소(#q3 등)로 들어왔을 때 그 질문을 알아보게 */
-.note-faq h3:target {
-  padding-left: 14px;
-  box-shadow: inset 3px 0 0 var(--lcx-gold);
+/* 접어 둔 질문과 참고 자료 (js/main.js가 묶습니다) */
+.note-body .faq-item > :is(h2, h3) {
+  margin: 0;
+  font-size: inherit;
+}
+
+.note-body .faq-item .faq-question {
+  padding: 18px 2px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.note-body .faq-item .faq-answer {
+  padding: 0 2px;
+  font-size: 15.5px;
+}
+
+.note-body .faq-item.active .faq-answer {
+  padding-bottom: 10px;
+}
+
+.note-faq > h2 + .faq-item {
+  border-top: 1px solid var(--lcx-line);
 }
 
 .note-photo {
@@ -2621,7 +2522,6 @@ input, textarea, select {
   color: var(--lcx-soft);
 }
 
-.note-summary,
 .note-body {
   font-size: 16px;
   line-height: 1.85;
@@ -2652,23 +2552,16 @@ input, textarea, select {
   margin-bottom: 16px;
 }
 
-.note-summary ul,
 .note-body ul,
 .note-body ol {
   padding-left: 22px;
   margin-bottom: 18px;
 }
 
-.note-summary p {
-  margin-bottom: 6px;
-}
-
-.note-summary ul,
 .note-caution ul {
   margin-bottom: 0;
 }
 
-.note-summary li,
 .note-body li {
   margin-bottom: 8px;
 }
@@ -2900,13 +2793,14 @@ input, textarea, select {
 }
 
 .notes-group-title {
-  margin-bottom: 6px;
+  margin-bottom: 20px;
   font-size: 22px;
   font-weight: 600;
   line-height: 1.45;
 }
 
 .notes-group-desc {
+  margin-top: -14px;
   margin-bottom: 24px;
   font-size: 14.5px;
   color: var(--lcx-soft);
@@ -3270,6 +3164,15 @@ input, textarea, select {
 }
 
 @media (max-width: 768px) {
+  .notes-grid {
+    gap: 10px;
+  }
+  .note-card {
+    padding: 15px 20px 16px;
+  }
+  .note-card-title {
+    font-size: 16px;
+  }
   .glance-list > div {
     grid-template-columns: 76px 1fr;
     gap: 10px;
@@ -3286,7 +3189,6 @@ input, textarea, select {
     font-size: 20px;
     margin-top: 40px;
   }
-  .note-summary,
   .note-caution,
   .note-sense {
     padding: 20px 18px;
@@ -3321,10 +3223,6 @@ input, textarea, select {
   .pillars-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-  .program-card-detail {
-    grid-template-columns: 1fr;
-    padding: 32px;
-  }
   .journal-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -3332,10 +3230,18 @@ input, textarea, select {
     grid-template-columns: repeat(2, 1fr);
   }
   .check-grid,
-  .contact-layout,
-  .footer-top-grid {
+  .contact-layout {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  /* 메뉴 두 묶음은 나란히, 소개와 연락처는 한 줄씩 */
+  .footer-top-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 16px;
+  }
+  .footer-top-grid > :first-child,
+  .footer-top-grid > :last-child {
+    grid-column: 1 / -1;
   }
   .check-grid {
     grid-template-rows: none;
@@ -3427,9 +3333,6 @@ input, textarea, select {
   }
   .entry-card-title {
     font-size: 16.5px;
-  }
-  .entry-card-desc {
-    font-size: 13px;
   }
   .page > .section-block:first-child,
   .page-statement {
@@ -3600,17 +3503,16 @@ input, textarea, select {
   .note-article figure,
   .note-article tr,
   .note-article li,
-  .note-summary,
   .note-caution,
   .note-sense,
   .note-takeaway,
   .move,
   .move-rules,
   .process-step-card,
-  .program-detail-media,
+  .track-card,
   .price-table tr,
   .price-benefit,
-  .price-notes,
+  .price-terms,
   .entry-card,
   .note-card,
   .pillar-card,
@@ -3625,8 +3527,7 @@ input, textarea, select {
 
   .note-article h2,
   .note-article h3,
-  .section-header,
-  .program-detail-title {
+  .section-header {
     break-after: avoid;
   }
 
@@ -3692,9 +3593,9 @@ input, textarea, select {
     margin-bottom: 8mm;
   }
 
-  .program-detail-media {
+  .track-media {
     aspect-ratio: auto;
-    height: 60mm;
+    height: 40mm;
   }
 
   .note-article p {

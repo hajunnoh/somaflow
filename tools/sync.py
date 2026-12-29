@@ -6,12 +6,12 @@
 맞추는 곳
   - 글마다 있는 '이 글의 순서'
   - 검색엔진용 정보 (og 태그, JSON-LD, 수정한 시각)와 화면에 보이는 쓴 날·고친 날
-  - 글 목록과 '함께 읽으면 좋은 글' 카드의 제목, 부위 이름, 설명
+  - 글 목록과 '함께 읽으면 좋은 글' 카드의 제목, 부위 이름
   - 질문마다 붙는 위치 이름(q1, q2 …, 이용 안내는 g1, g2 …)과 그 질문을 모은 questions/index.html
   - 줄 끝에서 조사만 떨어지지 않게 묶는 표시(<span class="nb">). 손으로 넣지 않아도 됩니다
   - rss.xml, llms.txt, sitemap.xml
 
-글의 순서와 묶음, 카드의 부위 이름과 설명은 notes/index.html이 원본입니다.
+글의 순서와 묶음, 카드의 부위 이름과 설명(data-desc)은 notes/index.html이 원본입니다. 설명은 화면에 보이지 않고 llms.txt와 질문 찾기에 쓰입니다.
 여러 번 실행해도 결과는 같습니다. 수정한 시각은 본문이 마지막 커밋과 다를 때만 새로 적습니다.
 """
 import html, json, os, re, subprocess
@@ -40,11 +40,10 @@ PAGES = ["index.html", "about/index.html", "method/index.html", "coach/index.htm
          "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html", "questions/index.html", "moves/index.html", "privacy/index.html"]
 def slugs():
     """글 목록의 순서가 원본이다"""
-    return re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', rd("notes/index.html"))
+    return re.findall(r'<a href="/notes/([\w-]+)/" class="note-card"', rd("notes/index.html"))
 def arts(): return [f"notes/{x}/index.html" for x in slugs()]
 def allhtml(): return PAGES + arts() + ["404.html"]
 RE_H1 = re.compile(r"<h1>(.*?)</h1>")
-RE_SUM = re.compile(r'(<p><strong>먼저 요약하면</strong></p>\n      <ul>\n)(.*?)(      </ul>\n    </div>)', re.S)
 RE_BODY = re.compile(r'(<div class="note-body">\n)(.*?)(\n      <section class="note-faq" id="faq">)', re.S)
 RE_FAQ = re.compile(r'(<section class="note-faq" id="faq">\n        <h2>자주 묻는 질문</h2>\n)(.*?)(      </section>\n)', re.S)
 RE_SRC = re.compile(r'        <section class="note-sources".*?        </section>\n', re.S)
@@ -56,7 +55,7 @@ def desc_of(s): return re.search(r'<meta name="description" content="(.*?)">', s
 # 닫는 괄호나 따옴표, % 뒤에 붙은 조사가 다음 줄로 혼자 떨어지지 않게 앞말과 묶는다: <span class="nb">2019)에서</span>
 NB = re.compile(r'<span class="nb">(.*?)</span>', re.S)
 JOSA = re.compile(r"[^\s<>]*[)\]’”%][가-힣][^\s<>]*")
-SKIP = re.compile(r'(<!--.*?-->|<(script|style|svg|textarea|select|button|h1|h2)\b.*?</\2>|<a [^>]*class="note-card">.*?</a>|<span class="nb">.*?</span>|<[^>]+>)', re.S)
+SKIP = re.compile(r'(<!--.*?-->|<(script|style|svg|textarea|select|button|h1|h2)\b.*?</\2>|<a [^>]*class="note-card"[^>]*>.*?</a>|<span class="nb">.*?</span>|<[^>]+>)', re.S)
 def bind(m):
     w = m.group(0); i = w.find("(")
     if len(w) > 10 and 0 < i < w.find(")"): return f'{w[:i]}<span class="nb">{w[i:]}</span>'   # 긴 이름은 괄호부터만
@@ -90,9 +89,9 @@ def make_toc(p):
     if "자주 묻는 질문" in names: items.pop(names.index("자주 묻는 질문") - 1)   # 바로 앞의 스튜디오 안내 문단은 순서에서 뺀다
     lis = "".join(f'        <li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>\n' for i, t in items)
     s = s[:a] + body + s[b:]
-    m = re.search(r'    <div class="note-summary">.*?\n    </div>', s, re.S); assert m, p
-    toc = f'\n    <details class="note-toc">\n      <summary>이 글의 순서</summary>\n      <ol>\n{lis}      </ol>\n    </details>'
-    wr(p, s[:m.end()] + toc + s[m.end():])
+    toc = f'    <details class="note-toc">\n      <summary>이 글의 순서</summary>\n      <ol>\n{lis}      </ol>\n    </details>\n'
+    at = '    <div class="note-body">'; assert s.count(at) == 1, p
+    wr(p, s.replace(at, toc + at))   # 그림 아래, 본문 바로 위
 
 # 질문마다 위치 이름. 한번 붙은 이름은 질문의 순서가 바뀌어도 그대로 둔다 (밖에서 이어 둔 주소가 끊기지 않게)
 def name_questions(p):
@@ -123,9 +122,9 @@ name_guide()
 NOW = now(); TODAY = NOW.strftime("%Y-%m-%d")
 SL = slugs()
 IDX = rd("notes/index.html")
-CARD = {}
-for m in re.finditer(r'<a href="/notes/([\w-]+)/" class="note-card">\s*<span class="entry-card-tag">([^<]*)</span>\s*<h[23] class="note-card-title">(.*?)</h[23]>\s*<p class="entry-card-desc">(.*?)</p>', IDX, re.S):
-    CARD[m.group(1)] = (m.group(2), m.group(4))
+CARD = {}   # 글 주소: (부위 이름, 설명)
+for m in re.finditer(r'<a href="/notes/([\w-]+)/" class="note-card" data-desc="([^"]*)">\s*<span class="entry-card-tag">([^<]*)</span>\s*<h[23] class="note-card-title">', IDX):
+    CARD[m.group(1)] = (m.group(3), m.group(2))
 assert list(CARD) == SL, "카드 형식"
 H1 = {x: RE_H1.search(rd(f"notes/{x}/index.html")).group(1) for x in SL}
 
@@ -143,14 +142,13 @@ def day(d, year=True):
 
 def cards(s):
     for x in SL:
-        tag, desc = CARD[x]
-        pat = re.compile(r'(<a href="/notes/' + x + r'/" class="note-card">\s*<span class="entry-card-tag">)[^<]*(</span>\s*<(h[23]) class="note-card-title">).*?(</\3>\s*<p class="entry-card-desc">).*?(</p>)', re.S)
-        s = pat.sub(lambda m: m.group(1) + tag + m.group(2) + H1[x] + m.group(4) + desc + m.group(5), s)
+        pat = re.compile(r'(<a href="/notes/' + x + r'/" class="note-card"[^>]*>\s*<span class="entry-card-tag">)[^<]*(</span>\s*<(h[23]) class="note-card-title">).*?(</\3>)', re.S)
+        s = pat.sub(lambda m: m.group(1) + CARD[x][0] + m.group(2) + H1[x] + m.group(4), s)
     return s
 
 def rss_body(s):
     s = NB.sub(r"\1", s)
-    out = "<ul>" + "".join(re.findall(r"<li>.*?</li>", RE_SUM.search(s).group(2), re.S)) + "</ul>\n"
+    out = ""
     pic = lambda m: '<p><img src="' + m.group(1) + '" alt="' + m.group(2) + '"></p>\n'
     IMG = re.compile(r'<img\s[^>]*?src="([^"]*)"[^>]*?alt="([^"]*)"[^>]*>')
     b = RE_BODY.search(s).group(2)
@@ -167,7 +165,7 @@ def rss_body(s):
     return out.replace('href="/', f'href="{SITE}/').replace('src="/', f'src="{SITE}/')
 
 # 질문으로 찾기: 글 목록의 묶음 순서대로, 질문과 답의 첫 문장을 모은다
-GROUPS = [(m.group(1), m.group(2), re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', m.group(3)))
+GROUPS = [(m.group(1), m.group(2), re.findall(r'<a href="/notes/([\w-]+)/" class="note-card"', m.group(3)))
           for m in re.finditer(r'<section class="notes-group" id="([\w-]+)"[^>]*>\s*<h2[^>]*>(.*?)</h2>(.*?)\n      </section>', IDX, re.S)]
 assert [x for g in GROUPS for x in g[2]] == SL, "글 목록의 묶음 형식"
 def first(a):

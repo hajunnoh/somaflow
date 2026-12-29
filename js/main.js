@@ -42,6 +42,27 @@ function initSomaflow() {
   if (window.__somaflowInitialized) return;
   window.__somaflowInitialized = true;
 
+  // 글과 안내 쪽의 '자주 묻는 질문', '참고 자료'를 이용 안내의 질문처럼 접을 수 있게 묶습니다.
+  // HTML에는 모두 펼쳐 적혀 있고, 여닫는 일은 아래 6번이 맡습니다.
+  document.querySelectorAll('.note-faq > h3, .note-sources > h2').forEach(heading => {
+    const item = document.createElement('div');
+    const question = document.createElement('button');
+    const words = document.createElement('span');
+    const answer = document.createElement('div');
+    item.className = 'faq-item';
+    question.className = 'faq-question';
+    question.type = 'button';
+    answer.className = 'faq-answer';
+    words.append(...heading.childNodes);
+    question.append(words);
+    question.insertAdjacentHTML('beforeend', '<i data-lucide="chevron-down" style="width: 18px; height: 18px;"></i>');
+    heading.before(item);
+    // 다음 제목이 나오기 전까지가 답입니다.
+    while (heading.nextElementSibling && !heading.nextElementSibling.matches('h2, h3')) answer.append(heading.nextElementSibling);
+    heading.append(question);
+    item.append(heading, answer);
+  });
+
   // 1. Initialize Icons
   if (window.lucide) {
     try {
@@ -227,33 +248,12 @@ function initSomaflow() {
     }
   });
 
-  // 6. FAQ Accordion
-  const faqItems = document.querySelectorAll('.faq-item');
-  const askedHeading = document.getElementById(window.location.hash.slice(1));
-  const askedItem = askedHeading && askedHeading.closest('.faq-item');
-  faqItems.forEach((item, index) => {
-    const question = item.querySelector('.faq-question');
+  // 6. FAQ Accordion: 모두 접어 두고, 누른 질문만 여닫습니다.
+  document.querySelectorAll('.faq-item').forEach(item => {
     const answer = item.querySelector('.faq-answer');
-    if (!question || !answer) return;
-
-    // 첫 질문을 열어 둡니다. 질문 주소(#g3 등)로 들어오셨다면 그 질문을 엽니다.
-    const open = item === askedItem || (!askedItem && index === 0);
-    item.classList.toggle('active', open);
-    question.setAttribute('aria-expanded', String(open));
-    setFaqLinks(answer, open);
-    if (open) answer.style.maxHeight = 'none';
-
-    question.addEventListener('click', () => {
-      const isOpen = item.classList.contains('active');
-      faqItems.forEach(closeFaq);
-
-      if (!isOpen) {
-        item.classList.add('active');
-        question.setAttribute('aria-expanded', 'true');
-        setFaqLinks(answer, true);
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-      }
-    });
+    setFaqLinks(answer, false);
+    item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    item.querySelector('.faq-question').addEventListener('click', () => toggleFaq(item, !item.classList.contains('active')));
 
     // 다 열린 뒤에는 높이 제한을 풀어, 화면을 돌리거나 글자를 키워도 답이 잘리지 않게 합니다.
     answer.addEventListener('transitionend', (e) => {
@@ -263,17 +263,28 @@ function initSomaflow() {
     });
   });
 
-  function closeFaq(item) {
-    const question = item.querySelector('.faq-question');
+  function toggleFaq(item, open) {
     const answer = item.querySelector('.faq-answer');
-    if (!question || !answer || !item.classList.contains('active')) return;
     answer.style.maxHeight = answer.scrollHeight + 'px';
-    void answer.offsetHeight; // 지금 높이에서부터 접히게
-    item.classList.remove('active');
-    question.setAttribute('aria-expanded', 'false');
-    setFaqLinks(answer, false);
-    answer.style.maxHeight = '';
+    if (!open) {
+      void answer.offsetHeight; // 지금 높이에서부터 접히게
+      answer.style.maxHeight = '';
+    }
+    item.classList.toggle('active', open);
+    item.querySelector('.faq-question').setAttribute('aria-expanded', String(open));
+    setFaqLinks(answer, open);
   }
+
+  // 질문 주소(#g3, #q5 등)로 들어오셨다면 그 질문을 펼쳐 둡니다.
+  function openAskedFaq() {
+    const asked = document.getElementById(window.location.hash.slice(1));
+    const item = asked && asked.closest('.faq-item');
+    if (!item) return;
+    toggleFaq(item, true);
+    item.querySelector('.faq-answer').style.maxHeight = 'none';
+  }
+  openAskedFaq();
+  window.addEventListener('hashchange', openAskedFaq);
 
   // 닫힌 답 안의 링크는 키보드로 선택되지 않게 합니다. (글자는 그대로 읽힙니다)
   function setFaqLinks(answer, open) {

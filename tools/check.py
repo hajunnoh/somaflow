@@ -57,7 +57,7 @@ for f in files:
             if n["@type"] == "Article":
                 chk(n["headline"] == text(re.search(r"<h1>(.*?)</h1>", s).group(1)), f"{f}: JSON-LD 제목이 화면과 다름"); chk(n["dateModified"] >= n["datePublished"], f"{f}: 수정일이 발행일보다 앞섬")
 
-lst = re.findall(r'<a href="/notes/([\w-]+)/" class="note-card">', rd("notes/index.html")); have = [f.split("/")[1] for f in arts]
+lst = re.findall(r'<a href="/notes/([\w-]+)/" class="note-card"', rd("notes/index.html")); have = [f.split("/")[1] for f in arts]
 chk(sorted(lst) == sorted(have), f"글 목록과 글 폴더가 다름: {sorted(set(lst) ^ set(have))}")
 told = set()  # '함께 읽으면 좋은 글'에 나온 글
 for f in arts:
