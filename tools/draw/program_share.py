@@ -3,7 +3,7 @@
 import jobs1, jobs6, jobs7
 def titled(fn):
     def scene(P):
-        b, kw = fn(P); kw = dict(kw); kw["share"] = {**(kw.get("share") or {}), "sub": "소마플로우 PT 스튜디오 · 대흥역 3번 출구 3분"}
+        b, kw = fn(P); kw = dict(kw); kw["share"] = {**(kw.get("share") or {}), "sub": "소마플로우 PT 스튜디오 · 대흥역 3번 출구 5분"}
         return b, kw
     return scene
 JOBS = {

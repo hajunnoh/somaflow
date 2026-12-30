@@ -2,9 +2,9 @@
 out/<이름>-l.png(PC), -p.png(휴대폰), -s.png(공유용, 글 제목이 들어감)"""
 import importlib, os, subprocess, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, "."); os.makedirs("out", exist_ok=True)
-import bodymap, gongdeok_map, studio_map
+import bodymap, studio_map
 from art import CFG, frame
-MAPS = {"bodymap": bodymap, "studiomap": studio_map, "gongdeokmap": gongdeok_map}   # 화면 위 글씨나 카드에 맞춰 크기가 따로인 그림
+MAPS = {"bodymap": bodymap, "studiomap": studio_map}   # 화면 위 글씨나 카드에 맞춰 크기가 따로인 그림
 MODS = ["program_share", "jobs10", "jobs9", "jobs8", "jobs7", "jobs6", "jobs5", "jobs4", "jobs3", "jobs2", "jobs1", "forest_map"]   # 같은 이름이 있으면 앞에 있는 것을 쓴다
 JOBS = {}
 for m in reversed(MODS): JOBS.update(importlib.import_module(m).JOBS)
