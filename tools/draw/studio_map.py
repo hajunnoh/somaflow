@@ -6,13 +6,15 @@ from art import CREAM, INK, LINE, SAGE, card, cardw, round_, tw
 DATA=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'studio_map.json'),encoding='utf-8'))
 DAEHEUNG=[(-138,188),(-92,165),(-6,117),(8,84),(30,46),(33,18),(29,3),(10,10)]   # 대흥역 3번 출구에서: 백범로 → 백범로20길 → 경의선숲길
 GONGDEOK=[(588,-222),(541,-196),(438,-139),(326,-77),(300,-103),(287,-129),(266,-122),(200,-82),(160,-58),(100,-28),(44,-3),(29,3)]   # 공덕역 1번 출구에서: 백범로 → 백범로28길 → 경의선숲길
-CAR=[(188,-146),(172,-172),(152,-161),(104,-122),(48,-71),(-2,-35),(6,-24),(30,-17),(31,-6)]   # 삼부골든타워에서: 독막로 → 백범로20길
-EXIT3,EXIT1,STUDIO,PARKING=(-147,193),(596,-227),(2,2),(202,-138)
+EXIT3,EXIT1,STUDIO=(-147,193),(596,-227),(2,2)
+PARKING={False:(200,-136),True:(182,-155)}   # 삼부골든타워. 휴대폰 그림에서는 걷는 길과 겹치지 않게 건물 왼쪽에 둔다
+def car(P,o):   # 삼부골든타워에서: 건물 북쪽 → 경의선숲길. 공덕역에서 오는 길과 나란하도록 남쪽으로 o(m)만큼 비켜 그린다
+    x,y=PARKING[P]; return [(x,y),(200-.52*o-(0 if not P else 6),-82-.86*o)]+[(a-.45*o,b-.89*o) for a,b in ((160,-58),(100,-28),(44,-3))]+[(33-.45*o,2-.89*o)]
 WIDE={'마포대로':17,'백범로':14,'만리재로':11,'독막로':14,'대흥로':17,'새창로':15}   # 찻길의 폭(m)
 BROWN='#8B6B4C'; GREEN='#3F6B3C'
 # 길 이름: x, y, 글, 글자 크기, 기울기, 나무를 비울 폭의 절반(m), 색
-ROADS={False:[(200,11,'백범로',35,29,45),(117,-70,'경의선숲길',38,28,60,GREEN),(-60,73,'백범로20길',32,0,62),(369,-155,'백범로28길',32,0,62),(-122,2,'독막로',32,21,40),(202,-184,'삼부골든타워',29,0,70,'#6B4F34'),(202,-207,'주차 2시간',32,0,60,'#6B4F34')],
-       True:[(212,4,'백범로',33,29,55),(111,-70,'경의선숲길',31,28,75,GREEN),(-88,78,'백범로20길',28,0,75),(369,-168,'백범로28길',27,0,75),(202,-187,'삼부골든타워',27,0,85,'#6B4F34'),(202,-220,'주차 2시간',30,0,80,'#6B4F34')]}
+ROADS={False:[(200,11,'백범로',35,29,45),(98,-78,'경의선숲길',38,28,60,GREEN),(-60,73,'백범로20길',32,0,62),(369,-155,'백범로28길',32,0,62),(-122,2,'독막로',32,21,40)],
+       True:[(212,4,'백범로',33,29,55),(82,-76,'경의선숲길',31,28,75,GREEN),(-88,78,'백범로20길',28,0,75),(369,-168,'백범로28길',27,0,75)]}
 def inside(p,ring):
     x,y=p; c=False
     for i in range(len(ring)):
@@ -26,7 +28,7 @@ def far(p,line):   # 점에서 꺾은선까지의 거리
     return m
 def scene(P):
     # 그림 크기, 왼쪽 위 모서리(m), 배율, 글자 배율
-    W,H,x0,y1,k,f=(1000,930,-198,352,1.17,1.26) if P else (1410,1000,-228,297,1.6,1.08)
+    W,H,x0,y1,k,f=(1000,985,-198,352,1.17,1.26) if P else (1410,1000,-228,297,1.6,1.08)
     q=lambda x,y:((x-x0)*k,(y1-y)*k); d=lambda ps:'M'+'L'.join('%.0f,%.0f'%q(*p) for p in ps); R=random.Random(7)
     area=lambda key,fill:f'<path d="{"".join(d(p)+"Z" for p in DATA[key])}" fill="{fill}" fill-rule="nonzero"/>'
     line=lambda ps,c,w:f'<path d="{"".join(d(p) for p in ps)}" fill="none" stroke="{c}" stroke-width="{w:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -36,7 +38,7 @@ def scene(P):
     for w in sorted({w for w,_ in big}): b+=line([p for v,p in big if v==w],'#FFFFFF',w*k)
     def name(x,y,t,fs,a=0,c='#7A6A4F'):   # 길 이름
         px,py=q(x,y); return f'<text x="{px:.0f}" y="{py:.0f}" dy=".35em" font-size="{fs*f:.0f}" font-weight="600" fill="{c}" stroke="#FFFDF6" stroke-width="{7*f:.0f}" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" transform="rotate({a} {px:.0f} {py:.0f})">{t}</text>'
-    ways=[DAEHEUNG,GONGDEOK,CAR]; trees=[]
+    CAR=car(P,19*f/k); ways=[DAEHEUNG,GONGDEOK,CAR]; trees=[]
     words=[[(x-w,y+w*.55),(x+w,y-w*.55)] if a else [(x-w,y),(x+w,y)] for x,y,_,_,a,w,*_ in ROADS[P]]
     up,wide=23*f/k,11*f/k   # 나무 잎이 밑동보다 얼마나 위에 있고 얼마나 넓은지(m)
     for _ in range(5000):   # 숲길의 나무: 걷는 길과 이름, 이름표 자리는 비운다
@@ -53,12 +55,15 @@ def labels(P,q,f,name):
         x,y=q(*p); r=30*f; w=cardw(*t,fs); cx,cy=at(x,y,w)
         return f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r+7:.0f}" fill="{CREAM}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="{LINE}"/><text x="{x:.0f}" y="{y:.0f}" dy=".36em" font-size="{38*f:.0f}" font-weight="800" fill="#FFFFFF" text-anchor="middle">{n}</text>'+card(round(cx),round(cy),w,*t,fs=fs)
     o+=stop(EXIT3,3,('3번 출구에서 걸어서 5분','대흥역'),lambda x,y,w:(x+48*f,y-h-10*f))
-    o+=stop(EXIT1,1,('1번 출구에서 걸어서 10분','공덕역'),lambda x,y,w:(x-w+40*f,y+50*f) if P else (x-w-50*f,y+4*f))
+    o+=stop(EXIT1,1,('1번 출구에서 걸어서 10분','공덕역'),lambda x,y,w:(x-w+40*f,y+101*f) if P else (x-w-50*f,y+4*f))
     # 주차장
-    x,y=q(*PARKING); r=21*f; o+=f'<rect x="{x-r-5:.0f}" y="{y-r-5:.0f}" width="{2*r+10:.0f}" height="{2*r+10:.0f}" rx="15" fill="{CREAM}"/><rect x="{x-r:.0f}" y="{y-r:.0f}" width="{2*r:.0f}" height="{2*r:.0f}" rx="11" fill="{BROWN}"/><text x="{x:.0f}" y="{y:.0f}" dy=".36em" font-size="{30*f:.0f}" font-weight="800" fill="#FFFFFF" text-anchor="middle">P</text>'
+    x,y=q(*PARKING[P]); r=22*f; t='P 2시간'; w=tw(t,30*f)+30*f; c=('숲길로 240m, 걸어서 4분','삼부골든타워'); fc=(round(31*f),round(40*f)); cw=cardw(*c,fc)
+    cx,cy=(348,y+38*f) if P else (x-cw*.72,y+42*f)
+    o+=f'<path d="M{x:.0f},{cy+20:.0f}L{x:.0f},{y:.0f}" stroke="{BROWN}" stroke-width="{5*f:.0f}" stroke-linecap="round"/>'+card(round(cx),round(cy),cw,*c,fs=fc)
+    o+=f'<rect x="{x-w/2-5:.0f}" y="{y-r-5:.0f}" width="{w+10:.0f}" height="{2*r+10:.0f}" rx="16" fill="{CREAM}"/><rect x="{x-w/2:.0f}" y="{y-r:.0f}" width="{w:.0f}" height="{2*r:.0f}" rx="12" fill="{BROWN}"/><text x="{x:.0f}" y="{y:.0f}" dy=".36em" font-size="{30*f:.0f}" font-weight="700" fill="#FFFFFF" text-anchor="middle">{t}</text>'
     # 스튜디오
     x,y=q(*STUDIO); t=('상수라이크 4층','소마플로우'); w=cardw(*t,fs); cx,cy=(18,y+118*f) if P else (x-w-58*f,y+64*f)
-    o+=f'<path d="M{cx+w-60:.0f},{cy+20:.0f}L{x:.0f},{y:.0f}" stroke="{INK}" stroke-width="{7*f:.0f}" stroke-linecap="round"/>'
+    o+=f'<path d="M{cx+w-(110 if P else 60):.0f},{cy+20:.0f}L{x:.0f},{y:.0f}" stroke="{INK}" stroke-width="{7*f:.0f}" stroke-linecap="round"/>'
     o+=f'<g filter="url(#sh2)"><rect x="{cx:.0f}" y="{cy:.0f}" width="{w}" height="{h:.0f}" rx="20" fill="{INK}"/></g><text x="{cx+27:.0f}" y="{cy+18+fs[0]*.95:.0f}" font-size="{fs[0]}" font-weight="600" fill="#E3C878">{t[0]}</text><text x="{cx+26:.0f}" y="{cy+18+fs[0]*1.28+fs[1]*.98:.0f}" font-size="{fs[1]}" font-weight="700" fill="#FFFFFF" letter-spacing="-0.5">{t[1]}</text>'
     r=27*f; o+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r+7:.0f}" fill="{CREAM}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="{INK}"/><circle cx="{x-7*f:.0f}" cy="{y:.0f}" r="{10*f:.0f}" fill="none" stroke="#E3C878" stroke-width="{3.4*f:.1f}"/><circle cx="{x+7*f:.0f}" cy="{y:.0f}" r="{10*f:.0f}" fill="none" stroke="#E3C878" stroke-width="{3.4*f:.1f}"/>'
     sh='<filter id="{}" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#5A4520" flood-opacity=".22"/></filter>'
