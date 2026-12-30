@@ -11,10 +11,10 @@ PARKING={False:(200,-136),True:(182,-155)}   # 삼부골든타워. 휴대폰 그
 def car(P,o):   # 삼부골든타워에서: 건물 북쪽 → 경의선숲길. 공덕역에서 오는 길과 나란하도록 남쪽으로 o(m)만큼 비켜 그린다
     x,y=PARKING[P]; return [(x,y),(200-.52*o-(0 if not P else 6),-82-.86*o)]+[(a-.45*o,b-.89*o) for a,b in ((160,-58),(100,-28),(44,-3))]+[(33-.45*o,2-.89*o)]
 WIDE={'마포대로':17,'백범로':14,'만리재로':11,'독막로':14,'대흥로':17,'새창로':15}   # 찻길의 폭(m)
-BROWN='#8B6B4C'; GREEN='#3F6B3C'
+BLUE='#2A5DA6'; GREEN='#3F6B3C'
 # 길 이름: x, y, 글, 글자 크기, 기울기, 나무를 비울 폭의 절반(m), 색
 ROADS={False:[(200,11,'백범로',35,29,45),(98,-78,'경의선숲길',38,28,60,GREEN),(-60,73,'백범로20길',32,0,62),(369,-155,'백범로28길',32,0,62),(-122,2,'독막로',32,21,40)],
-       True:[(212,4,'백범로',33,29,55),(82,-76,'경의선숲길',31,28,75,GREEN),(-88,78,'백범로20길',28,0,75),(369,-168,'백범로28길',27,0,75)]}
+       True:[(212,4,'백범로',33,29,55),(82,-76,'경의선숲길',31,28,75,GREEN),(-88,78,'백범로20길',28,0,75),(369,-163,'백범로28길',27,0,75)]}
 def inside(p,ring):
     x,y=p; c=False
     for i in range(len(ring)):
@@ -28,7 +28,7 @@ def far(p,line):   # 점에서 꺾은선까지의 거리
     return m
 def scene(P):
     # 그림 크기, 왼쪽 위 모서리(m), 배율, 글자 배율
-    W,H,x0,y1,k,f=(1000,985,-198,352,1.17,1.26) if P else (1410,1000,-228,297,1.6,1.08)
+    W,H,x0,y1,k,f=(1000,1040,-198,352,1.17,1.26) if P else (1410,1000,-228,297,1.6,1.08)
     q=lambda x,y:((x-x0)*k,(y1-y)*k); d=lambda ps:'M'+'L'.join('%.0f,%.0f'%q(*p) for p in ps); R=random.Random(7)
     area=lambda key,fill:f'<path d="{"".join(d(p)+"Z" for p in DATA[key])}" fill="{fill}" fill-rule="nonzero"/>'
     line=lambda ps,c,w:f'<path d="{"".join(d(p) for p in ps)}" fill="none" stroke="{c}" stroke-width="{w:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -46,7 +46,7 @@ def scene(P):
         if any(inside(p,r) for r in DATA['park']) and p[0]<480 and all(far(p,w)>11 and far(leaf,w)>wide+13*f/k for w in ways) and all(far(leaf,w)>wide+17*f/k for w in words) and all(far(p,l)>5 for l in DATA['path']+DATA['minor']) and all(math.hypot(p[0]-t[0],p[1]-t[1])>1.7*wide+4 for t in trees): trees.append(p)
     b+=''.join(round_(*q(*p),R.uniform(34,44)*f,R.choice(SAGE)) for p in sorted(trees,key=lambda p:-p[1]))
     way=lambda pts,c,s=1:f'<path d="{d(pts)}" fill="none" stroke="{CREAM}" stroke-width="{24*f*s:.0f}" stroke-linecap="round" stroke-linejoin="round"/><path d="{d(pts)}" fill="none" stroke="{c}" stroke-width="{12*f*s:.0f}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 {20*f*s:.0f}"/>'
-    b+=way(CAR,BROWN,.72)+way(GONGDEOK,LINE)+way(DAEHEUNG,LINE)
+    b+=way(CAR,BLUE,.78)+way(GONGDEOK,LINE)+way(DAEHEUNG,LINE)
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Pretendard Variable, Pretendard">{b}{labels(P,q,f,name)}</svg>',W,H
 def labels(P,q,f,name):
     fs=(round(33*f),round(46*f)); h=fs[0]*1.28+fs[1]*1.22+36; o=''
@@ -55,12 +55,14 @@ def labels(P,q,f,name):
         x,y=q(*p); r=30*f; w=cardw(*t,fs); cx,cy=at(x,y,w)
         return f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r+7:.0f}" fill="{CREAM}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="{LINE}"/><text x="{x:.0f}" y="{y:.0f}" dy=".36em" font-size="{38*f:.0f}" font-weight="800" fill="#FFFFFF" text-anchor="middle">{n}</text>'+card(round(cx),round(cy),w,*t,fs=fs)
     o+=stop(EXIT3,3,('3번 출구에서 걸어서 5분','대흥역'),lambda x,y,w:(x+48*f,y-h-10*f))
-    o+=stop(EXIT1,1,('1번 출구에서 걸어서 10분','공덕역'),lambda x,y,w:(x-w+40*f,y+101*f) if P else (x-w-50*f,y+4*f))
-    # 주차장
-    x,y=q(*PARKING[P]); r=22*f; t='P 2시간'; w=tw(t,30*f)+30*f; c=('숲길로 240m, 걸어서 4분','삼부골든타워'); fc=(round(31*f),round(40*f)); cw=cardw(*c,fc)
-    cx,cy=(348,y+38*f) if P else (x-cw*.72,y+42*f)
-    o+=f'<path d="M{x:.0f},{cy+20:.0f}L{x:.0f},{y:.0f}" stroke="{BROWN}" stroke-width="{5*f:.0f}" stroke-linecap="round"/>'+card(round(cx),round(cy),cw,*c,fs=fc)
-    o+=f'<rect x="{x-w/2-5:.0f}" y="{y-r-5:.0f}" width="{w+10:.0f}" height="{2*r+10:.0f}" rx="16" fill="{CREAM}"/><rect x="{x-w/2:.0f}" y="{y-r:.0f}" width="{w:.0f}" height="{2*r:.0f}" rx="12" fill="{BROWN}"/><text x="{x:.0f}" y="{y:.0f}" dy=".36em" font-size="{30*f:.0f}" font-weight="700" fill="#FFFFFF" text-anchor="middle">{t}</text>'
+    o+=stop(EXIT1,1,('1번 출구에서 걸어서 10분','공덕역'),lambda x,y,w:(x-w+40*f,y+146*f) if P else (x-w-50*f,y+4*f))
+    # 주차장: 도로 표지판처럼 파란 P와 파란 이름표를 붙여 그려, 한눈에 주차장으로 보이게 한다
+    x,y=q(*PARKING[P]); r=36*f; t=('삼부골든타워 오피스텔','주차장 2시간 지원','숲길로 240m, 걸어서 4분'); a,b=round(31*f),round(43*f)
+    cw=round(max(tw(t[0],a),tw(t[1],b),tw(t[2],a))+60); ch=a*2.62+b*1.3+32; cx,cy=(348,y+r+2*f) if P else (x-cw*.72,y+r-6*f)
+    o+=f'<g filter="url(#sh2)"><rect x="{cx:.0f}" y="{cy:.0f}" width="{cw}" height="{ch:.0f}" rx="20" fill="{BLUE}"/></g>'
+    for v,z,wt,c,dy in ((t[0],a,600,'#DCE8F8',a*.98),(t[1],b,800,'#FFFFFF',a*1.3+b*1.0),(t[2],a,600,'#DCE8F8',a*1.3+b*1.3+a*.98)):
+        o+=f'<text x="{cx+28:.0f}" y="{cy+18+dy:.0f}" font-size="{z}" font-weight="{wt}" fill="{c}" letter-spacing="-0.3">{v}</text>'
+    o+=f'<rect x="{x-r-7:.0f}" y="{y-r-7:.0f}" width="{2*r+14:.0f}" height="{2*r+14:.0f}" rx="{19*f:.0f}" fill="#FFFFFF"/><rect x="{x-r:.0f}" y="{y-r:.0f}" width="{2*r:.0f}" height="{2*r:.0f}" rx="{14*f:.0f}" fill="{BLUE}"/><text x="{x:.0f}" y="{y:.0f}" dy=".36em" font-size="{54*f:.0f}" font-weight="800" fill="#FFFFFF" text-anchor="middle">P</text>'
     # 스튜디오
     x,y=q(*STUDIO); t=('상수라이크 4층','소마플로우'); w=cardw(*t,fs); cx,cy=(18,y+118*f) if P else (x-w-58*f,y+64*f)
     o+=f'<path d="M{cx+w-(110 if P else 60):.0f},{cy+20:.0f}L{x:.0f},{y:.0f}" stroke="{INK}" stroke-width="{7*f:.0f}" stroke-linecap="round"/>'
