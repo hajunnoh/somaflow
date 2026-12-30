@@ -48,6 +48,7 @@ NAMES = {
     "cuff": ("rotator-cuff-exercise", "rotator-cuff-exercises", True),
     "bodymap": ("(글 목록)", "find-by-body-part", False),
     "studiomap": ("(오시는 길)", "daeheung-station-to-somaflow-map", False),
+    "gongdeokmap": ("(오시는 길)", "gongdeok-station-to-somaflow-map", False),
 }
 if __name__ == "__main__":
     if not sys.argv[1:]:

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.somaflow.kr/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-training-room.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-weight-bench-rack.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-coach-nohajun-640.webp</image:loc></image:image>
@@ -27,19 +27,19 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/programs/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-training-room.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-weight-bench-rack.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-kettlebell-club.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/programs/rehab/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/after-injury-four-steps.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/programs/posture/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/hip-exercises-for-pelvis.webp</image:loc></image:image>
   </url>
   <url>
@@ -68,8 +68,9 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/location/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/daeheung-station-to-somaflow-map.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/gongdeok-station-to-somaflow-map.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/contact/</loc>
@@ -279,7 +280,7 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/pt-vs-pilates/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-kettlebell-club.webp</image:loc></image:image>
   </url>
   <url>

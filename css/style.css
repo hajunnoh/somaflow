@@ -1456,6 +1456,12 @@ input, textarea, select {
   margin-bottom: 20px;
 }
 
+/* 공덕역에서 걸어오는 길 약도: 아래 목록과 폭을 맞춘다 */
+.studio-map-wide {
+  max-width: 820px;
+  margin: 0 auto 32px;
+}
+
 .studio-map img {
   display: block;
   width: 100%;
@@ -2466,10 +2472,14 @@ input, textarea, select {
 
 .note-photo {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
   border-radius: var(--lcx-radius-md);
   margin-bottom: 40px;
+}
+
+/* 사진만 16:9로 자른다. 그림지도에 aspect-ratio를 주면 HTML에 적은 크기로 자리를 잡지 못해, 그림이 늦게 뜰 때 글이 밀린다 */
+.note-photo:not(.note-map *) {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 /* 글 맨 위에 사진 대신 놓는 그림지도 */
@@ -2479,7 +2489,6 @@ input, textarea, select {
 
 .note-map .note-photo {
   height: auto;
-  aspect-ratio: auto;
   margin-bottom: 10px;
 }
 

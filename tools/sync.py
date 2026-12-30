@@ -137,6 +137,8 @@ def core(s):
     b = NB.sub(r"\1", b)  # 줄이 갈라지지 않게 묶은 표시는 내용이 아니다
     return re.sub(r"\s+", " ", b)
 
+def ttl(s): return re.search(r"<title>(.*?)</title>", s, re.S).group(1)
+
 def day(d, year=True):
     y, m, x = d[:10].split("-"); return (f"{y}년 " if year else "") + f"{int(m)}월 {int(x)}일"
 
@@ -306,7 +308,7 @@ sm = rd("sitemap.xml"); last = dict(re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*
 out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p in PAGES + arts():
     u = SITE + "/" + p[:-len("index.html")]; s = rd(p); o = head(p)
-    lm = TODAY if (o is None or core(o) != core(s) or u not in last) else last[u]
+    lm = TODAY if (o is None or core(o) != core(s) or ttl(o) != ttl(s) or u not in last) else last[u]   # 검색 제목만 바뀌어도 바뀐 것으로 본다
     main = re.search(r"<main.*?</main>", s, re.S); main = main.group(0) if main else s
     imgs = []
     for src in re.findall(r'<img[^>]*?\ssrc="(/public/images/[^"]+)"', main):
