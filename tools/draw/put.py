@@ -46,6 +46,10 @@ NAMES = {
     "neckdisc": ("neck-disc-exercise", "neck-disc-exercises", True),
     "hip": ("hip-pain-exercise", "hip-pain-exercises", True),
     "cuff": ("rotator-cuff-exercise", "rotator-cuff-exercises", True),
+    "restday": ("exercise-when-sick-or-tired", "rest-or-move-winter-path", True),
+    "runcourse": ("mapo-running-course", "mapo-running-course-map", True),
+    "half": ("first-half-marathon-12-weeks", "first-half-marathon-12-weeks", True),
+    "somatic": ("somatic-exercise", "somatic-exercise-feel-move-build", True),
     "bodymap": ("(글 목록)", "find-by-body-part", False),
     "studiomap": ("(오시는 길)", "daeheung-gongdeok-station-to-somaflow-map", False),
 }

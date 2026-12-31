@@ -28,6 +28,7 @@
 - [체형교정 PT](https://www.somaflow.kr/programs/posture/): 모양과 함께 확인하는 움직임, 등록하기 전에 알아 둘 것
 - [시니어 PT](https://www.somaflow.kr/programs/senior/): 부모님과 60대 이후의 근력, 균형, 일상 동작
 - [러닝 · 등산 PT](https://www.somaflow.kr/programs/running-hiking/): 달리기와 산행에 필요한 근력, 달리는 날과 나누는 법
+- [공덕역 직장인 PT](https://www.somaflow.kr/programs/after-work/): 공덕역 1번 출구에서 걸어서 10분. 퇴근 뒤 한 시간 반의 시간표, 아침과 저녁 운동의 차이, 저녁 먹는 때, 점심시간 수업
 - [코치 소개](https://www.somaflow.kr/coach/): 수업에서 중요하게 여기는 것, 자격과 교육 이력, 배운 것을 수업에서 쓰는 방식
 - [이용 안내와 자주 묻는 질문](https://www.somaflow.kr/guide/): 진행 과정, 일반 PT와 다른 점, 면허 여부, 수업 시간, 유효기간, 환불, 위치, 주차
 - [질문으로 찾기](https://www.somaflow.kr/questions/): 움직임 노트에 나눠 담은 운동과 통증 질문을 주제별로 모은 쪽
@@ -62,10 +63,15 @@
 - [맨발걷기, 발이 땅을 다시 배우는 시간](https://www.somaflow.kr/notes/barefoot-walking-start/): 연구로 아는 것과 아직 모르는 것, 처음 4주의 순서와 마포 월드컵공원의 맨발 숲길
 - [하산할 때 무릎이 아프다면, 내려오는 힘부터 기르세요](https://www.somaflow.kr/notes/downhill-hiking-knee/): 5분 내리막 연습이 남긴 효과와 등산 스틱 쓰는 법, 산에 가기 전 4주 준비
 - [러닝을 오래 즐기고 싶다면: 러너를 위한 근력 운동 시작하기](https://www.somaflow.kr/notes/running-strength-training/): 먼저 익힐 다섯 동작, 러너스니부터 아킬레스건까지 아픈 곳마다 처음 할 일, 흙길을 달리는 법
+- [마포 러닝코스, 숲길에서 홍제천을 지나 한강까지](https://www.somaflow.kr/notes/mapo-running-course/): 처음 달리는 4km부터 마포 한 바퀴 12.7km까지 여섯 가지 길, 화장실과 물, 겨울바람 방향
+- [첫 하프마라톤, 지금 10km를 달린다면 12주입니다](https://www.somaflow.kr/notes/first-half-marathon-12-weeks/): 지금 달리는 거리로 준비기간 셈하기, 쉬어 가는 주가 있는 훈련표, 10km 기록으로 어림하는 하프 시간
 - [40대와 50대의 근력 운동, 갱년기가 지나도 힘은 늘어납니다](https://www.somaflow.kr/notes/strength-training-40s-50s/): 몸무게는 그대로인데 몸이 달라지는 이유, 일주일에 두 번 하는 세 가지와 첫 석 달의 순서
 - [부모님 근력 운동, 60대 이후에 시작해도 늦지 않습니다](https://www.somaflow.kr/notes/strength-training-after-60/): 의자 하나로 시작하는 동작 세 가지와 근육을 위한 밥상, 주말에 함께 걷기 좋은 숲길
 - [새해 운동, 결심보다 자리를 먼저 정하세요](https://www.somaflow.kr/notes/new-year-exercise-habit/): 사흘 만에 끝나지 않게 하는 처음 4주 계획과, 빠진 다음 날 할 일
+- [마포 체력인증센터 두 곳, 무료로 내 체력을 재는 법](https://www.somaflow.kr/notes/mapo-fitness-test/): 서강센터와 망원센터의 저녁·토요일 시간, 예약하는 날, 나이별 악력 기준, 결과지를 읽고 운동을 고르는 법
 - [잠이 얕은 밤이 이어진다면, 아침부터 바꿔 보세요](https://www.somaflow.kr/notes/sleep-light-rhythm/): 산에서 보낸 주말이 몸의 시계를 앞당긴 이야기와, 아침부터 밤까지 따라 하는 하루의 순서
+- [소매틱 운동, 힘을 더하기 전에 몸부터 느껴 보세요](https://www.somaflow.kr/notes/somatic-exercise/): 소마의 뜻, 스트레칭과 근력 운동과 다른 점, 누워서 시작해 의자에서 일어서기까지 7분 순서
+- [감기 걸렸을 때 운동, 오늘은 쉴까요 움직일까요?](https://www.somaflow.kr/notes/exercise-when-sick-or-tired/): 콧물과 몸살을 가르는 기준, 독감 뒤 나흘에 걸쳐 돌아오는 순서, 숙취와 밤샘 다음 날에 할 수 있는 것
 - [단백질, 가루보다 밥상부터 보세요](https://www.somaflow.kr/notes/protein-real-food/): 몸무게로 정하는 하루 단백질과 한 끼에 20g을 담는 모양, 계절이 차려 주는 재료
 - [1:1 PT가 처음이라면: 체험 수업에서 물어볼 질문과 가격 비교법](https://www.somaflow.kr/notes/first-pt-trial-checklist/): 체험 때 물어볼 일곱 가지와 수업료를 비교하는 기준
 - [물리치료사 출신 PT는 무엇이 다를까? 병원과 운동 사이를 잇는 일](https://www.somaflow.kr/notes/physical-therapist-pt/): 병원과 헬스장 사이에서 하는 일, 좋은 코치를 알아보는 다섯 가지 질문

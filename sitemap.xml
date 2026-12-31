@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.somaflow.kr/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-training-room.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-weight-bench-rack.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-coach-nohajun-640.webp</image:loc></image:image>
@@ -18,43 +18,48 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/method/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://www.somaflow.kr/coach/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-coach-nohajun-750.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/programs/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-training-room.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-weight-bench-rack.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-kettlebell-club.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/programs/rehab/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/after-injury-four-steps.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/programs/posture/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/hip-exercises-for-pelvis.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/programs/senior/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/chair-exercises-for-seniors.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/programs/running-hiking/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/strength-moves-for-runners.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.somaflow.kr/programs/after-work/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/daeheung-gongdeok-station-to-somaflow-map.webp?v=3</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.somaflow.kr/studio/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-training-room.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-weight-bench-rack.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-kettlebell-club.webp</image:loc></image:image>
@@ -64,11 +69,11 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/guide/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://www.somaflow.kr/location/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/daeheung-gongdeok-station-to-somaflow-map.webp?v=3</image:loc></image:image>
   </url>
   <url>
@@ -77,12 +82,12 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/find-by-body-part.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/questions/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://www.somaflow.kr/moves/</loc>
@@ -121,29 +126,29 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/pain-with-normal-tests/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/chronic-pain-four-roots.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/back-pain-before-pt/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/back-pain-exercise-steps.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/herniated-disc-exercise/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/herniated-disc-symptom-signals.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/herniated-disc-relief-positions.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/spinal-stenosis-walking/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/spinal-stenosis-walk-and-rest.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/spinal-stenosis-home-exercises.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/pelvic-tilt-asymmetry/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/leg-length-difference-trees.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/hip-exercises-for-pelvis.webp</image:loc></image:image>
   </url>
@@ -154,13 +159,13 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/desk-worker-neck-shoulder/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/desk-neck-shoulder-exercises.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/neck-shoulder-weekly-exercises.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/neck-disc-exercise/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/neck-disc-exercises.webp</image:loc></image:image>
   </url>
   <url>
@@ -171,18 +176,18 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/rotator-cuff-exercise/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/rotator-cuff-exercises.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/frozen-shoulder-exercise/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/frozen-shoulder-three-stages.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/frozen-shoulder-exercises-by-stage.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/knee-discomfort-lower-body/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/squat-progression-for-knees.webp</image:loc></image:image>
   </url>
   <url>
@@ -205,17 +210,17 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/exercise-after-injury-surgery/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/after-injury-four-steps.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/mapo-line6-forest-walks/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/daeheung-line6-forest-map.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/winter-walking/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/winter-walking-daylight.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/how-to-walk-on-ice.webp</image:loc></image:image>
   </url>
@@ -238,8 +243,18 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/running-strength-training/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/strength-moves-for-runners.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.somaflow.kr/notes/mapo-running-course/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/mapo-running-course-map.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.somaflow.kr/notes/first-half-marathon-12-weeks/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/first-half-marathon-12-weeks.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/strength-training-40s-50s/</loc>
@@ -248,19 +263,34 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/strength-training-after-60/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/chair-exercises-for-seniors.webp</image:loc></image:image>
     <image:image><image:loc>https://www.somaflow.kr/public/images/sarcopenia-home-check.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/new-year-exercise-habit/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/new-year-exercise-4-weeks.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.somaflow.kr/notes/mapo-fitness-test/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/mapo-fitness-test-map.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/sleep-light-rhythm/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/sleep-day-light-order.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.somaflow.kr/notes/somatic-exercise/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/somatic-exercise-feel-move-build.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.somaflow.kr/notes/exercise-when-sick-or-tired/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.somaflow.kr/public/images/rest-or-move-winter-path.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/protein-real-food/</loc>
@@ -279,12 +309,12 @@
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/pt-vs-pilates/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-kettlebell-club.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.somaflow.kr/notes/pt-times-per-week/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.somaflow.kr/public/images/somaflow-training-room.webp</image:loc></image:image>
   </url>
 </urlset>

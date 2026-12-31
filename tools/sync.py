@@ -36,7 +36,7 @@ def ld_set(s, d):
     return LD.sub(lambda m: m.group(1) + out + m.group(3), s, count=1)
 def node(d, *t): return next((g for g in d["@graph"] if g["@type"] in t), None)
 PAGES = ["index.html", "about/index.html", "method/index.html", "coach/index.html", "programs/index.html",
-         "programs/rehab/index.html", "programs/posture/index.html", "programs/senior/index.html", "programs/running-hiking/index.html", "studio/index.html",
+         "programs/rehab/index.html", "programs/posture/index.html", "programs/senior/index.html", "programs/running-hiking/index.html", "programs/after-work/index.html", "studio/index.html",
          "guide/index.html", "location/index.html", "contact/index.html", "notes/index.html", "questions/index.html", "moves/index.html", "privacy/index.html"]
 def slugs():
     """글 목록의 순서가 원본이다"""
@@ -106,7 +106,7 @@ def name_questions(p):
 for p in arts(): make_toc(p); name_questions(p)
 SERVICE = [p for p in PAGES if p.startswith("programs/") and p.count("/") == 2]   # 재활 PT처럼 프로그램 아래에 있는 안내 쪽
 for p in SERVICE: name_questions(p)
-SERVICE_NAME = {"rehab": "재활 PT", "posture": "체형교정 PT", "senior": "시니어 PT", "running-hiking": "러닝 · 등산 PT"}   # 새 안내 쪽을 만들면 여기에도 이름을 적는다
+SERVICE_NAME = {"rehab": "재활 PT", "posture": "체형교정 PT", "senior": "시니어 PT", "running-hiking": "러닝 · 등산 PT", "after-work": "공덕역 직장인 PT"}   # 새 안내 쪽을 만들면 여기에도 이름을 적는다
 
 # 이용 안내의 질문에도 같은 방식으로 이름을 붙인다 (g1, g2 …)
 RE_GQ = re.compile(r'<h3 class="faq-heading"(?: id="(g\d+)")?><button class="faq-question" type="button">\s*<span>(.*?)</span>.*?<div class="faq-answer">\s*(.*?)\s*</div>', re.S)
