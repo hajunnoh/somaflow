@@ -50,6 +50,9 @@ NAMES = {
     "runcourse": ("mapo-running-course", "mapo-running-course-map", True),
     "half": ("first-half-marathon-12-weeks", "first-half-marathon-12-weeks", True),
     "somatic": ("somatic-exercise", "somatic-exercise-feel-move-build", True),
+    "elbow": ("tennis-elbow-exercise", "tennis-elbow-water-jug-exercise", True),
+    "sprain": ("back-sprain-first-two-weeks", "back-sprain-first-days-to-two-weeks", True),
+    "lifts": ("squat-deadlift-back-pain", "squat-deadlift-back-pain-three-changes", True),
     "bodymap": ("(글 목록)", "find-by-body-part", False),
     "studiomap": ("(오시는 길)", "daeheung-gongdeok-station-to-somaflow-map", False),
 }
