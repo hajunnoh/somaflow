@@ -58,7 +58,7 @@ def afterwork(P):   # 공덕역 빌딩에서 경의선숲길을 지나 소마플
     b+=f'<rect x="1290" y="430" width="230" height="290" rx="8" fill="#EADFCB"/>'+''.join(f'<rect x="{1312+i*66}" y="{456+j*62}" width="52" height="40" rx="4" fill="{"#F9D98C" if j==0 else "#FFFFFF"}" opacity="{1 if j==0 else .75}"/>' for j in range(4) for i in range(3))
     b+=scatter(round_,1180,1270,lambda x:734,2,130,150,SAGE,r)+scatter(round_,1530,1600,lambda x:740,2,140,160,SAGE,r)
     b+=walker(640,806,.30,'a')
-    b+=cardc(230,604,'퇴근하고','공덕역 1번 출구',fs)+cardc(822,384,'걸어서 10분','경의선숲길',fs)+cardc(1388,300,'평일 밤 10시까지','소마플로우',fs)
+    b+=cardc(230,604,'퇴근하고','공덕역 1번 출구',fs)+cardc(822,384,'걸어서 10분','경의선숲길',fs)+cardc(1388,300,'평일 밤 9시까지','소마플로우',fs)
     return b,{'bg':'url(#esky)','extra':sky('#F3DDC0','#FAEBD2','#FBF3E2','esky')}
 JOBS={'restday':(restday,['감기 걸렸을 때 운동,','쉴까요 움직일까요?'])}
 WEEKS=[11,12,8,13,14,15,10,16.5,18,19.5,12,21.1]   # 하프마라톤 12주, 한 주에 한 번 있는 긴 달리기(km)
