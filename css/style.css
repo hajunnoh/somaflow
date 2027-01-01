@@ -2280,6 +2280,11 @@ input, textarea, select {
   padding-bottom: 24px;
 }
 
+/* 글 쪽에서는 이 묶음이 마지막이라 바닥글과 사이를 띄운다 */
+.notes-related:last-child {
+  padding-bottom: 72px;
+}
+
 .notes-related-title {
   font-size: 20px;
   font-weight: 600;

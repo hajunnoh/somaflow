@@ -294,10 +294,10 @@ function initSomaflow() {
     });
   }
 
-  // 글 끝의 '이 글 보내기': 휴대폰에서는 공유 창을 열고, 열 수 없는 곳에서는 주소를 복사합니다.
+  // 글 끝의 '공유하기': 휴대폰에서는 공유 창을 열고, 열 수 없는 곳에서는 주소를 복사합니다.
   const takeaway = document.querySelector('.note-takeaway');
   if (takeaway) {
-    const label = '필요한 분께 이 글 보내기';
+    const label = '공유하기';
     const title = document.querySelector('h1').textContent.trim();
     const url = document.querySelector('link[rel="canonical"]').href;
     const shareBtn = document.createElement('button');

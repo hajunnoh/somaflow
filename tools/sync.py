@@ -85,8 +85,6 @@ def make_toc(p):
         if m.group(1): items.append((m.group(1), m.group(2))); return m.group(0)
         items.append((f"s{k}", m.group(2))); return f'<h2 id="s{k}">{m.group(2)}</h2>'
     body = re.sub(r'<h2(?: id="([^"]+)")?>(.*?)</h2>', num, body)
-    names = [t for _, t in items]
-    if "자주 묻는 질문" in names: items.pop(names.index("자주 묻는 질문") - 1)   # 바로 앞의 스튜디오 안내 문단은 순서에서 뺀다
     lis = "".join(f'        <li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>\n' for i, t in items)
     s = s[:a] + body + s[b:]
     toc = f'    <details class="note-toc">\n      <summary>이 글의 순서</summary>\n      <ol>\n{lis}      </ol>\n    </details>\n'
