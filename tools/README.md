@@ -111,4 +111,4 @@ python3 put.py knee             # public/images/에 저장
 - `python3 put.py`를 이름 없이 실행하면 어느 글의 어느 그림인지 볼 수 있습니다.
 - 이미 올린 그림을 바꿀 때는 파일 이름을 새로 짓거나 주소 끝의 `?v=` 숫자를 올립니다. 방문자 화면에 이전 그림이 일주일까지 남기 때문입니다.
 - 질문 모음과 움직임 노트 목록, 오시는 길의 공유 그림은 `share/` 폴더의 HTML에서 글자를 고치고 `node share.js`로 다시 그립니다.
-- 사람의 자세는 `people.py`, 나무와 산과 글자 카드는 `art.py`, 장면은 `jobs1.py`~`jobs15.py`, 프로그램 안내 쪽의 공유 그림 제목은 `program_share.py`, 6호선 숲 지도는 `forest_map.py`, 마포 러닝코스 약도는 `run_map.py`(자료는 `run_map.json`), 구민 운동 시설 약도는 `gym_map.py`, 무릎 소리 그림은 `knee_sound.py`, 글 목록의 몸 그림은 `bodymap.py`, 오시는 길의 약도는 `studio_map.py`에 있습니다.
+- 사람의 자세는 `people.py`, 나무와 산과 글자 카드는 `art.py`, 장면은 `jobs1.py`~`jobs20.py`, 프로그램 안내 쪽의 공유 그림 제목은 `program_share.py`, 6호선 숲 지도는 `forest_map.py`, 마포 러닝코스 약도는 `run_map.py`(자료는 `run_map.json`), 구민 운동 시설 약도는 `gym_map.py`, 무릎 소리 그림은 `knee_sound.py`, 글 목록의 몸 그림은 `bodymap.py`, 오시는 길의 약도는 `studio_map.py`에 있습니다.
